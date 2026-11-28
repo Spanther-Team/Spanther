@@ -44,11 +44,24 @@ final class PurchaseStore: ObservableObject {
             if case .verified(let t) = result, t.productID == FullGame.productID, t.revocationDate == nil { has = true }
         }
         setOwned(has)
-        if !grandfathered, let shared = try? await AppTransaction.shared, case .verified(let a) = shared,
-           a.environment == .production, FullGame.grandfathered(originalBuild: a.originalAppVersion) {
+        await checkFirstDownload()
+    }
+
+    /// Whether this Apple ID first downloaded the game before it was sold, read once: the first download never
+    /// changes. A sideloaded build or the Simulator has no App Store download, and asking for one there brings up
+    /// the Apple Account sign-in at every launch, so they skip it.
+    @MainActor
+    private func checkFirstDownload() async {
+        #if !SIDELOAD && !targetEnvironment(simulator)
+        guard !grandfathered, !UserDefaults.standard.bool(forKey: "full.originChecked") else { return }
+        guard let shared = try? await AppTransaction.shared, case .verified(let a) = shared,
+              a.environment == .production else { return }
+        UserDefaults.standard.set(true, forKey: "full.originChecked")
+        if FullGame.grandfathered(originalBuild: a.originalAppVersion) {
             grandfathered = true
             UserDefaults.standard.set(true, forKey: "full.grandfathered")
         }
+        #endif
     }
 
     /// «Купить»: the App Store's own sheet; the parent confirms there.

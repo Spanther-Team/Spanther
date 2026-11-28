@@ -70,7 +70,13 @@ struct PaywallView: View {
             }
             .buttonStyle(AtlasPrimaryButton(fill: Atlas.gold))
             .disabled(store.busy)
-            Button { Task { await store.restore() } } label: { Text(L("Восстановить покупку")).lineLimit(1).minimumScaleFactor(0.7) }
+            Button { Task { await store.restore() } } label: {
+                Text(L("Восстановить покупку"))
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 10)
+            }
                 .buttonStyle(AtlasSecondaryButton())
                 .disabled(store.busy)
             if let p = store.problem {
