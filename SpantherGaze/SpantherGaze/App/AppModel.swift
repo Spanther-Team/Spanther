@@ -1,5 +1,4 @@
 import AVFoundation
-import Combine
 import Foundation
 import QuartzCore
 import UIKit
@@ -275,12 +274,6 @@ final class AppModel: ObservableObject {
     var playTime = PlayTimeGuard(day: "")
     var playClock: Timer?
     var playClockTicks = 0
-
-    // The one purchase (AppModel+Store.swift).
-    let store = PurchaseStore()
-    /// The purchase screen is up.
-    @Published var paywallShown = false
-    var storeChanges: AnyCancellable?
     /// The report of the rhythm play that just ended, for its results screen.
     @Published private(set) var rhythmSummary: SessionSummary?
     private var rhythmTimer: Timer?
@@ -365,7 +358,6 @@ final class AppModel: ObservableObject {
             childCode = "К-07"
             if demo == "summary" { lastSummary = sessions.last { $0.game == .meteors && $0.childCode == "К-07" } }
             if demo == "plan" { route = .plan }
-            if demo == "paywall" { paywallShown = true }
         }
         #endif
         tracker.onSample = { [weak self] s in self?.handle(s) }
@@ -383,8 +375,6 @@ final class AppModel: ObservableObject {
         ArcadeProgress.profiles = profiles
         reloadPlan()
         startPlayClock()
-        // The menu's locks and the plan's button follow the purchase.
-        storeChanges = store.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
         account.onActiveChanged = { [weak self] in self?.playerChangedBySync() }
         bringKeptCalibrationToProfile()
         // A child picked on «Кто играет?» plays under their code, so the plays and the sessions agree. A player
@@ -970,7 +960,6 @@ final class AppModel: ObservableObject {
     /// Opens Wink Beat's difficulty choice. By eye it needs the session's calibration first.
     /// Opens Wink Beat by eye where the phone tracks faces, else (or with `byEye: false`) by finger.
     func openWinkBeat(byEye wanted: Bool = true) {
-        guard mayPlay(playRequest(.circles)) else { return }
         let byEye = wanted && eyeTrackingSupported
         mode = byEye ? .eyes : .touch
         if byEye, model == nil {
@@ -1054,7 +1043,6 @@ final class AppModel: ObservableObject {
     /// Opens an arcade's level choice: by eye where the phone tracks faces (after the session's calibration), else
     /// (or with `byEye: false`) by finger.
     func openArcade(_ game: ArcadeGame, byEye wanted: Bool = true) {
-        guard mayPlay(playRequest(game == .moles ? .moles : .fishing)) else { return }
         let byEye = wanted && eyeTrackingSupported
         mode = byEye ? .eyes : .touch
         if byEye, model == nil {
@@ -1565,7 +1553,6 @@ final class AppModel: ObservableObject {
 
     /// «Играть глазами» on the meteors: on the session's calibration, or after one when there is none yet.
     func playMeteorsByEye() {
-        guard mayPlay(playRequest(.meteors)) else { return }
         mode = .eyes
         if model == nil {
             beginCalibration(then: .game)

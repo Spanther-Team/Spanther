@@ -190,6 +190,8 @@ struct GateCopy {
     let denied: String
     let restricted: String
     let openSettings: String
+    /// The small line at the bottom: the game is still in beta.
+    let beta: String
 
     static func of(_ l: GateLanguage) -> GateCopy {
         switch l {
@@ -212,7 +214,8 @@ struct GateCopy {
         proceed: "Продолжить",
         denied: "Доступ к камере выключен, поэтому дальше пройти нельзя. Открой настройки, включи «Камера» для SPANTHER, и игра продолжится сама.",
         restricted: "Камера ограничена на этом iPhone (Экранное время или профиль устройства). Попроси взрослого разрешить её для SPANTHER в настройках.",
-        openSettings: "Открыть настройки")
+        openSettings: "Открыть настройки",
+        beta: "Игра в бета-версии: что-то может работать не так, как задумано. Мы продолжаем её улучшать.")
 
     static let kk = GateCopy(
         title: "Бастамас бұрын",
@@ -227,7 +230,8 @@ struct GateCopy {
         proceed: "Жалғастыру",
         denied: "Камераға рұқсат өшірулі, сондықтан әрі қарай өту мүмкін емес. Баптауларды ашып, SPANTHER үшін «Камера» қосқышын қос, сонда ойын өзі жалғасады.",
         restricted: "Бұл iPhone-да камера шектелген (Экран уақыты немесе құрылғы профилі). Үлкендерден баптауларда SPANTHER үшін камераға рұқсат беруін сұра.",
-        openSettings: "Баптауларды ашу")
+        openSettings: "Баптауларды ашу",
+        beta: "Ойын бета-нұсқада: кейбір нәрселер ойдағыдай жұмыс істемеуі мүмкін. Біз оны жетілдіруді жалғастырамыз.")
 
     static let en = GateCopy(
         title: "Before you start",
@@ -242,7 +246,8 @@ struct GateCopy {
         proceed: "Continue",
         denied: "Camera access is off, so you can't go further. Open Settings, turn on Camera for SPANTHER, and the game will continue by itself.",
         restricted: "The camera is restricted on this iPhone (Screen Time or a device profile). Ask an adult to allow it for SPANTHER in Settings.",
-        openSettings: "Open Settings")
+        openSettings: "Open Settings",
+        beta: "The game is in beta: some things may not work as intended. We keep improving it.")
 }
 
 /// The start screen in the sunlit Steppe Observatory: the sky and the far grass, a brass astrolabe behind, cream
@@ -303,6 +308,10 @@ struct StartGateView: View {
                 .frame(width: 260)
                 .kineticEntrance(order: 3)
             }
+            Text(t.beta)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(Atlas.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 12)

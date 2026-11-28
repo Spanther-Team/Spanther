@@ -87,7 +87,6 @@ struct RootView: View {
             .id(startGate.language)
             .environment(\.locale, Loc.locale)
             if app.restReminder { RestReminderCard().transition(.opacity) }
-            if app.paywallShown { PaywallView(store: app.store).transition(.opacity) }
             if app.showDebug { DebugOverlay().allowsHitTesting(false) }
         }
         // A new menu screen springs in from the right; the old one fades under it. Never into the probe: its 90
