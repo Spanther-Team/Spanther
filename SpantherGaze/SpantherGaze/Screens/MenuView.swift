@@ -159,6 +159,22 @@ struct MenuView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
+            // Before the purchase: the way to buy the whole game.
+            if !app.fullGame {
+                Button { app.paywallShown = true } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "lock.open.fill")
+                        Text(L("Вся игра")).lineLimit(1)
+                    }
+                    .font(.system(size: 15, weight: .heavy, design: .rounded))
+                    .foregroundStyle(Atlas.ink)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 44)
+                    .atlasChip(fill: Atlas.gold)
+                    .fixedSize()
+                }
+                .accessibilityLabel(L("Купить всю игру"))
+            }
             // The clinic: «Кто играет?», the session's probe, and behind Face ID the profiles and charts.
             Button { app.route = .clinic } label: {
                 Image(systemName: "person.crop.square")
@@ -303,10 +319,7 @@ struct MenuView: View {
                   Button { app.playMeteorsByEye() } label: { buttonText(L("Играть глазами")) }
                       .buttonStyle(AtlasPrimaryButton())
                       .disabled(!app.eyeTrackingSupported)
-                  fingerButton(L("Играть пальцем")) {
-                      app.mode = .touch
-                      app.route = .game
-                  }
+                  fingerButton(L("Играть пальцем")) { app.playMeteorsByFinger() }
               })
     }
 
