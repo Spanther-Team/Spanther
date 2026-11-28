@@ -357,10 +357,17 @@ struct WinkBeatSelect: View {
         .allowsHitTesting(false)
     }
 
+    /// Each song's cover colour, by its place in the list: sky, emerald, energy.
+    private var coverColour: Color {
+        let colours = [Atlas.sky, Atlas.emerald, Atlas.energy]
+        let i = session.maps.firstIndex { $0.id == session.map?.id } ?? 0
+        return colours[i % colours.count]
+    }
+
     private func track(_ s: CGFloat) -> some View {
         HStack(spacing: 14) {
-            ZStack(alignment: .bottom) {
-                Rectangle().fill(Atlas.paperShade)
+            ZStack {
+                Rectangle().fill(coverColour)
                 Canvas { g, sz in
                     var p = Path()
                     var x = -sz.height
@@ -369,10 +376,13 @@ struct WinkBeatSelect: View {
                         p.addLine(to: CGPoint(x: x + sz.height, y: 0))
                         x += 12
                     }
-                    g.stroke(p, with: .color(Atlas.ink.opacity(0.13)), lineWidth: 6)
+                    g.stroke(p, with: .color(Atlas.cream.opacity(0.22)), lineWidth: 6)
                 }
-                Text(L("обложка")).font(.system(size: 9 * s, weight: .bold)).foregroundStyle(Atlas.inkSoft).padding(.bottom, 3)
+                Image(systemName: "waveform")
+                    .font(.system(size: 30 * s, weight: .black))
+                    .foregroundStyle(Atlas.ink)
             }
+            .accessibilityHidden(true)
             .frame(width: 66 * s, height: 66 * s)
             .overlay(Rectangle().stroke(Atlas.ink, lineWidth: 3))
             VStack(alignment: .leading, spacing: 4) {
@@ -396,17 +406,15 @@ struct WinkBeatSelect: View {
             ForEach(session.maps, id: \.id) { m in
                 let on = session.map?.id == m.id
                 Button { session.choose(m) } label: {
-                    HStack(spacing: 5 * s) {
-                        Image(systemName: on ? "music.note" : "play.fill").font(.system(size: 10 * s, weight: .black))
-                        Text(L(m.title)).font(.system(size: 13 * s, weight: .black).italic())
-                            .lineLimit(1).minimumScaleFactor(0.7)
-                    }
-                    .foregroundStyle(on ? Atlas.cream : Atlas.ink)
-                    .frame(maxWidth: .infinity)
-                    .padding(.horizontal, 6).frame(minHeight: 44)
-                    .background(InkSlab(shape: Rectangle(), fill: on ? Atlas.sky : Atlas.cream, depth: on ? 5 : 3, line: 3))
-                    .skewed(-12)
-                    .offset(y: on ? -4 : 0)
+                    // The whole title fits on the chip: no icon, and it shrinks before it would cut.
+                    Text(L(m.title)).font(.system(size: 13 * s, weight: .black).italic())
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                        .foregroundStyle(on ? Atlas.cream : Atlas.ink)
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 4).frame(minHeight: 44)
+                        .background(InkSlab(shape: Rectangle(), fill: on ? Atlas.sky : Atlas.cream, depth: on ? 5 : 3, line: 3))
+                        .skewed(-12)
+                        .offset(y: on ? -4 : 0)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(L(m.title))
