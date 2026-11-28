@@ -990,16 +990,23 @@ final class AppModel: ObservableObject {
     }
 
     private func makeWinkBeat(byEye: Bool) -> WinkBeatSession {
-        let map = Bundle.main.url(forResource: "winkbeat-198", withExtension: "json")
-            .flatMap { try? Data(contentsOf: $0) }
-            .flatMap { try? WinkBeatMap.load(from: $0) }
+        let maps = WinkBeatMap.bundled.compactMap { id in
+            Bundle.main.url(forResource: "winkbeat-\(id)", withExtension: "json")
+                .flatMap { try? Data(contentsOf: $0) }
+                .flatMap { try? WinkBeatMap.load(from: $0) }
+        }
         let bot = autoplay == "winkbeat"
+        // The plan plays the songs in turn by its day; the bot plays the first; a player gets the one chosen last.
+        let planned = planBlockOpen && planBlock?.mode == .circles
+        let track: String? = bot ? nil
+            : planned && !maps.isEmpty ? planRun.map { maps[($0.day.number - 1) % maps.count].id }
+            : WinkBeatProgress.lastTrack
         // The lock assist reaches 2.8 cm: the aim sat about 1.6 cm off on Aziz's first runs (2026-11-26).
-        let w = WinkBeatSession(map: map, byEye: byEye, bot: bot,
+        let w = WinkBeatSession(maps: maps, track: track, byEye: byEye, bot: bot,
                                 measuredErrorPt: byEye && !bot ? report?.meanErrorPt ?? 0 : 0,
                                 zoneFloorPt: byEye && !bot ? zoneFloorPt : 0, assistPt: 2.8 * ptPerCm)
         let teach = byEye && !bot
-        if planBlockOpen, let b = planBlock, b.mode == .circles {
+        if planned, let b = planBlock {
             w.planned = true
             w.difficulty = b.level >= 2 ? .normal : .easy
         }
@@ -1011,9 +1018,9 @@ final class AppModel: ObservableObject {
             if teach { _ = self?.learnLabel(target: target, before: host, source: "winkbeat") }
         }
         var began: (host: Double, date: Date)?
-        w.onBegin = { [weak self] start, play in
+        w.onBegin = { [weak self, weak w] start, play in
             began = (start, Date())
-            guard let self, let map else { return }
+            guard let self, let map = w?.map else { return }
             self.logger.rhythmStart(time: start, track: map.id, level: "winkbeat-\(play.rules.difficulty.rawValue)",
                                     beatSec: map.beatSec, audioLatency: AVAudioSession.sharedInstance().outputLatency,
                                     latency: play.latencySec, notes: play.objects.count)

@@ -492,7 +492,7 @@ jobs:
           else fail "sync check: no 30 to 40 ms result ($(grep SYNC_RESULT "$OUT/sync.stdout.log" || echo none))"; fi
           xcrun simctl terminate "$UDID" "$BID" || true
 
-          # Wink Beat (-SpantherAutoplay winkbeat): WinkBeatBot plays "198 km" on normal through the eyes filter, the
+          # Wink Beat (-SpantherAutoplay winkbeat): WinkBeatBot plays «Пульс» on normal through the eyes filter, the
           # lock and the judge, on the Metal stage. Difficulty choice ~3 s, start disc ~3 s, then the whole track
           # (1:47) and the results.
           xcrun simctl launch --stdout="$OUT/winkbeat.stdout.log" --stderr="$OUT/winkbeat.stderr.log" "$UDID" "$BID" -SpantherAutoplay winkbeat

@@ -184,9 +184,12 @@ if let start = rows.first(where: { $0.kind == "rhythm_start" }),
 // blinks, and closures too shallow for the detector (one eye or both past 0.35 but none at its close level).
 let wbFrames = rows.filter { $0.kind == "winkbeat_frame" }
 if !wbFrames.isEmpty {
-    let mapURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        .deletingLastPathComponent().deletingLastPathComponent()
-        .appendingPathComponent("SpantherGaze/Resources/winkbeat-198.json")
+    let resources = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("SpantherGaze/Resources")
+    func mapFor(_ track: String?) -> WinkBeatMap? {
+        let id = track.flatMap { WinkBeatMap.bundled.contains($0) ? $0 : nil } ?? WinkBeatMap.bundled[0]
+        return try? WinkBeatMap.load(from: Data(contentsOf: resources.appendingPathComponent("winkbeat-\(id).json")))
+    }
     let span = (wbFrames.last!.time - wbFrames.first!.time) / 60
     print("Wink Beat frames: \(wbFrames.count) over \(String(format: "%.1f", span)) min.")
     for (name, config) in [("Hard", WinkBeatEyesConfig(blinksPlay: false).wink),
@@ -226,9 +229,11 @@ if !wbFrames.isEmpty {
     }
     let error = checks.isEmpty ? 0 : checks.reduce(0, +) / Double(checks.count)
     let floor = rows.compactMap { $0.d("zone_floor_pt") }.last ?? 0
-    if let map = try? WinkBeatMap.load(from: Data(contentsOf: mapURL)) {
+    do {
         let starts = rows.filter { $0.kind == "rhythm_start" && ($0.cells["rhythm_level"] ?? "").hasPrefix("winkbeat-") }
         for (n, start) in starts.enumerated() {
+            // The song the run played; a run of a song no longer in the app replays on the first one.
+            guard let map = mapFor(start.cells["track"]) else { continue }
             let end = rows.first { $0.kind == "rhythm_end" && $0.time > start.time }?.time ?? wbFrames.last!.time
             let zero = start.time + (start.d("audio_latency_s") ?? 0)
             let frames = wbFrames.filter { $0.time >= start.time - 3 && $0.time <= end }

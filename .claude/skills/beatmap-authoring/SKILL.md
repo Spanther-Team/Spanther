@@ -13,8 +13,8 @@ time is in `avaudio-rhythm-sync`; judging is in `gaze-wink-judging`.
 
 ```json
 {
-  "format": 1, "id": "198", "title": "198 km", "author": "honeythehustl3r", "license": "Used with the artist's permission. Artist: Dainal Sovetkhanov (honeythehustl3r)",
-  "audio": "winkbeat-198.m4a", "bpm": 99, "firstBeatSec": 0.091, "durationSec": 106.71,
+  "format": 1, "id": "pulse", "title": "Пульс", "author": "SPANTHER", "license": "Own track, CC0",
+  "audio": "winkbeat-pulse.m4a", "bpm": 122, "firstBeatSec": 0.25, "durationSec": 105.045,
   "charts": {
     "easy":   [{"kind": "circle", "time": 2.515, "x": 0.5, "y": 0.24, "side": "any"}],
     "normal": [{"kind": "slider", "time": 14.03, "end": 15.25, "x": 0.3, "y": 0.5, "side": "left",
@@ -41,13 +41,16 @@ Per difficulty, on the reference field (844 x 390 pt):
 - slider orb speed at most 0.45 / 0.6 / 0.8 screen widths per second (eyes follow well up to there);
 - objects on screen together (within `leadSec`) at least two base zones apart from heads and slider tails;
 - same eye at most 4 times in a row on normal and hard, and left and right within 35–65% over the chart.
-`WinkBeatTests.testBundledMapIsPlayable` must pass for every shipped map, and the realistic bot must win it.
+`WinkBeatTests.testBundledMapsArePlayableAndOnTheBeat` must pass for every map in `WinkBeatMap.bundled`, and the
+realistic bot must win each. Sliders last at least 0.7 s (shorter, faster orbs lose the eyes).
 
 ## 3. Making a map from a song
 
 1. Music: the team's own or CC0, with author and license in the file. Never music, maps or files from other rhythm
    games, and no names or looks from them.
-2. `pip install librosa`, then
+2. The team's own songs come from `tools/winkbeat/compose_tracks.py` (notes on an exact grid; it prints bpm and first
+   beat): map them with `--bpm <bpm> --first 0.25 --downbeat 0.25`, so every object lands on the beat. For any
+   other song: `pip install librosa`, then
    `python3 SpantherGaze/tools/winkbeat/make_map.py song.mp3 --id <id> --title "<title>" --audio winkbeat-<id>.m4a --out SpantherGaze/SpantherGaze/Resources/winkbeat-<id>.json`.
    It fits BPM and first beat (an integer BPM wins within 0.05), finds the downbeat from the low end, measures bars,
    picks the strongest half beats under each level's budget and rules, turns long gaps into sliders, puts a spinner

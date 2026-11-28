@@ -7,10 +7,12 @@ final class WinkBeatTests: XCTestCase {
         .deletingLastPathComponent().appendingPathComponent("SpantherGaze/Resources")
     let field = WinkBeatField.reference
 
-    func bundledMap() throws -> WinkBeatMap {
-        let url = Self.resources.appendingPathComponent("winkbeat-198.json")
-        guard FileManager.default.fileExists(atPath: url.path) else { throw XCTSkip("no map at \(url.path)") }
-        return try WinkBeatMap.load(from: Data(contentsOf: url))
+    func bundledMaps() throws -> [WinkBeatMap] {
+        try WinkBeatMap.bundled.map { id in
+            let url = Self.resources.appendingPathComponent("winkbeat-\(id).json")
+            guard FileManager.default.fileExists(atPath: url.path) else { throw XCTSkip("no map at \(url.path)") }
+            return try WinkBeatMap.load(from: Data(contentsOf: url))
+        }
     }
 
     func play(_ objects: [WinkBeatObject], _ d: WinkBeatDifficulty = .normal, latency: Double = 0) -> WinkBeatPlay {
@@ -19,18 +21,31 @@ final class WinkBeatTests: XCTestCase {
 
     // MARK: - Map
 
-    /// The test level: it loads, its audio is in the bundle, and every chart passes the rules.
-    func testBundledMapIsPlayable() throws {
-        let map = try bundledMap()
+    /// The songs: each loads, its audio is in the bundle, every chart passes the rules, and every object starts and
+    /// ends on the song's half-beat grid, so a wink on time is a wink on the beat.
+    func testBundledMapsArePlayableAndOnTheBeat() throws {
+        let maps = try bundledMaps()
+        XCTAssertEqual(maps.map(\.id), WinkBeatMap.bundled)
+        XCTAssertEqual(maps.map(\.bpm), [122, 110, 116])
+        for map in maps {
         XCTAssertTrue(FileManager.default.fileExists(atPath: Self.resources.appendingPathComponent(map.audio).path))
-        XCTAssertEqual(map.bpm, 99)
+        let half = map.beatSec / 2
+        func onGrid(_ t: Double) -> Bool {
+            let k = (t - map.firstBeatSec) / half
+            return abs(k - k.rounded()) * half < 0.002
+        }
         for d in WinkBeatDifficulty.allCases {
+            for o in map.chart(d) {
+                XCTAssertTrue(onGrid(o.time), "\(map.id) \(d) \(o.time)")
+                if let end = o.end { XCTAssertTrue(onGrid(end), "\(map.id) \(d) end \(end)") }
+            }
             let chart = map.chart(d)
             XCTAssertGreaterThan(chart.count, 30, "\(d)")
             XCTAssertEqual(map.validate(d), [], "\(d)")
             XCTAssertTrue(chart.contains { $0.kind == .slider }, "\(d) has sliders")
             XCTAssertTrue(chart.contains { $0.kind == .spinner }, "\(d) has a spinner")
             XCTAssertLessThanOrEqual(chart.last!.endTime, map.durationSec)
+        }
         }
     }
 
@@ -376,7 +391,7 @@ final class WinkBeatTests: XCTestCase {
     // MARK: - Whole plays of the test level
 
     func testPerfectBotGetsSSOnEveryChart() throws {
-        let map = try bundledMap()
+        for map in try bundledMaps() {
         for d in WinkBeatDifficulty.allCases {
             var style = WinkBeatBot.Style()
             style.latencyJitterSec = 0; style.aimNoisePt = 0; style.blinkEverySec = 0
@@ -386,13 +401,14 @@ final class WinkBeatTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(run.play.accuracy, 0.97, "\(d): \(WinkBeatGrade.allCases.map { run.play.count($0) })")
             XCTAssertEqual(run.play.maxCombo, map.chart(d).count, "\(d)")
         }
+        }
     }
 
     /// A realistic player: aim scatter, a calibration bias, late and uneven winks, natural blinks every few
     /// seconds, and the aim sliding 60 pt whenever a lid is down. The level stays clearly winnable, and on Hard
     /// blinks never play objects.
     func testRealisticBotWinsAndBlinksNeverHit() throws {
-        let map = try bundledMap()
+        for map in try bundledMaps() {
         for (d, minAccuracy) in [(WinkBeatDifficulty.easy, 0.8), (.normal, 0.75), (.hard, 0.7)] {
             var style = WinkBeatBot.Style()
             style.aimBias = Vec2(30, -25); style.aimNoisePt = 25; style.latencyJitterSec = 0.06; style.seed = 3
@@ -400,15 +416,16 @@ final class WinkBeatTests: XCTestCase {
             let p = run.play
             XCTAssertFalse(p.failed, "\(d)")
             XCTAssertGreaterThan(run.blinks, 8, "\(d): the bot blinked")
-            print("WinkBeat realistic \(d): accuracy \(p.accuracy) rank \(p.rank) grades \(WinkBeatGrade.allCases.map { p.count($0) }) blinks \(run.blinks) offTarget \(p.offTarget) energy \(p.energy)")
+            print("WinkBeat realistic \(map.id) \(d): accuracy \(p.accuracy) rank \(p.rank) grades \(WinkBeatGrade.allCases.map { p.count($0) }) blinks \(run.blinks) offTarget \(p.offTarget) energy \(p.energy)")
             if !d.blinksPlay { XCTAssertFalse(p.playedBy.contains(.both), "\(d): no blink played an object") }
             XCTAssertGreaterThanOrEqual(p.accuracy, minAccuracy,
-                                        "\(d): \(WinkBeatGrade.allCases.map { p.count($0) }) offTarget \(p.offTarget)")
+                                        "\(map.id) \(d): \(WinkBeatGrade.allCases.map { p.count($0) }) offTarget \(p.offTarget)")
+        }
         }
     }
 
     func testOnlyBlinkingPlaysNothingOnHard() throws {
-        let map = try bundledMap()
+        for map in try bundledMaps() {
         var style = WinkBeatBot.Style()
         style.blinksOnly = true; style.blinkEverySec = 1.5
         let p = WinkBeatBot.run(WinkBeatPlay(map: map, difficulty: .hard, field: field), style: style).play
@@ -419,33 +436,36 @@ final class WinkBeatTests: XCTestCase {
         for (i, o) in map.chart(.hard).enumerated() where o.kind == .circle {
             XCTAssertTrue(p.results[i] == nil || p.results[i] == .miss, "#\(i)")
         }
+        }
     }
 
     func testChildWithLongBlinksCanPlayEasy() throws {
-        let map = try bundledMap()
+        for map in try bundledMaps() {
         var style = WinkBeatBot.Style()
         style.longBlinks = true; style.aimNoisePt = 20
         let p = WinkBeatBot.run(WinkBeatPlay(map: map, difficulty: .easy, field: field, measuredErrorPt: 35), style: style).play
-        XCTAssertGreaterThanOrEqual(p.accuracy, 0.8, "\(WinkBeatGrade.allCases.map { p.count($0) })")
-        XCTAssertGreaterThan(p.blinks, 40)
+        XCTAssertGreaterThanOrEqual(p.accuracy, 0.8, "\(map.id): \(WinkBeatGrade.allCases.map { p.count($0) })")
+        XCTAssertGreaterThan(p.blinks, 40, map.id)
+        }
     }
 
     /// Aziz's first phone runs, as a bot: he blinks with both eyes on the beat, and the tracked aim sits 100 pt
     /// above the circles. Normal is now clearly playable and never ends in the first half minute; Hard keeps its
     /// winks-only rules, so the same play ends there.
     func testBothEyeBlinkerWithAHighAimPlaysNormal() throws {
-        let map = try bundledMap()
+        for map in try bundledMaps() {
         var style = WinkBeatBot.Style()
         style.beatBlinks = true; style.aimBias = Vec2(0, -100); style.aimNoisePt = 25
         style.latencyJitterSec = 0.06; style.seed = 5
         let normal = WinkBeatBot.run(WinkBeatPlay(map: map, difficulty: .normal, field: field, measuredErrorPt: 35),
                                      style: style).play
-        print("WinkBeat both-eye blinker normal: accuracy \(normal.accuracy) grades \(WinkBeatGrade.allCases.map { normal.count($0) }) blinks \(normal.blinks) energy \(normal.energy)")
+        print("WinkBeat both-eye blinker \(map.id) normal: accuracy \(normal.accuracy) grades \(WinkBeatGrade.allCases.map { normal.count($0) }) blinks \(normal.blinks) energy \(normal.energy)")
         XCTAssertFalse(normal.failed)
         XCTAssertGreaterThanOrEqual(normal.accuracy, 0.75, "\(WinkBeatGrade.allCases.map { normal.count($0) })")
         let hard = WinkBeatBot.run(WinkBeatPlay(map: map, difficulty: .hard, field: field, measuredErrorPt: 35),
                                    style: style).play
-        XCTAssertTrue(hard.failed)
+        XCTAssertTrue(hard.failed, map.id)
         XCTAssertFalse(hard.playedBy.contains(.both))
+        }
     }
 }

@@ -305,6 +305,11 @@ struct WinkBeatSelect: View {
                 track(s)
                     .padding(.top, 26 * s)
                     .padding(.leading, 18 * s)
+                if session.maps.count > 1 {
+                    songs(s)
+                        .padding(.top, 24 * s)
+                        .padding(.leading, 14 * s)
+                }
             }
             .padding(.leading, 34 * s)
             detail(s)
@@ -319,7 +324,7 @@ struct WinkBeatSelect: View {
     }
 
     /// The track's first word, written large behind the sky slab.
-    private var bigTitle: String { session.map.map { String($0.title.split(separator: " ").first ?? "") } ?? "" }
+    private var bigTitle: String { session.map.map { String(L($0.title).split(separator: " ").first ?? "") } ?? "" }
 
     private var backdrop: some View {
         let title = self.bigTitle
@@ -371,7 +376,8 @@ struct WinkBeatSelect: View {
             .frame(width: 66 * s, height: 66 * s)
             .overlay(Rectangle().stroke(Atlas.ink, lineWidth: 3))
             VStack(alignment: .leading, spacing: 4) {
-                Text(session.map?.title ?? "—").font(.system(size: 31 * s, weight: .black).italic())
+                Text(session.map.map { L($0.title) } ?? "—").font(.system(size: 31 * s, weight: .black).italic())
+                    .lineLimit(1).minimumScaleFactor(0.6)
                 Text(session.map?.author ?? "").font(.system(size: 12 * s, weight: .bold))
             }
             .foregroundStyle(Atlas.ink)
@@ -382,6 +388,33 @@ struct WinkBeatSelect: View {
         .background(InkSlab(shape: Rectangle(), fill: Atlas.cream, depth: 9 * s, shadow: Atlas.gold, line: 4))
         .skewed(-8)
         .rotationEffect(.degrees(-4))
+    }
+
+    /// The songs to choose from, under the chosen one's card.
+    private func songs(_ s: CGFloat) -> some View {
+        HStack(spacing: 8 * s) {
+            ForEach(session.maps, id: \.id) { m in
+                let on = session.map?.id == m.id
+                Button { session.choose(m) } label: {
+                    HStack(spacing: 5 * s) {
+                        Image(systemName: on ? "music.note" : "play.fill").font(.system(size: 10 * s, weight: .black))
+                        Text(L(m.title)).font(.system(size: 13 * s, weight: .black).italic())
+                            .lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                    .foregroundStyle(on ? Atlas.cream : Atlas.ink)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 6).frame(minHeight: 44)
+                    .background(InkSlab(shape: Rectangle(), fill: on ? Atlas.sky : Atlas.cream, depth: on ? 5 : 3, line: 3))
+                    .skewed(-12)
+                    .offset(y: on ? -4 : 0)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(L(m.title))
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .frame(width: 342 * s)
+        .animation(Atlas.snap, value: session.map?.id)
     }
 
     private func detail(_ s: CGFloat) -> some View {
@@ -594,7 +627,7 @@ struct WinkBeatHUD: View {
             // Track, time and progress, top right.
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Text(session.map?.title ?? "").font(.system(size: 16 * s, weight: .black).italic())
+                    Text(session.map.map { L($0.title) } ?? "").font(.system(size: 16 * s, weight: .black).italic())
                     Spacer()
                     Text(WinkBeatText.difficulty(session.difficulty)).font(.system(size: 10 * s, weight: .heavy))
                         .foregroundStyle(Atlas.cream)
@@ -760,7 +793,7 @@ struct WinkBeatResults: View {
     private func numbers(_ play: WinkBeatPlay, _ s: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 10 * s) {
             HStack(spacing: 8) {
-                Text(session.map?.title ?? "").font(.system(size: 20 * s, weight: .black).italic())
+                Text(session.map.map { L($0.title) } ?? "").font(.system(size: 20 * s, weight: .black).italic())
                 Text(WinkBeatText.difficulty(session.difficulty)).font(.system(size: 11 * s, weight: .heavy))
                     .foregroundStyle(Atlas.cream)
                     .padding(.horizontal, 6).padding(.vertical, 3)
