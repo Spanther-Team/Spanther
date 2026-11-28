@@ -190,6 +190,8 @@ struct GateCopy {
     let denied: String
     let restricted: String
     let openSettings: String
+    /// Small print under the camera plate: the game is still in beta.
+    let beta: String
 
     static func of(_ l: GateLanguage) -> GateCopy {
         switch l {
@@ -202,7 +204,7 @@ struct GateCopy {
     static let ru = GateCopy(
         title: "Перед началом",
         privacyTitle: "Конфиденциальность",
-        privacy: "SPANTHER не собирает и никуда не передаёт личные данные. Видео с камеры не записывается и не сохраняется: лицо и взгляд обрабатываются только на этом телефоне, в реальном времени. Результаты игр хранятся здесь же, и сама игра никуда их не отправляет: поделиться ими можно только кнопкой «Поделиться».",
+        privacy: "Видео с камеры не записывается и никуда не отправляется: лицо и взгляд обрабатываются только на этом телефоне, в реальном времени. Результаты игр хранятся здесь же. Только если войти в аккаунт, почта, имена и годы рождения игроков и их результаты копируются на наш сервер, чтобы видеть их на других устройствах.",
         policy: "Политика конфиденциальности",
         cameraTitle: "Камера",
         camera: "В SPANTHER играют движением глаз, поэтому нужна фронтальная камера. Без доступа к ней играть нельзя.",
@@ -212,12 +214,13 @@ struct GateCopy {
         proceed: "Продолжить",
         denied: "Доступ к камере выключен, поэтому дальше пройти нельзя. Открой настройки, включи «Камера» для SPANTHER, и игра продолжится сама.",
         restricted: "Камера ограничена на этом iPhone (Экранное время или профиль устройства). Попроси взрослого разрешить её для SPANTHER в настройках.",
-        openSettings: "Открыть настройки")
+        openSettings: "Открыть настройки",
+        beta: "Игра в бета-версии: что-то может работать не так, как задумано. Мы продолжаем её улучшать.")
 
     static let kk = GateCopy(
         title: "Бастамас бұрын",
         privacyTitle: "Құпиялылық",
-        privacy: "SPANTHER жеке деректерді жинамайды және ешқайда жібермейді. Камера бейнесі жазылмайды және сақталмайды: бет пен көзқарас тек осы телефонда, нақты уақытта өңделеді. Ойын нәтижелері де осы телефонда сақталады, ойынның өзі оларды ешқайда жібермейді: оларды тек «Бөлісу» батырмасымен бөлісуге болады.",
+        privacy: "Камера бейнесі жазылмайды және ешқайда жіберілмейді: бет пен көзқарас тек осы телефонда, нақты уақытта өңделеді. Ойын нәтижелері осы телефонда сақталады. Тек аккаунтқа кірсеңіз ғана пошта, ойыншылардың аты, туған жылы және нәтижелері басқа құрылғыларда көру үшін біздің серверге көшіріледі.",
         policy: "Құпиялылық саясаты",
         cameraTitle: "Камера",
         camera: "SPANTHER көз қозғалысымен ойналады, сондықтан алдыңғы камера керек. Оған рұқсат болмаса, ойнауға болмайды.",
@@ -227,12 +230,13 @@ struct GateCopy {
         proceed: "Жалғастыру",
         denied: "Камераға рұқсат өшірулі, сондықтан әрі қарай өту мүмкін емес. Баптауларды ашып, SPANTHER үшін «Камера» қосқышын қос, сонда ойын өзі жалғасады.",
         restricted: "Бұл iPhone-да камера шектелген (Экран уақыты немесе құрылғы профилі). Үлкендерден баптауларда SPANTHER үшін камераға рұқсат беруін сұра.",
-        openSettings: "Баптауларды ашу")
+        openSettings: "Баптауларды ашу",
+        beta: "Ойын бета-нұсқада: кейбір нәрселер ойдағыдай жұмыс істемеуі мүмкін. Біз оны жетілдіруді жалғастырамыз.")
 
     static let en = GateCopy(
         title: "Before you start",
         privacyTitle: "Privacy",
-        privacy: "SPANTHER does not collect or send personal data anywhere. Camera video is never recorded or saved: your face and gaze are processed only on this phone, in real time. Game results are kept on this phone too, and the game never sends them anywhere by itself: they leave it only with the Share button.",
+        privacy: "Camera video is never recorded or sent anywhere: your face and gaze are processed only on this phone, in real time. Game results are kept on this phone. Only if you sign in are your email, the players' names and birth years and their results copied to our server, so you can see them on your other devices.",
         policy: "Privacy Policy",
         cameraTitle: "Camera",
         camera: "SPANTHER is played with eye movements, so it needs the front camera. Without camera access you can't play.",
@@ -242,7 +246,8 @@ struct GateCopy {
         proceed: "Continue",
         denied: "Camera access is off, so you can't go further. Open Settings, turn on Camera for SPANTHER, and the game will continue by itself.",
         restricted: "The camera is restricted on this iPhone (Screen Time or a device profile). Ask an adult to allow it for SPANTHER in Settings.",
-        openSettings: "Open Settings")
+        openSettings: "Open Settings",
+        beta: "The game is in beta: some things may not work as intended. We keep improving it.")
 }
 
 /// The start screen in the sunlit Steppe Observatory: the sky and the far grass, a brass astrolabe behind, cream
@@ -283,9 +288,14 @@ struct StartGateView: View {
                         .frame(minHeight: 32)
                 }
                 .kineticEntrance(order: 1)
-                plate(symbol: "eye", title: t.cameraTitle, text: gate.camera == .unsupported ? t.unsupported : t.camera,
-                      accent: Atlas.sky) {
-                    EmptyView()
+                // The beta line sits under the camera plate, level with the privacy plate's foot, so it is on
+                // screen without scrolling even where the button row does not fit.
+                VStack(alignment: .leading, spacing: 10) {
+                    plate(symbol: "eye", title: t.cameraTitle, text: gate.camera == .unsupported ? t.unsupported : t.camera,
+                          accent: Atlas.sky) {
+                        EmptyView()
+                    }
+                    betaLine
                 }
                 .kineticEntrance(order: 2)
             }
@@ -308,6 +318,21 @@ struct StartGateView: View {
         .padding(.vertical, 12)
         .frame(maxWidth: 820)
         .frame(maxWidth: .infinity)
+    }
+
+    /// Small print: the game is still in beta.
+    private var betaLine: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Image(systemName: "info.circle")
+                .accessibilityHidden(true)
+            Text(t.beta)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .font(.system(size: 11, weight: .medium))
+        .foregroundStyle(Atlas.inkSoft)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 5)
+        .background(Atlas.cream.opacity(0.85), in: RoundedRectangle(cornerRadius: 6))
     }
 
     private var header: some View {

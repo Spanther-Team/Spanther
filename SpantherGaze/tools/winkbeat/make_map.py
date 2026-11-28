@@ -2,8 +2,9 @@
 """Wink Beat map generator: one song in, a draft map with easy, normal and hard charts out.
 
     pip install librosa
-    python3 make_map.py song.mp3 --id 198 --title "198 km" --author honeythehustl3r --audio winkbeat-198.m4a \
-        --out ../../SpantherGaze/Resources/winkbeat-198.json
+    python3 make_map.py song.wav --id pulse --title "Пульс" --author SPANTHER --audio winkbeat-pulse.m4a \
+        --bpm 122 --first 0.25 --downbeat 0.25 --out ../../SpantherGaze/Resources/winkbeat-pulse.json
+    (compose_tracks.py prints the bpm and first beat of the team's own songs; leave them out for any other song)
 
 What it does:
 1. Finds the tempo and the first beat: librosa's estimate, then a fine search of BPM and phase that lines the beat
@@ -30,7 +31,7 @@ DIFF = {
 }
 
 
-def analyse(path, bpm=None, first=None):
+def analyse(path, bpm=None, first=None, downbeat=None):
     import librosa
     y, sr = librosa.load(path, sr=44100, mono=True)
     hop = 128
@@ -61,7 +62,7 @@ def analyse(path, bpm=None, first=None):
     kick = np.maximum(0, np.diff(np.log1p(S[(freqs >= 30) & (freqs < 150)].sum(0)), prepend=0))
     beats = np.arange(first, dur - 0.05, T)
     phase = int(np.argmax([at(kick, beats[k::4]).mean() for k in range(4)]))
-    first_bar = first + phase * T
+    first_bar = first + phase * T if downbeat is None else downbeat
     rms = librosa.feature.rms(y=y, hop_length=hop)[0]
     rt = np.arange(len(rms)) / fr
     bars = []
@@ -111,7 +112,21 @@ def chart(a, name):
     loud = [b["rms"] >= 0.75 * med for b in bars]
     intro_end = next((i for i, l in enumerate(loud) if l), 0)
     quiet = [i for i, b in enumerate(bars) if i > intro_end + 2 and i < len(bars) - 2 and b["rms"] < 0.6 * med]
-    spinners = [(bars[i]["t"], bars[i]["t"] + 4.5 * T) for i in quiet]
+    # A run of quiet bars (a breakdown) gets one spinner over its first two bars and no circles; the next loud
+    # downbeat stays free for a circle. A lone quiet bar gets a spinner of 4.5 beats.
+    runs = []
+    for i in quiet:
+        if runs and i == runs[-1][1] + 1: runs[-1][1] = i
+        else: runs.append([i, i])
+    spinners, zones = [], []
+    for a0, b0 in runs:
+        t0, z1 = bars[a0]["t"], bars[b0]["t"] + 4 * T
+        if b0 == a0:
+            s1 = t0 + 4.5 * T
+        else:
+            s1 = min(t0 + 7 * T, math.floor((z1 - d["gap"] - t0) / (T / 2)) * (T / 2) + t0)
+        spinners.append((t0, s1))
+        zones.append((t0, max(z1, s1 + d["gap"])))
     start = bars[1]["t"] if len(bars) > 1 else a["first"]
     end_limit = min(a["dur"] - 1.0, bars[-1]["t"] + 3 * T)
 
@@ -121,7 +136,7 @@ def chart(a, name):
         for h in range(8):
             t = b["t"] + h * T / 2
             if t < start or t > end_limit: continue
-            if any(s0 - d["gap"] < t < s1 + d["gap"] for s0, s1 in spinners): continue
+            if any(z0 - d["gap"] < t < z1 for z0, z1 in zones): continue
             if h % 2 == 1 and not d["halves"]: continue
             if name == "easy" and h % 4 != 0: continue
             w = float(a["strength"](t)) + (1.0 if h == 0 else 0.45 if h % 2 == 0 else 0.0)
@@ -149,13 +164,16 @@ def chart(a, name):
     for s0, s1 in spinners:
         objs.append(dict(kind="spinner", time=s0, end=s1, bar=-1))
     objs.sort(key=lambda o: o["time"])
-    # Hard is dense: make room for a slider every fourth bar by dropping the weaker object after a downbeat.
-    if name == "hard":
+    # Sliders last at least 0.7 s (1.5 beats from 86 BPM up): eyes trail a faster, shorter orb.
+    min_beats = max(1.0, math.ceil(0.7 / T * 2) / 2)
+    # Normal and hard are dense: make room for a slider every fourth bar by dropping the object after a downbeat.
+    if name in ("normal", "hard"):
         for i in range(len(objs) - 2, 0, -1):
             o, nxt = objs[i], objs[i + 1]
             if (o["kind"] == "circle" and nxt["kind"] == "circle" and o["bar"] >= intro_end and o["bar"] % 4 == 1
                     and abs((o["time"] - bars[o["bar"]]["t"])) < 1e-6 and i + 2 < len(objs)
-                    and objs[i + 2]["time"] - d["gap"] - o["time"] >= 1.0 * T):
+                    and objs[i + 2]["kind"] != "spinner"
+                    and objs[i + 2]["time"] - d["gap"] - o["time"] >= min_beats * T):
                 objs.pop(i + 1)
     # Sliders: a long gap after a circle outside the intro becomes a slider, every second time.
     eligible = 0
@@ -163,11 +181,11 @@ def chart(a, name):
         nxt = objs[i + 1]
         if o["kind"] != "circle" or o["bar"] < intro_end: continue
         room = nxt["time"] - d["gap"] - o["time"]
-        if room >= 1.0 * T:
+        if room >= min_beats * T:
             eligible += 1
             if eligible % 2 == 1:
-                beats = min(2.0, math.floor(room / (T / 2)) / 2)
-                if beats >= 1.0:
+                beats = min(max(2.0, min_beats), math.floor(room / (T / 2)) / 2)
+                if beats >= min_beats:
                     o["kind"] = "slider"; o["end"] = o["time"] + beats * T
 
     # Positions along a flowing path; zones of objects on screen together never overlap.
@@ -252,6 +270,18 @@ def chart(a, name):
                     o["side"] = "right" if o["side"] == "left" else "left"; run_side, run = o["side"], 1
             else:
                 run_side, run = o["side"], 1
+        # Left and right within 40-60%: flip an eye whose eyed neighbours are both the busier eye, so no run grows.
+        for _ in range(len(winks)):
+            sided = [o for o in winks if o["side"] != "any"]
+            lefts = sum(o["side"] == "left" for o in sided)
+            if len(sided) < 10 or 0.4 <= lefts / len(sided) <= 0.6: break
+            busy = "left" if lefts / len(sided) > 0.5 else "right"
+            other = "right" if busy == "left" else "left"
+            for k in range(1, len(sided) - 1):
+                if sided[k - 1]["side"] == sided[k]["side"] == sided[k + 1]["side"] == busy:
+                    sided[k]["side"] = other; break
+            else:
+                break
 
     out = []
     for o in objs:
@@ -274,9 +304,10 @@ def main():
     ap.add_argument("--author", default="SPANTHER team"); ap.add_argument("--license", default="Own track")
     ap.add_argument("--audio", required=True, help="file name in the app bundle")
     ap.add_argument("--bpm", type=float); ap.add_argument("--first", type=float)
+    ap.add_argument("--downbeat", type=float, help="the first bar's start (s), when it is known")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    a = analyse(args.audio_in, args.bpm, args.first)
+    a = analyse(args.audio_in, args.bpm, args.first, args.downbeat)
     print(f"bpm {a['bpm']:.3f}  first beat {a['first']:.3f} s  first bar {a['first_bar']:.3f} s  "
           f"{len(a['bars'])} bars  {a['dur']:.2f} s", file=sys.stderr)
     m = dict(format=1, id=args.id, title=args.title, author=args.author, license=args.license, audio=args.audio,

@@ -33,8 +33,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Xcode version
         run: xcodebuild -version
-      # SIDELOAD: this .ipa is installed with Sideloadly, where the App Store cannot sell the game, so its purchase
-      # screen has a button that opens the game for testing. The App Store build from Xcode has no such button.
       - name: Build for iPhone without signing
         run: |
           set -o pipefail
@@ -45,7 +43,6 @@ jobs:
             -sdk iphoneos \
             SYMROOT="$PWD/build" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) SIDELOAD' \
             build 2>&1 | tee "$RUNNER_TEMP/build.log" || {
             bash .github/scripts/annotate-errors.sh "$RUNNER_TEMP/build.log" "Release build"; exit 1; }
       - name: Check bundled resources
@@ -492,7 +489,7 @@ jobs:
           else fail "sync check: no 30 to 40 ms result ($(grep SYNC_RESULT "$OUT/sync.stdout.log" || echo none))"; fi
           xcrun simctl terminate "$UDID" "$BID" || true
 
-          # Wink Beat (-SpantherAutoplay winkbeat): WinkBeatBot plays "198 km" on normal through the eyes filter, the
+          # Wink Beat (-SpantherAutoplay winkbeat): WinkBeatBot plays «Пульс» on normal through the eyes filter, the
           # lock and the judge, on the Metal stage. Difficulty choice ~3 s, start disc ~3 s, then the whole track
           # (1:47) and the results.
           xcrun simctl launch --stdout="$OUT/winkbeat.stdout.log" --stderr="$OUT/winkbeat.stderr.log" "$UDID" "$BID" -SpantherAutoplay winkbeat
@@ -547,7 +544,7 @@ jobs:
 
           # The report screens with made-up plays (-SpantherDemoReport): the summary after a meteor play, a
           # child's history, the settings sheet, and the 30-day plan.
-          for page in summary history settings plan paywall; do
+          for page in summary history settings plan; do
             xcrun simctl launch --stdout="$OUT/report-$page.stdout.log" --stderr="$OUT/report-$page.stderr.log" "$UDID" "$BID" -SpantherDemoReport "$page"
             sleep 8; shot "report-$page"
             if running; then pass "report $page: app running"; else fail "report $page: app not running"; fi
@@ -560,7 +557,7 @@ jobs:
             sleep 8; shot "lang-$lang-menu"
             if running; then pass "menu in $lang: app running"; else fail "menu in $lang: app not running"; fi
             xcrun simctl terminate "$UDID" "$BID" || true
-            for page in summary history settings plan paywall; do
+            for page in summary history settings plan; do
               xcrun simctl launch "$UDID" "$BID" -SpantherDemoReport "$page" -SpantherGateLanguage "$lang"
               sleep 8; shot "lang-$lang-report-$page"
               if running; then pass "report $page in $lang: app running"; else fail "report $page in $lang: app not running"; fi
@@ -623,7 +620,7 @@ jobs:
           fi
           xcrun simctl terminate "$SE" "$BID" || true
           # The history, the report's widest screen; the summary with its four tiles; the settings sheet.
-          for page in history summary settings plan paywall; do
+          for page in history summary settings plan; do
             xcrun simctl launch "$SE" "$BID" -SpantherDemoReport "$page"
             sleep 8
             xcrun simctl io "$SE" screenshot --type=png "$OUT/tmp.png" >/dev/null 2>&1 \

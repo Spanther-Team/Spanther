@@ -1,5 +1,4 @@
 import AVFoundation
-import Combine
 import Foundation
 import QuartzCore
 import UIKit
@@ -275,12 +274,6 @@ final class AppModel: ObservableObject {
     var playTime = PlayTimeGuard(day: "")
     var playClock: Timer?
     var playClockTicks = 0
-
-    // The one purchase (AppModel+Store.swift).
-    let store = PurchaseStore()
-    /// The purchase screen is up.
-    @Published var paywallShown = false
-    var storeChanges: AnyCancellable?
     /// The report of the rhythm play that just ended, for its results screen.
     @Published private(set) var rhythmSummary: SessionSummary?
     private var rhythmTimer: Timer?
@@ -365,7 +358,6 @@ final class AppModel: ObservableObject {
             childCode = "К-07"
             if demo == "summary" { lastSummary = sessions.last { $0.game == .meteors && $0.childCode == "К-07" } }
             if demo == "plan" { route = .plan }
-            if demo == "paywall" { paywallShown = true }
         }
         #endif
         tracker.onSample = { [weak self] s in self?.handle(s) }
@@ -383,8 +375,6 @@ final class AppModel: ObservableObject {
         ArcadeProgress.profiles = profiles
         reloadPlan()
         startPlayClock()
-        // The menu's locks and the plan's button follow the purchase.
-        storeChanges = store.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
         account.onActiveChanged = { [weak self] in self?.playerChangedBySync() }
         bringKeptCalibrationToProfile()
         // A child picked on «Кто играет?» plays under their code, so the plays and the sessions agree. A player
@@ -970,7 +960,6 @@ final class AppModel: ObservableObject {
     /// Opens Wink Beat's difficulty choice. By eye it needs the session's calibration first.
     /// Opens Wink Beat by eye where the phone tracks faces, else (or with `byEye: false`) by finger.
     func openWinkBeat(byEye wanted: Bool = true) {
-        guard mayPlay(playRequest(.circles)) else { return }
         let byEye = wanted && eyeTrackingSupported
         mode = byEye ? .eyes : .touch
         if byEye, model == nil {
@@ -990,16 +979,23 @@ final class AppModel: ObservableObject {
     }
 
     private func makeWinkBeat(byEye: Bool) -> WinkBeatSession {
-        let map = Bundle.main.url(forResource: "winkbeat-198", withExtension: "json")
-            .flatMap { try? Data(contentsOf: $0) }
-            .flatMap { try? WinkBeatMap.load(from: $0) }
+        let maps = WinkBeatMap.bundled.compactMap { id in
+            Bundle.main.url(forResource: "winkbeat-\(id)", withExtension: "json")
+                .flatMap { try? Data(contentsOf: $0) }
+                .flatMap { try? WinkBeatMap.load(from: $0) }
+        }
         let bot = autoplay == "winkbeat"
+        // The plan plays the songs in turn by its day; the bot plays the first; a player gets the one chosen last.
+        let planned = planBlockOpen && planBlock?.mode == .circles
+        let track: String? = bot ? nil
+            : planned && !maps.isEmpty ? planRun.map { maps[($0.day.number - 1) % maps.count].id }
+            : WinkBeatProgress.lastTrack
         // The lock assist reaches 2.8 cm: the aim sat about 1.6 cm off on Aziz's first runs (2026-11-26).
-        let w = WinkBeatSession(map: map, byEye: byEye, bot: bot,
+        let w = WinkBeatSession(maps: maps, track: track, byEye: byEye, bot: bot,
                                 measuredErrorPt: byEye && !bot ? report?.meanErrorPt ?? 0 : 0,
                                 zoneFloorPt: byEye && !bot ? zoneFloorPt : 0, assistPt: 2.8 * ptPerCm)
         let teach = byEye && !bot
-        if planBlockOpen, let b = planBlock, b.mode == .circles {
+        if planned, let b = planBlock {
             w.planned = true
             w.difficulty = b.level >= 2 ? .normal : .easy
         }
@@ -1011,9 +1007,9 @@ final class AppModel: ObservableObject {
             if teach { _ = self?.learnLabel(target: target, before: host, source: "winkbeat") }
         }
         var began: (host: Double, date: Date)?
-        w.onBegin = { [weak self] start, play in
+        w.onBegin = { [weak self, weak w] start, play in
             began = (start, Date())
-            guard let self, let map else { return }
+            guard let self, let map = w?.map else { return }
             self.logger.rhythmStart(time: start, track: map.id, level: "winkbeat-\(play.rules.difficulty.rawValue)",
                                     beatSec: map.beatSec, audioLatency: AVAudioSession.sharedInstance().outputLatency,
                                     latency: play.latencySec, notes: play.objects.count)
@@ -1047,7 +1043,6 @@ final class AppModel: ObservableObject {
     /// Opens an arcade's level choice: by eye where the phone tracks faces (after the session's calibration), else
     /// (or with `byEye: false`) by finger.
     func openArcade(_ game: ArcadeGame, byEye wanted: Bool = true) {
-        guard mayPlay(playRequest(game == .moles ? .moles : .fishing)) else { return }
         let byEye = wanted && eyeTrackingSupported
         mode = byEye ? .eyes : .touch
         if byEye, model == nil {
@@ -1558,7 +1553,6 @@ final class AppModel: ObservableObject {
 
     /// «Играть глазами» on the meteors: on the session's calibration, or after one when there is none yet.
     func playMeteorsByEye() {
-        guard mayPlay(playRequest(.meteors)) else { return }
         mode = .eyes
         if model == nil {
             beginCalibration(then: .game)

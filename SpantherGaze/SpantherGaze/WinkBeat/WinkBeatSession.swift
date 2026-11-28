@@ -27,6 +27,7 @@ enum WinkBeatEyesNote: Equatable {
 enum WinkBeatProgress {
     static let lastKey = "winkbeat.lastDifficulty"
     static let hardKey = "winkbeat.hardOpen"
+    static let trackKey = "winkbeat.lastTrack"
     /// The players on this phone (AppModel sets it at launch); the phone's defaults before that.
     static weak var profiles: ProfilesModel?
 
@@ -42,6 +43,11 @@ enum WinkBeatProgress {
     static var last: WinkBeatDifficulty { value(lastKey).flatMap(WinkBeatDifficulty.init(rawValue:)) ?? .easy }
 
     static var hardOpen: Bool { value(hardKey) == "1" }
+
+    /// The song chosen last, chosen again next time.
+    static var lastTrack: String? { value(trackKey) }
+
+    static func chose(track id: String) { set(trackKey, id) }
 
     static func played(_ play: WinkBeatPlay) {
         let d = play.rules.difficulty
@@ -90,7 +96,10 @@ final class WinkBeatSession: ObservableObject {
     /// The music could not be decoded or the phone plays no sound: the play still runs on the planned clock.
     @Published private(set) var silent = false
 
-    let map: WinkBeatMap?
+    /// The song to play, one of `maps`; chosen on the select screen.
+    @Published private(set) var map: WinkBeatMap?
+    /// The songs in the app, in their order on the select screen.
+    let maps: [WinkBeatMap]
     let byEye: Bool
     let bot: Bool
     private let measuredErrorPt: Double
@@ -137,8 +146,10 @@ final class WinkBeatSession: ObservableObject {
     /// The lock assist's reach on this screen (pt): `WinkBeatRules.assistPt`.
     private let assistPt: Double
 
-    init(map: WinkBeatMap?, byEye: Bool, bot: Bool, measuredErrorPt: Double, zoneFloorPt: Double, assistPt: Double) {
-        self.map = map
+    init(maps: [WinkBeatMap], track: String?, byEye: Bool, bot: Bool, measuredErrorPt: Double, zoneFloorPt: Double,
+         assistPt: Double) {
+        self.maps = maps
+        self.map = maps.first { $0.id == track } ?? maps.first
         self.byEye = byEye
         self.bot = bot
         self.measuredErrorPt = measuredErrorPt
@@ -152,7 +163,18 @@ final class WinkBeatSession: ObservableObject {
     /// Whether a difficulty can be chosen: Hard only after Normal has been passed (the bot plays any).
     func opened(_ d: WinkBeatDifficulty) -> Bool { d != .hard || bot || WinkBeatProgress.hardOpen }
 
-    /// The bundled track decoded into memory, off the main thread.
+    /// Another song on the select screen: its music loads, and it is chosen first next time.
+    func choose(_ m: WinkBeatMap) {
+        guard phase == .select, m.id != map?.id else { return }
+        map = m
+        music = nil
+        musicLoading = false
+        silent = false
+        if !bot { WinkBeatProgress.chose(track: m.id) }
+        loadMusic()
+    }
+
+    /// The chosen song decoded into memory, off the main thread.
     private func loadMusic() {
         guard let map, music == nil, !musicLoading else { return }
         let name = (map.audio as NSString).deletingPathExtension, ext = (map.audio as NSString).pathExtension
@@ -161,10 +183,12 @@ final class WinkBeatSession: ObservableObject {
             return
         }
         musicLoading = true
+        let id = map.id
         DispatchQueue.global(qos: .userInitiated).async {
             let buffer = SoundEngine.musicBuffer(contentsOf: url)
             DispatchQueue.main.async { [weak self] in
-                guard let self else { return }
+                // Another song was chosen while this one loaded: its own load is on the way.
+                guard let self, self.map?.id == id else { return }
                 self.music = buffer
                 self.musicLoading = false
                 if buffer == nil { self.silent = true }

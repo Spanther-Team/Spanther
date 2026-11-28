@@ -206,6 +206,10 @@ public struct WinkBeatMap: Codable, Equatable, Sendable {
 
     public var beatSec: Double { 60 / bpm }
 
+    /// The songs in the app, in the order the select screen shows them (`winkbeat-<id>.json` in Resources). The
+    /// team's own tracks (tools/winkbeat/compose_tracks.py), every note on the beat grid.
+    public static let bundled = ["pulse", "neonfunk", "nightdrive"]
+
     public static func load(from data: Data) throws -> WinkBeatMap {
         try JSONDecoder().decode(WinkBeatMap.self, from: data)
     }
