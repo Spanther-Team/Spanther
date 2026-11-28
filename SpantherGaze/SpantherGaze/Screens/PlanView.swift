@@ -264,6 +264,8 @@ private struct PlanControlPlate: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(L("Замеры раз в неделю")).font(.system(size: 16, weight: .heavy, design: .rounded))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(1)
                 Spacer()
                 if let f = checks.first, let l = checks.last, checks.count >= 2 {
                     let d = l.focus - f.focus
