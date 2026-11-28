@@ -76,7 +76,7 @@ extension AppModel {
             guard !t.doneToday, !planComplete else { return }
             planRun = PlanRun(day: DailyPlan.day(t.number, history: plan), owner: profiles.active?.id)
         }
-        guard let b = planBlock else { return }
+        guard let b = planBlock, let day = planRun?.day.number, mayPlay(.planBlock(day: day)) else { return }
         planBlockOpen = true
         let byEye = eyeTrackingSupported
         switch b.mode {

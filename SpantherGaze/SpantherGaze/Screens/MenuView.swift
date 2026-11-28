@@ -136,21 +136,32 @@ struct MenuView: View {
             .layoutPriority(1)
             // Who plays, a new calibration, and the child's sessions with the code they are saved under; just the
             // icons where the row is narrow.
+            // Before the purchase, «Вся игра» goes last; where the row is too narrow for it (the iPhone SE) it stays
+            // off the header, and any mode still opens the purchase.
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 12) {
                     profileChip(withName: true)
                     calibrationButton(withTitle: true)
                     sessionsButton(withTitle: true)
+                    fullGameChip(withTitle: true)
                 }
                 HStack(spacing: 12) {
                     profileChip(withName: true)
                     calibrationButton(withTitle: false)
                     sessionsButton(withTitle: true)
+                    fullGameChip(withTitle: true)
                 }
                 HStack(spacing: 12) {
                     profileChip(withName: true)
                     calibrationButton(withTitle: false)
                     sessionsButton(withTitle: false)
+                    fullGameChip(withTitle: true)
+                }
+                HStack(spacing: 12) {
+                    profileChip(withName: false)
+                    calibrationButton(withTitle: false)
+                    sessionsButton(withTitle: false)
+                    fullGameChip(withTitle: false)
                 }
                 HStack(spacing: 12) {
                     profileChip(withName: false)
@@ -177,6 +188,26 @@ struct MenuView: View {
                     .atlasChip()
             }
             .accessibilityLabel(L("Настройки"))
+        }
+    }
+
+    /// Before the purchase: the way to buy the whole game. Nothing once it is bought.
+    @ViewBuilder
+    private func fullGameChip(withTitle: Bool) -> some View {
+        if !app.fullGame {
+            Button { app.paywallShown = true } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "lock.open.fill")
+                    if withTitle { Text(L("Вся игра")).lineLimit(1) }
+                }
+                .font(.system(size: 15, weight: .heavy, design: .rounded))
+                .foregroundStyle(Atlas.ink)
+                .padding(.horizontal, withTitle ? 12 : 0)
+                .frame(minWidth: 44, minHeight: 44)
+                .atlasChip(fill: Atlas.gold)
+                .fixedSize()
+            }
+            .accessibilityLabel(L("Купить всю игру"))
         }
     }
 
@@ -303,10 +334,7 @@ struct MenuView: View {
                   Button { app.playMeteorsByEye() } label: { buttonText(L("Играть глазами")) }
                       .buttonStyle(AtlasPrimaryButton())
                       .disabled(!app.eyeTrackingSupported)
-                  fingerButton(L("Играть пальцем")) {
-                      app.mode = .touch
-                      app.route = .game
-                  }
+                  fingerButton(L("Играть пальцем")) { app.playMeteorsByFinger() }
               })
     }
 
