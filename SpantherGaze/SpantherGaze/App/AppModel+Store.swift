@@ -1,7 +1,7 @@
 import Foundation
 
-// The game is bought once (`FullGame`, `PurchaseStore`): the calibration, the warm-up and the plan's first day play
-// free; every other play asks for the purchase first. The CI bots and the report shots play without it.
+// The whole game is a subscription (`FullGame`, `PurchaseStore`): the calibration, the warm-up and meteor levels 1 to
+// 3 play free; every other play asks for the subscription first. The CI bots and the report shots play without it.
 extension AppModel {
     /// The whole game is open: bought, shared by the family, downloaded before it was sold, or a test run.
     var fullGame: Bool {

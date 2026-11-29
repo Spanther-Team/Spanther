@@ -614,8 +614,6 @@ final class GameScene: SKScene {
     }
     #endif
 
-    /// A won level: its card, fireworks over the sky, two rising chimes and the milestone's haptic taps; the play
-    /// waits `celebrationSec` for them.
     /// A meteor's outcome for the director; new meteors come at the tempo it gives.
     private func flow(hit: Bool, _ m: GameModel) {
         guard var d = director else { return }
@@ -625,6 +623,8 @@ final class GameScene: SKScene {
         onTempo?(m.tempo)
     }
 
+    /// A won level: its card, fireworks over the sky, two rising chimes and the milestone's haptic taps; the play
+    /// waits `celebrationSec` for them.
     private func celebrateLevel(_ level: Int, next: Int, ratio: Double) {
         levelsWon += 1
         celebrateUntil = CACurrentMediaTime() + Self.celebrationSec

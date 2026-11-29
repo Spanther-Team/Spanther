@@ -37,6 +37,7 @@ struct PaywallView: View {
                 feature("square.grid.2x2.fill", L("Все режимы: Метеориты, Кроты, Рыбалка, Wink Beat"))
                 feature("calendar", L("План на 30 дней и замер каждую неделю"))
                 feature("sun.max.fill", L("«Когда фокус выше»: утро, день или вечер"))
+                feature("text.quote", L("Отчёт для родителей: неделя игры словами"))
                 feature("sparkles", L("Новые режимы входят в подписку"))
                 feature("person.3.fill", L("Одна подписка на всю семью через Семейный доступ"))
                 terms

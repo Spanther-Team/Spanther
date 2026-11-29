@@ -56,7 +56,8 @@ struct PlanView: View {
                     .foregroundStyle(Atlas.inkSoft)
             }
             Spacer(minLength: 8)
-            Button { report = true } label: {
+            // The report is part of the subscription (its App Store description says so): without it, the subscription.
+            Button { if app.fullGame { report = true } else { app.paywallShown = true } } label: {
                 Label(L("Отчёт"), systemImage: "text.quote")
                     .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(Atlas.ink)
@@ -221,7 +222,7 @@ private struct PlanTodayPlate: View {
                 }
             }
         } else if !app.fullGame, !FullGame.isFree(.planBlock(day: day.number)) {
-            // Day 2 on: the plan goes on with the purchase.
+            // The plan is part of the subscription: without it, its button opens the subscription's screen.
             Button { app.paywallShown = true } label: {
                 Label(L("Открыть всю игру"), systemImage: "lock.open.fill")
                     .lineLimit(1)
