@@ -149,6 +149,9 @@ public final class GameModel {
     private var recentHits: [Double] = []
     private var killStreak = 0
     private var decoyTimer = 0.0
+    /// The director's tempo (`FlowDirector`): above 1 new meteors fly slower and come less often, below 1 quicker.
+    /// Meteors already flying keep their speed.
+    public var tempo = 1.0
 
     /// `targetScale`: 1 for the BALANCE.md sizes, `config.smallTargetScale` for small targets, with `zoneFloorPt`
     /// from `config.zoneFloor`. `decoys`: the play has red signs (if balance.json describes them). `startLevel`: the
@@ -394,7 +397,7 @@ public final class GameModel {
             a.shieldPt = spawnShieldPt
             asteroids.append(a)
             events.append(.spawned(a))
-            spawnTimer = BalanceConfig.lerp(config.spawnIntervalSec, d)
+            spawnTimer = BalanceConfig.lerp(config.spawnIntervalSec, d) * tempo
         }
         return events
     }
@@ -490,7 +493,7 @@ public final class GameModel {
         let (start, aimX) = entry(radius: r)
         let aim = Vec2(aimX, earthSurfaceY(atX: aimX))
         let path = aim - start
-        let travel = BalanceConfig.lerp(cls.travelSec, d)
+        let travel = BalanceConfig.lerp(cls.travelSec, d) * tempo
         let v = path * (1 / max(0.1, travel))
         let a = Asteroid(id: nextId, className: name, position: start, velocity: v, radius: r, dwellSec: cls.dwellSec,
                          damage: cls.damage, spawnTime: time, rotation: Double.random(in: 0..<6.28, using: &rng))

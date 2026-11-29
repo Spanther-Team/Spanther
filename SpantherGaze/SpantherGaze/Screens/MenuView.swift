@@ -493,6 +493,10 @@ private struct SettingsSheet: View {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(alignment: .top, spacing: 24) {
                         column(L("Игры")) {
+                            setting(L("ИИ-режиссёр"), L("Держит попадания около 75%: спокойнее, если трудно, быстрее, если легко. Недельный замер не меняет."),
+                                    $app.directorOn, divider: true)
+                            setting(L("Подсказки пантеры"), L("Пантерёнок подскажет, если темно или телефон слишком близко или далеко."),
+                                    $app.coachOn, divider: true)
                             setting(L("Мелкие цели"), smallTargetsHint, $app.smallTargets, divider: true)
                             setting(L("Красные знаки"), L("В метеоритах летят знаки, на которые нельзя смотреть. Ошибки считаются."),
                                     $app.decoysOn, divider: true)

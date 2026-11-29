@@ -186,6 +186,9 @@ public struct MoleGarden: Sendable {
     public let config: MoleConfig
     public let level: Int
     public let pace: MoleLevel
+    /// The director's tempo (`FlowDirector`): above 1 the moles stay up longer and come slower, below 1 quicker.
+    /// Pops already up keep their time.
+    public var tempo = 1.0
     /// Screen size (pt), landscape.
     public let screen: Vec2
     /// The reach floor from the player's calibration (`BalanceConfig.zoneFloor`), 0 for touch.
@@ -283,7 +286,8 @@ public struct MoleGarden: Sendable {
         }
 
         // The rabbit: it hops on to another free hole, or comes on its own clock, never in a mole's place.
-        let rabbitUp = max(config.rabbitMinUpSec, pace.upSec * config.rabbitUpScale)
+        let upSec = pace.upSec * tempo
+        let rabbitUp = max(config.rabbitMinUpSec, upSec * config.rabbitUpScale)
         for h in hops where time + config.riseSec + rabbitUp <= end {
             if let p = popRabbit(at: time, up: rabbitUp, hops: h.hopsLeft - 1, avoid: h.hole) { events.append(.popped(p)) }
         }
@@ -292,11 +296,11 @@ public struct MoleGarden: Sendable {
                let p = popRabbit(at: time, up: rabbitUp, hops: pace.rabbitHops, avoid: nil) {
                 events.append(.popped(p))
             }
-            nextRabbit = time + gap * Double.random(in: 0.75...1.25, using: &random)
+            nextRabbit = time + gap * tempo * Double.random(in: 0.75...1.25, using: &random)
         }
 
         // New pops: none that could not finish coming up before the end. The rabbit does not count toward `maxUp`.
-        if time >= nextPop, time + config.riseSec + pace.upSec <= end {
+        if time >= nextPop, time + config.riseSec + upSec <= end {
             let busy = Set(pops.map(\.hole))
             if pops.filter({ $0.kind != .rabbit }).count < pace.maxUp {
                 var free = config.holes.indices.filter { !busy.contains($0) }
@@ -305,7 +309,7 @@ public struct MoleGarden: Sendable {
                     let r = Double.random(in: 0..<1, using: &random)
                     let kind: MoleKind = r < pace.decoyShare ? .hedgehog
                         : r < pace.decoyShare + pace.goldenShare ? .golden : .mole
-                    let up = kind == .golden ? pace.upSec * 0.8 : pace.upSec
+                    let up = kind == .golden ? upSec * 0.8 : upSec
                     let p = MolePop(id: nextID, hole: hole, kind: kind, start: time,
                                     hideAt: time + config.riseSec + up, bonkedAt: nil)
                     nextID += 1
@@ -314,7 +318,7 @@ public struct MoleGarden: Sendable {
                     events.append(.popped(p))
                 }
             }
-            nextPop = time + pace.gapSec * Double.random(in: 0.75...1.25, using: &random)
+            nextPop = time + pace.gapSec * tempo * Double.random(in: 0.75...1.25, using: &random)
         }
         return events
     }

@@ -86,6 +86,14 @@ final class GameScene: SKScene {
     var showAim = false
 
     private(set) var model: GameModel?
+    /// The AI difficulty director (`FlowDirector`), nil when off. It learns over the play's levels.
+    var director: FlowDirector?
+    /// The director's new tempo after a meteor (burnt or through).
+    var onTempo: ((Double) -> Void)?
+    /// What the director learned, at the end of each level, for the app to keep.
+    var onDirector: ((FlowDirector) -> Void)?
+    /// The tempos this level's meteors came at.
+    private var flowRound = FlowRound()
     private let world = SKNode()
     private var stones: [Int: StoneNode] = [:]
     private var signs: [Int: SignNode] = [:]
@@ -186,6 +194,8 @@ final class GameScene: SKScene {
         chargingID = nil
         let m = GameModel(config: config, screen: Vec2(size.width, size.height), marginPt: marginPt,
                           targetScale: targetScale, zoneFloorPt: zoneFloorPt, decoys: decoysOn, startLevel: startLevel)
+        m.tempo = director?.tempo ?? 1
+        flowRound = FlowRound()
         model = m
         let scale = view?.contentScaleFactor ?? 2
         // The garden behind the play, still when Earth shakes (it is not in `world`).
@@ -411,6 +421,7 @@ final class GameScene: SKScene {
                 hud.decoys += 1
                 onDecoy?(rec, s.position)
             case .destroyed(let a, let rec):
+                flow(hit: true, m)
                 if let stone = stones.removeValue(forKey: a.id) { pop(stone, a, m) }
                 hud.score = m.score
                 hud.fx.lock(at: CGPoint(x: a.position.x, y: a.position.y))
@@ -421,6 +432,7 @@ final class GameScene: SKScene {
             case .starved:
                 break
             case .hitEarth(let a, let rec):
+                flow(hit: false, m)
                 impact(at: sk(a.position), radius: CGFloat(a.radius))
                 stones.removeValue(forKey: a.id)?.removeFromParent()
                 if chargingID == a.id { endCharge() }
@@ -454,7 +466,14 @@ final class GameScene: SKScene {
                 hud.energy = m.energy
                 onGameEvent?("level", m.energy, next)
                 celebrateLevel(finished, next: next, ratio: ratio)
-                onLevelEnd?(finished, ratio)
+                // The plan and the focus get the level's share at its own pace, whatever tempo the director chose.
+                var focusRatio = ratio
+                if director != nil, flowRound.outcomes > 0, abs(flowRound.meanLogTempo) > 1e-6 {
+                    focusRatio = flowRound.standardAccuracy(raw: ratio)
+                }
+                flowRound = FlowRound()
+                if let d = director { onDirector?(d) }
+                onLevelEnd?(finished, focusRatio)
             case .pausedForFace(let on):
                 hud.lookBack = on
             }
@@ -597,6 +616,15 @@ final class GameScene: SKScene {
 
     /// A won level: its card, fireworks over the sky, two rising chimes and the milestone's haptic taps; the play
     /// waits `celebrationSec` for them.
+    /// A meteor's outcome for the director; new meteors come at the tempo it gives.
+    private func flow(hit: Bool, _ m: GameModel) {
+        guard var d = director else { return }
+        flowRound.note(tempo: d.tempo)
+        m.tempo = d.record(hit: hit)
+        director = d
+        onTempo?(m.tempo)
+    }
+
     private func celebrateLevel(_ level: Int, next: Int, ratio: Double) {
         levelsWon += 1
         celebrateUntil = CACurrentMediaTime() + Self.celebrationSec

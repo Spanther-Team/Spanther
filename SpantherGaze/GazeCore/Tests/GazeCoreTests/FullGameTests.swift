@@ -2,14 +2,15 @@ import XCTest
 @testable import GazeCore
 
 final class FullGameTests: XCTestCase {
-    func testOnlyTheFirstPlanDayAndTheWarmUpPlayFree() {
-        XCTAssertTrue(FullGame.allows(.planBlock(day: 1), full: false))
-        XCTAssertFalse(FullGame.allows(.planBlock(day: 2), full: false))
+    func testOnlyTheWarmUpAndTheMeteorsPlayFree() {
         XCTAssertTrue(FullGame.allows(.warmUp, full: false))
-        for m in PlanMode.allCases {
-            XCTAssertFalse(FullGame.allows(.mode(m), full: false))
-            XCTAssertTrue(FullGame.allows(.mode(m), full: true))
+        XCTAssertTrue(FullGame.allows(.mode(.meteors), full: false))
+        for m in PlanMode.allCases where m != .meteors {
+            XCTAssertFalse(FullGame.allows(.mode(m), full: false), "\(m)")
         }
+        for d in [1, 2, 30] { XCTAssertFalse(FullGame.allows(.planBlock(day: d), full: false)) }
+        for m in PlanMode.allCases { XCTAssertTrue(FullGame.allows(.mode(m), full: true)) }
+        XCTAssertTrue(FullGame.allows(.planBlock(day: 1), full: true))
         XCTAssertTrue(FullGame.allows(.planBlock(day: 30), full: true))
     }
 
@@ -21,6 +22,12 @@ final class FullGameTests: XCTestCase {
         XCTAssertFalse(FullGame.grandfathered(originalBuild: "20"))
         XCTAssertFalse(FullGame.grandfathered(originalBuild: nil))
         XCTAssertFalse(FullGame.grandfathered(originalBuild: "abc"))
+    }
+
+    func testThreeMeteorLevelsPlayFree() {
+        XCTAssertTrue((1...3).allSatisfy(FullGame.meteorLevelFree))
+        XCTAssertFalse(FullGame.meteorLevelFree(4))
+        XCTAssertFalse(FullGame.meteorLevelFree(10))
     }
 
     func testSubscriptionOpensTheGameUntilItRunsOut() {

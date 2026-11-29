@@ -75,6 +75,8 @@ struct ArcadeOutcome: Equatable {
     var nextOpen: Bool
     /// Moles: mean time from a mole's start to the blink (s); fishing: mean look until the catch (s).
     var reactionSec: Double? = nil
+    /// The accuracy at the level's own pace when the director changed the tempo (`FlowRound`); nil at tempo 1.
+    var standardAccuracy: Double? = nil
 }
 
 /// One arcade play, shared by both games: the level choice, a 3-2-1, the round on a 60 Hz timer, the eyes through
@@ -129,6 +131,13 @@ class ArcadeSession: ObservableObject, ToonSource {
     var onEnd: ((ArcadeOutcome, Double, Double) -> Void)?
     /// Every 2 s of play: frames per second, GPU ms per frame, whether heat turned shadows off, host s.
     var onPerf: ((Double, Double, Bool, Double) -> Void)?
+    /// The AI difficulty director (`FlowDirector`), nil when it stays out (control check, bot, switched off). It
+    /// learns over the session's rounds; the app keeps it at each round's end.
+    var director: FlowDirector?
+    /// The director's new tempo after a target (host s).
+    var onTempo: ((Double, Double) -> Void)?
+    /// The tempos this round's targets came at.
+    private(set) var flowRound = FlowRound()
 
     init(game: ArcadeGame, byEye: Bool, bot: Bool, zoneFloorPt: Double, roundSec: Double?) {
         self.game = game
@@ -154,6 +163,20 @@ class ArcadeSession: ObservableObject, ToonSource {
     func fillHud(_ hud: inout ArcadeHud, t: Double) {}
 
     func sceneChanged() { toonSceneVersion += 1 }
+
+    /// The round's tempo to start with: the director's, or the level as designed.
+    var startTempo: Double { director?.tempo ?? 1 }
+
+    /// A target's outcome for the director (a hit, or a target that got away): the tempo for the rest of the round,
+    /// nil when the director is off.
+    func flow(hit: Bool, t: Double) -> Double? {
+        guard var d = director else { return nil }
+        flowRound.note(tempo: d.tempo)
+        let tempo = d.record(hit: hit)
+        director = d
+        onTempo?(tempo, host(of: t))
+        return tempo
+    }
 
     /// The pause plate went up (true) or down: the subclass stops what hums.
     func pauseChanged(_ on: Bool) {}
@@ -189,6 +212,9 @@ class ArcadeSession: ObservableObject, ToonSource {
         stars = ArcadeProgress.stars(game)
         var out = o
         out.nextOpen = o.level < ArcadeGame.levels && ArcadeProgress.open(game, level: o.level + 1, stars: stars)
+        if director != nil, flowRound.outcomes > 0, abs(flowRound.meanLogTempo) > 1e-6 {
+            out.standardAccuracy = flowRound.standardAccuracy(raw: o.accuracy)
+        }
         outcome = out
         phase = .done
         paused = false
@@ -219,6 +245,7 @@ class ArcadeSession: ObservableObject, ToonSource {
         guard ArcadeProgress.open(game, level: n, stars: stars) || bot || planLevel != nil else { return }
         level = n
         seedBase &+= 1
+        flowRound = FlowRound()
         makeRound(level: n, seed: seedBase)
         outcome = nil
         stamps = []
@@ -373,7 +400,8 @@ final class MoleSession: ArcadeSession {
     override func makeRound(level: Int, seed: UInt64) {
         var c = MoleConfig()
         if let s = roundSec { c.roundSec = s }
-        let g = MoleGarden(level: level, screen: screen, startTime: 0, seed: seed, zoneFloor: zoneFloorPt, config: c)
+        var g = MoleGarden(level: level, screen: screen, startTime: 0, seed: seed, zoneFloor: zoneFloorPt, config: c)
+        g.tempo = startTempo
         garden = g
         if stage == nil || abs((stage?.camera.screen.x ?? 0) - screen.x) > 0.5 || abs((stage?.camera.screen.y ?? 0) - screen.y) > 0.5 {
             stage = MoleStage(garden: g)
@@ -394,6 +422,7 @@ final class MoleSession: ArcadeSession {
                 onEvent?("mole_pop_\(p.kind.rawValue)", host(of: t), g.holeCenter(p.hole), nil, g.score)
             case .escaped(let p):
                 onEvent?("mole_escaped", host(of: t), g.holeCenter(p.hole), nil, g.score)
+                if let tempo = flow(hit: false, t: t) { garden?.tempo = tempo }
             case .decoyLeft(let p):
                 onEvent?("\(p.kind.rawValue)_left", host(of: t), g.holeCenter(p.hole), nil, g.score)
             case .ended(let r):
@@ -428,6 +457,7 @@ final class MoleSession: ArcadeSession {
             stamp("+\(points)", at: c, p.kind == .golden ? .gold : .good)
             onLabel?(c, host)
             onEvent?(g.lastAssisted ? "mole_hit_assist" : "mole_hit", host, c, reaction, g.score)
+            if let tempo = flow(hit: true, t: t) { garden?.tempo = tempo }
         case let .decoyHit(p)?:
             let c = g.holeCenter(p.hole)
             swings.append(MoleSwing(spot: c, hole: p.hole, time: t, hit: true))
@@ -484,14 +514,18 @@ final class FishingSession: ArcadeSession {
     private var over: [ToonDraw] = []
     private var sounds: PopSounds?
     private var charging = false
+    /// Holds begun since the last catch.
+    private var openLooks = 0
 
     override var toonScene: ToonScene? { stage }
 
     override func makeRound(level: Int, seed: UInt64) {
         var c = FishingConfig()
         if let s = roundSec { c.roundSec = s }
-        let p = FishingPond(level: level, screen: screen, startTime: 0, seed: seed, zoneFloor: zoneFloorPt, config: c)
+        var p = FishingPond(level: level, screen: screen, startTime: 0, seed: seed, zoneFloor: zoneFloorPt, config: c)
+        p.tempo = startTempo
         pond = p
+        openLooks = 0
         if stage == nil || abs((stage?.camera.screen.x ?? 0) - screen.x) > 0.5 || abs((stage?.camera.screen.y ?? 0) - screen.y) > 0.5 {
             stage = PondStage(pond: p)
             sceneChanged()
@@ -510,10 +544,15 @@ final class FishingSession: ArcadeSession {
         for e in events {
             switch e {
             case .looked(let f):
+                openLooks += 1
                 if !bot { sounds?.charge(pan: pan(f.position)) }
                 onEvent?("fish_look_\(f.kind.rawValue)", host(of: t), f.position, nil, p.score)
             case let .caught(f, points, held):
                 endCharge()
+                // For the director: the catch is a hit, and every hold before it that broke off is a miss.
+                for _ in 0..<max(0, openLooks - 1) { if let tempo = flow(hit: false, t: t) { pond?.tempo = tempo } }
+                if let tempo = flow(hit: true, t: t) { pond?.tempo = tempo }
+                openLooks = 0
                 moments.append(PondMoment(kind: .caught(f.kind), spot: f.position, heading: f.heading, time: t))
                 stamp("+\(points)", at: f.position, f.kind == .goldfish ? .gold : .good)
                 if !bot {

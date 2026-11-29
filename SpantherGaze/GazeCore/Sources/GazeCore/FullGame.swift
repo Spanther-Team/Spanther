@@ -1,8 +1,9 @@
 import Foundation
 
 // The game is a subscription (Aziz, 2026-11-29: «у нас платная подписка по 999 тенге будет в итоге»). It downloads
-// free; the calibration, the warm-up and the plan's first day play without it, so a family sees the phone follow the
-// eyes and gets its first focus number before paying. Everything else opens with an auto-renewable subscription
+// free as a very limited game (Aziz, the same day: «супер ограниченную версию игры, ток с калибровкой разминкой и
+// астероидами», «давай 3 уровня макс»): the calibration, the warm-up and the first three meteor levels play without
+// it, so a family sees the phone follow the eyes before paying. Everything else (the plan, the arcades, Wink Beat) opens with an auto-renewable subscription
 // (999 ₸ a month), shared with the family. A free trial week, if any, is an introductory offer set in App Store
 // Connect: the app shows whatever offer the App Store gives it.
 
@@ -27,15 +28,21 @@ public enum FullGame {
     /// The first build sold with the subscription: whoever downloaded an earlier build from the App Store (free, or
     /// 1.0.6 (15) had it gone out as a paid app) keeps the whole game.
     public static let firstPaidBuild = 16
-    /// The plan days that play free.
-    public static let freePlanDays = 1
+    /// The modes that play without the subscription.
+    public static let freeModes: Set<PlanMode> = [.meteors]
+    /// The meteor levels that play without it (Aziz, 2026-11-29: «давай 3 уровня макс»).
+    public static let freeMeteorLevels = 3
 
-    /// Whether `request` plays without the purchase.
+    /// Whether meteor level `n` plays without the subscription.
+    public static func meteorLevelFree(_ n: Int) -> Bool { n <= freeMeteorLevels }
+
+    /// Whether `request` plays without the subscription: the warm-up and the meteors from the menu. The plan, even
+    /// its meteor blocks, is part of the subscription.
     public static func isFree(_ request: PlayRequest) -> Bool {
         switch request {
-        case .planBlock(let day): return day <= freePlanDays
+        case .planBlock: return false
         case .warmUp: return true
-        case .mode: return false
+        case .mode(let m): return freeModes.contains(m)
         }
     }
 

@@ -30,7 +30,7 @@ struct PaywallView: View {
         HStack(alignment: .top, spacing: 24) {
             VStack(alignment: .leading, spacing: 10) {
                 Text(L("Вся игра SPANTHER")).font(Atlas.display(28)).foregroundStyle(Atlas.ink)
-                Text(L("Первый день плана ты уже можешь сыграть бесплатно. Дальше всё открывает подписка."))
+                Text(L("Без подписки открыты калибровка, разминка и 3 уровня Метеоритов. Всё остальное открывает подписка."))
                     .font(Atlas.caption)
                     .foregroundStyle(Atlas.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)

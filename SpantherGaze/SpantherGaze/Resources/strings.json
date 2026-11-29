@@ -2611,10 +2611,6 @@
   "en": "Test build: open without paying",
   "kk": "Сынақ нұсқасы: төлемсіз ашу"
  },
- "Первый день плана ты уже можешь сыграть бесплатно. Дальше всё открывает подписка.": {
-  "en": "You can already play the plan's first day for free. A subscription opens everything after that.",
-  "kk": "Жоспардың бірінші күнін тегін ойнай аласың. Әрі қарай бәрін жазылым ашады."
- },
  "Новые режимы входят в подписку": {
   "en": "New modes come with the subscription",
   "kk": "Жаңа режимдер жазылымға кіреді"
@@ -2698,5 +2694,41 @@
  "Подписка": {
   "en": "Subscription",
   "kk": "Жазылым"
+ },
+ "Без подписки открыты калибровка, разминка и 3 уровня Метеоритов. Всё остальное открывает подписка.": {
+  "en": "Without a subscription you can play the calibration, the warm-up and 3 levels of Meteors. The subscription opens everything else.",
+  "kk": "Жазылымсыз калибрлеу, жаттығу және Метеориттердің 3 деңгейі ашық. Қалғанының бәрін жазылым ашады."
+ },
+ "ИИ-режиссёр": {
+  "en": "AI director",
+  "kk": "ЖИ-режиссёр"
+ },
+ "Держит попадания около 75%: спокойнее, если трудно, быстрее, если легко. Недельный замер не меняет.": {
+  "en": "Keeps hits near 75%: calmer when it is hard, quicker when it is easy. It leaves the weekly check as it is.",
+  "kk": "Дәл тигізуді шамамен 75% деңгейінде ұстайды: қиын болса баяуырақ, оңай болса жылдамырақ. Апталық өлшеуді өзгертпейді."
+ },
+ "Подсказки пантеры": {
+  "en": "Panther tips",
+  "kk": "Пантера кеңестері"
+ },
+ "Пантерёнок подскажет, если темно или телефон слишком близко или далеко.": {
+  "en": "The panther cub tells you when it is dark or the phone is too close or too far.",
+  "kk": "Қараңғы болса немесе телефон тым жақын не тым алыс болса, пантера күшігі айтып береді."
+ },
+ "Темновато. Включи свет или «Ночное зрение» в настройках.": {
+  "en": "It is a bit dark. Turn on a light or Night vision in Settings.",
+  "kk": "Қараңғылау. Шамды немесе баптаулардағы «Түнгі көру» режимін қос."
+ },
+ "Отодвинь телефон чуть дальше от лица.": {
+  "en": "Hold the phone a little further from your face.",
+  "kk": "Телефонды бетіңнен сәл алыстат."
+ },
+ "Поднеси телефон чуть ближе к лицу.": {
+  "en": "Bring the phone a little closer to your face.",
+  "kk": "Телефонды бетіңе сәл жақындат."
+ },
+ "Держи телефон прямо перед лицом: так мне видно твои глаза.": {
+  "en": "Hold the phone straight in front of your face so I can see your eyes.",
+  "kk": "Телефонды тура бетіңнің алдында ұста: сонда көздеріңді көремін."
  }
 }
