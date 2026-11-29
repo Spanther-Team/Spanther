@@ -289,6 +289,7 @@ final class AppModel: ObservableObject {
     /// The subscription screen is up.
     @Published var paywallShown = false
     var storeChanges: AnyCancellable?
+    var accountAccessChanges: AnyCancellable?
     /// The panther's tip on screen while a game is played by eye, nil when none (AppModel+Coach.swift).
     @Published var coachTip: CoachTip?
     var coach = PantherCoach()
@@ -396,6 +397,9 @@ final class AppModel: ObservableObject {
         startPlayClock()
         // The menu's locks and the plan's button follow the purchase.
         storeChanges = store.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
+        // So do an admin's, a tester's or a premium account's (AccountModel.opensWholeGame).
+        accountAccessChanges = account.$account.removeDuplicates().dropFirst()
+            .sink { [weak self] _ in self?.objectWillChange.send() }
         account.onActiveChanged = { [weak self] in self?.playerChangedBySync() }
         bringKeptCalibrationToProfile()
         // A child picked on «Кто играет?» plays under their code, so the plays and the sessions agree. A player

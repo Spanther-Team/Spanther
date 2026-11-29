@@ -35,6 +35,21 @@ final class BackendTests: XCTestCase {
         }
     }
 
+    func testAdminsTestersAndPremiumOpenTheWholeGame() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        func row(_ role: String, premium: String? = nil) throws -> AccountRow {
+            let json = #"[{"id":"a0000000-0000-4000-8000-000000000001","email":null,"language":"ru","role":"\#(role)","premium_until":"# +
+                (premium.map { "\"\($0)\"" } ?? "null") + "}]"
+            return try XCTUnwrap(Backend.decoder.decode([AccountRow].self, from: Data(json.utf8)).first)
+        }
+        XCTAssertTrue(try row("admin").opensWholeGame(at: now))
+        XCTAssertTrue(try row("tester").opensWholeGame(at: now))
+        XCTAssertTrue(try row("tester").isTester)
+        XCTAssertFalse(try row("user").opensWholeGame(at: now))
+        XCTAssertTrue(try row("user", premium: "2027-06-01T00:00:00+00:00").opensWholeGame(at: now))
+        XCTAssertFalse(try row("user", premium: "2020-01-15T00:00:00+00:00").opensWholeGame(at: now), "premium ran out")
+    }
+
     // MARK: Errors
 
     func testServerErrorsReadAsReasons() {

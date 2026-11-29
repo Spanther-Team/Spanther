@@ -11,7 +11,9 @@ set role supabase_auth_admin;
 insert into auth.users (id, email) values (:A, 'a@test'), (:B, 'b@test');
 reset role;
 do $$ begin
-    assert (select count(*) from public.accounts where role = 'user') = 2, 'every sign-up gets a user account';
+    assert (select count(*) from public.accounts where role = 'user'
+            and id in ('a0000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000002')) = 2,
+           'every sign-up gets a user account';
     assert (select email from public.accounts where id = 'b0000000-0000-4000-8000-000000000002') = 'b@test',
            'the account keeps the sign-in email';
 end $$;
@@ -200,7 +202,8 @@ select public.set_premium(:B, '2027-11-26Z') \g /dev/null
 do $$ begin
     assert (select premium_until from public.accounts where id = 'b0000000-0000-4000-8000-000000000002') = '2027-11-26Z',
            'the admin gives premium';
-    assert (select count(*) from public.accounts) = 2, 'the admin sees every account';
+    -- A, B and the early sign-up that test/run.sh adds before the migrations.
+    assert (select count(*) from public.accounts) = 3, 'the admin sees every account';
     assert (select id from public.accounts where lower(email) = 'b2@test') = 'b0000000-0000-4000-8000-000000000002',
            'the admin finds a person by email';
     assert (select count(*) from public.admin_log

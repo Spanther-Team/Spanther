@@ -24,7 +24,7 @@ struct PaywallView: View {
             }
         }
         .task { await store.refresh() }
-        .onChange(of: store.full) { _, full in if full { close() } }
+        .onChange(of: app.fullGame) { _, full in if full { close() } }
     }
 
     private var card: some View {

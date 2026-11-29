@@ -3,12 +3,13 @@ import Foundation
 // The whole game is a subscription (`FullGame`, `PurchaseStore`): the calibration, the warm-up and meteor levels 1 to
 // 3 play free; every other play asks for the subscription first. The CI bots and the report shots play without it.
 extension AppModel {
-    /// The whole game is open: bought, shared by the family, downloaded before it was sold, or a test run.
+    /// The whole game is open: subscribed (or shared by the family), downloaded before it was sold, an admin's,
+    /// tester's or premium account signed in, or a test run.
     var fullGame: Bool {
         #if DEBUG
         if demoReport != nil { return true }
         #endif
-        return store.full || autoplay != nil
+        return store.full || account.opensWholeGame || autoplay != nil
     }
 
     /// What opening `mode` asks for: a block of today's plan when the plan opened it, else the mode from the menu.

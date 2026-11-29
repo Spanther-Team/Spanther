@@ -239,7 +239,12 @@ public struct AccountRow: Decodable, Equatable, Sendable {
     }
 
     public var isAdmin: Bool { role == "admin" }
+    /// A developer or tester (Aziz, 2026-11-29): the whole game without the subscription.
+    public var isTester: Bool { role == "tester" }
     public func premium(at now: Date) -> Bool { premiumUntil.map { $0 > now } ?? false }
+    /// Whether this account opens the whole game on any phone it signs in on: an admin, a tester, or premium given by
+    /// an admin. A bought subscription is Apple's (StoreKit on the phone), not the account's.
+    public func opensWholeGame(at now: Date) -> Bool { isAdmin || isTester || premium(at: now) }
 
     enum CodingKeys: String, CodingKey { case id, email, language, role, premiumUntil = "premium_until" }
 
