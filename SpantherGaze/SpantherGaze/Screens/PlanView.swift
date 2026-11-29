@@ -5,12 +5,18 @@ import SwiftUI
 /// training: the screen measures caught targets, never health.
 struct PlanView: View {
     @EnvironmentObject var app: AppModel
+    /// The parent's report in words is up.
+    @State private var report = false
 
     var body: some View {
         ViewThatFits(in: .vertical) {
             content
             ScrollView { content }
         }
+        .overlay {
+            if report { ParentReportCard(account: app.account, shown: $report).transition(.opacity) }
+        }
+        .animation(Atlas.snap, value: report)
     }
 
     private var content: some View {
@@ -50,6 +56,17 @@ struct PlanView: View {
                     .foregroundStyle(Atlas.inkSoft)
             }
             Spacer(minLength: 8)
+            // The report is part of the subscription (its App Store description says so): without it, the subscription.
+            Button { if app.fullGame { report = true } else { app.paywallShown = true } } label: {
+                Label(L("Отчёт"), systemImage: "text.quote")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(Atlas.ink)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 40)
+                    .atlasChip()
+            }
+            .fixedSize()
+            .accessibilityLabel(L("Отчёт для родителей"))
             HStack(spacing: 6) {
                 Image(systemName: "timer")
                 Text(L("Сегодня в игре: {0} мин", app.playedTodayMinutes))
@@ -184,6 +201,12 @@ private struct PlanTodayPlate: View {
                         .foregroundStyle(now.focus >= first.focus ? Atlas.emerald : Atlas.inkSoft)
                 }
                 Text(L("Следующий день откроется завтра.")).font(Atlas.caption).foregroundStyle(Atlas.inkSoft)
+                if !app.fullGame {
+                    Button { app.paywallShown = true } label: {
+                        Label(L("Открыть всю игру"), systemImage: "lock.open.fill").padding(.horizontal, 12)
+                    }
+                    .buttonStyle(AtlasPrimaryButton(fill: Atlas.gold))
+                }
             }
         } else if app.planComplete {
             Text(L("Все 30 дней пройдены! Сравни замеры справа.")).font(Atlas.title).foregroundStyle(Atlas.ink)
@@ -191,7 +214,22 @@ private struct PlanTodayPlate: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(L("На сегодня всё. Отличная работа!")).font(Atlas.title).foregroundStyle(Atlas.ink)
                 Text(L("Следующий день откроется завтра.")).font(Atlas.caption).foregroundStyle(Atlas.inkSoft)
+                if !app.fullGame {
+                    Button { app.paywallShown = true } label: {
+                        Label(L("Открыть всю игру"), systemImage: "lock.open.fill").padding(.horizontal, 12)
+                    }
+                    .buttonStyle(AtlasPrimaryButton(fill: Atlas.gold))
+                }
             }
+        } else if !app.fullGame, !FullGame.isFree(.planBlock(day: day.number)) {
+            // The plan is part of the subscription: without it, its button opens the subscription's screen.
+            Button { app.paywallShown = true } label: {
+                Label(L("Открыть всю игру"), systemImage: "lock.open.fill")
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, 12)
+            }
+            .buttonStyle(AtlasPrimaryButton(fill: Atlas.gold))
         } else {
             let next = run.map { $0.day.blocks[$0.index] } ?? day.blocks.first
             Button { app.playPlanBlock() } label: {

@@ -76,7 +76,7 @@ extension AppModel {
             guard !t.doneToday, !planComplete else { return }
             planRun = PlanRun(day: DailyPlan.day(t.number, history: plan), owner: profiles.active?.id)
         }
-        guard let b = planBlock else { return }
+        guard let b = planBlock, let day = planRun?.day.number, mayPlay(.planBlock(day: day)) else { return }
         planBlockOpen = true
         let byEye = eyeTrackingSupported
         switch b.mode {
@@ -97,6 +97,14 @@ extension AppModel {
     func meteorLevelEnded(_ level: Int, ratio: Double) {
         // After the level's celebration (3.4 s).
         playEnded(.meteors, accuracy: ratio, reactionSec: nil, after: 3.6)
+        // Without the subscription the meteors stop after level 3: back to the menu, with the subscription's screen.
+        if !fullGame, !FullGame.meteorLevelFree(level + 1) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3.4) { [weak self] in
+                guard let self, self.route == .game, !self.fullGame else { return }
+                self.route = .menu
+                self.paywallShown = true
+            }
+        }
     }
 
     /// A round, a song or a meteor level ended. Its focus goes into the log for the time of day; when it was the

@@ -86,12 +86,19 @@ struct RootView: View {
             // them keeps growing).
             .id(startGate.language)
             .environment(\.locale, Loc.locale)
+            if let tip = app.coachTip {
+                CoachTipCard(tip: tip)
+                    .id(tip)
+                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+            }
             if app.restReminder { RestReminderCard().transition(.opacity) }
+            if app.paywallShown { PaywallView(store: app.store).transition(.opacity) }
             if app.showDebug { DebugOverlay().allowsHitTesting(false) }
         }
         // A new menu screen springs in from the right; the old one fades under it. Never into the probe: its 90
         // seconds start with the screen and must start on a still page.
         .animation(app.route == .probe ? nil : Atlas.snap, value: app.route)
+        .animation(Atlas.snap, value: app.coachTip)
         // Ink on paper everywhere but the wink test, which keeps the old dark look.
         .preferredColorScheme(app.route == .winkTest ? .dark : .light)
     }

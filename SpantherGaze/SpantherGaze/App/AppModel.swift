@@ -1,4 +1,5 @@
 import AVFoundation
+import Combine
 import Foundation
 import QuartzCore
 import UIKit
@@ -145,6 +146,14 @@ final class AppModel: ObservableObject {
     /// Adds the aim adapter's correction to the gaze. Off: the adapter still learns and the CSV still shows its
     /// correction, but the aim is the calibrated model's alone, for comparing the two on the phone.
     @Published var adaptAim = true
+    /// The AI difficulty director (AppModel+Director.swift): on unless switched off in the settings.
+    @Published var directorOn = UserDefaults.standard.object(forKey: "director.on") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(directorOn, forKey: "director.on") }
+    }
+    /// The panther's tips during play by eye (AppModel+Coach.swift): on unless switched off in the settings.
+    @Published var coachOn = UserDefaults.standard.object(forKey: "coach.on") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(coachOn, forKey: "coach.on") }
+    }
     /// Night vision: for playing in a dark room. ARKit's face tracking needs some light (Apple says it does not
     /// work in total darkness), and there the only light on the face is the screen's. So the screen goes to full
     /// brightness on the play screens, the camera runs at its slowest frame rate for a longer exposure, and the
@@ -274,6 +283,16 @@ final class AppModel: ObservableObject {
     var playTime = PlayTimeGuard(day: "")
     var playClock: Timer?
     var playClockTicks = 0
+
+    // The subscription (AppModel+Store.swift).
+    let store = PurchaseStore()
+    /// The subscription screen is up.
+    @Published var paywallShown = false
+    var storeChanges: AnyCancellable?
+    var accountAccessChanges: AnyCancellable?
+    /// The panther's tip on screen while a game is played by eye, nil when none (AppModel+Coach.swift).
+    @Published var coachTip: CoachTip?
+    var coach = PantherCoach()
     /// The report of the rhythm play that just ended, for its results screen.
     @Published private(set) var rhythmSummary: SessionSummary?
     private var rhythmTimer: Timer?
@@ -358,6 +377,7 @@ final class AppModel: ObservableObject {
             childCode = "К-07"
             if demo == "summary" { lastSummary = sessions.last { $0.game == .meteors && $0.childCode == "К-07" } }
             if demo == "plan" { route = .plan }
+            if demo == "paywall" { paywallShown = true }
         }
         #endif
         tracker.onSample = { [weak self] s in self?.handle(s) }
@@ -375,6 +395,11 @@ final class AppModel: ObservableObject {
         ArcadeProgress.profiles = profiles
         reloadPlan()
         startPlayClock()
+        // The menu's locks and the plan's button follow the purchase.
+        storeChanges = store.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
+        // So do an admin's, a tester's or a premium account's (AccountModel.opensWholeGame).
+        accountAccessChanges = account.$account.removeDuplicates().dropFirst()
+            .sink { [weak self] _ in self?.objectWillChange.send() }
         account.onActiveChanged = { [weak self] in self?.playerChangedBySync() }
         bringKeptCalibrationToProfile()
         // A child picked on «Кто играет?» plays under their code, so the plays and the sessions agree. A player
@@ -842,6 +867,7 @@ final class AppModel: ObservableObject {
                 checkHealth()
             }
         }
+        coachFrame(time: s.timestamp, faceFound: s.features != nil, light: s.light)
         if route == .probe, let p = probe, p.phase == .running {
             // Every tracked frame of the probe, with the target it shows, into the session's CSV.
             let host = s.timestamp
@@ -960,6 +986,7 @@ final class AppModel: ObservableObject {
     /// Opens Wink Beat's difficulty choice. By eye it needs the session's calibration first.
     /// Opens Wink Beat by eye where the phone tracks faces, else (or with `byEye: false`) by finger.
     func openWinkBeat(byEye wanted: Bool = true) {
+        guard mayPlay(playRequest(.circles)) else { return }
         let byEye = wanted && eyeTrackingSupported
         mode = byEye ? .eyes : .touch
         if byEye, model == nil {
@@ -1043,6 +1070,7 @@ final class AppModel: ObservableObject {
     /// Opens an arcade's level choice: by eye where the phone tracks faces (after the session's calibration), else
     /// (or with `byEye: false`) by finger.
     func openArcade(_ game: ArcadeGame, byEye wanted: Bool = true) {
+        guard mayPlay(playRequest(game == .moles ? .moles : .fishing)) else { return }
         let byEye = wanted && eyeTrackingSupported
         mode = byEye ? .eyes : .touch
         if byEye, model == nil {
@@ -1092,6 +1120,7 @@ final class AppModel: ObservableObject {
             ? MoleSession(game: .moles, byEye: byEye, bot: bot, zoneFloorPt: floor, roundSec: roundSec)
             : FishingSession(game: .fishing, byEye: byEye, bot: bot, zoneFloorPt: floor, roundSec: roundSec)
         s.planLevel = planned?.level
+        s.director = director(for: planMode, control: planned?.control ?? false, bot: bot)
         let teach = byEye && !bot
         s.onLabel = { [weak self] target, host in
             // A blink that bonked a mole or a hold that caught a fish: the player looked at it, so the aim learns from it.
@@ -1106,11 +1135,19 @@ final class AppModel: ObservableObject {
         s.onPerf = { [weak self] fps, gpuMs, shadowsOff, host in
             self?.logger.arcadePerf(time: host, game: game.rawValue, fps: fps, gpuMs: gpuMs, shadowsOff: shadowsOff)
         }
-        s.onEnd = { [weak self] o, start, end in
+        s.onEnd = { [weak self, weak s] o, start, end in
             self?.logger.arcade(kind: "arcade_end", time: end, game: game.rawValue, level: o.level, score: o.score,
                                 accuracy: o.accuracy, stars: o.stars)
             self?.keepArcade(o, byEye: byEye, seconds: end - start)
-            if !bot { self?.playEnded(planMode, accuracy: o.accuracy, reactionSec: o.reactionSec, after: 2.5) }
+            if let d = s?.director { self?.keepDirector(d, for: planMode) }
+            // The focus and the plan take the accuracy at the level's own pace, whatever tempo the director chose.
+            if !bot {
+                self?.playEnded(planMode, accuracy: o.standardAccuracy ?? o.accuracy, reactionSec: o.reactionSec, after: 2.5)
+            }
+        }
+        s.onTempo = { [weak self] tempo, host in
+            // The director's tempo after each target, in the reaction column of a `director_tempo` row.
+            self?.logger.arcade(kind: "director_tempo", time: host, game: game.rawValue, reaction: tempo)
         }
         return s
     }
@@ -1553,6 +1590,7 @@ final class AppModel: ObservableObject {
 
     /// «Играть глазами» on the meteors: on the session's calibration, or after one when there is none yet.
     func playMeteorsByEye() {
+        guard mayPlay(playRequest(.meteors)) else { return }
         mode = .eyes
         if model == nil {
             beginCalibration(then: .game)

@@ -14,5 +14,9 @@ for _ in $(seq 60); do
 done
 run() { docker exec -i "$name" psql -U postgres -h 127.0.0.1 -v ON_ERROR_STOP=1 -q "$@"; }
 run < test/auth_stub.sql
+# Someone who signed up before the migrations ran (roles_test.sql checks the backfill gave them an account).
+echo "insert into auth.users (id, email) values ('e0000000-0000-4000-8000-000000000007', 'g@test');" | run
 for f in supabase/migrations/*.sql; do run < "$f"; done
 run < test/rls_test.sql
+run < test/ai_reports_test.sql
+run < test/roles_test.sql

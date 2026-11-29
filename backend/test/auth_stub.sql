@@ -14,8 +14,8 @@ grant usage on schema auth to anon, authenticated, supabase_auth_admin;
 grant execute on function auth.uid() to anon, authenticated;
 grant select, insert, update, delete on auth.users to supabase_auth_admin;
 
--- Supabase grants the API roles everything on new tables in public and leaves the rest to row level security.
+-- Projects made since 2025 (ours, hmwcfvfnngexdfzwzmtq, checked 2026-11-29) give the API roles no select, insert,
+-- update or delete on new tables in public: each migration grants what the app needs by name
+-- (20261129130000_api_grants.sql). Functions stay executable by everyone unless a migration revokes it.
 grant usage on schema public to anon, authenticated, service_role;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
-alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+alter default privileges in schema public grant references, trigger, truncate on tables to anon, authenticated, service_role;

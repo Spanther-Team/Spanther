@@ -209,12 +209,21 @@ struct AccountPanel: View {
                     .lineLimit(1).minimumScaleFactor(0.7)
                 HStack(spacing: 8) {
                     if account.account?.isAdmin == true { badge(L("Админ"), Atlas.gold) }
+                    if account.account?.isTester == true { badge(L("Тестер"), Atlas.emerald) }
                     if let until = account.account?.premiumUntil, until > Date() {
                         badge(L("Премиум до {0}", until.formatted(.dateTime.day().month(.abbreviated).year()
                             .locale(Loc.locale))), Atlas.sky)
                     }
                 }
                 Text(Self.status(account.status)).font(Atlas.caption).foregroundStyle(Atlas.inkSoft)
+                if account.status == .failed, let why = account.syncProblem {
+                    // The server's answer, so a screenshot says what to fix.
+                    Text(L("Причина: {0}", why))
+                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                        .foregroundStyle(Atlas.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .textSelection(.enabled)
+                }
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)

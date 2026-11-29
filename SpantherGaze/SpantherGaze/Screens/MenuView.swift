@@ -1,4 +1,5 @@
 import QuartzCore
+import StoreKit
 import SwiftUI
 
 /// The main menu in the atlas look: the mark, the child's sessions and the settings in the top row, the three games
@@ -136,21 +137,32 @@ struct MenuView: View {
             .layoutPriority(1)
             // Who plays, a new calibration, and the child's sessions with the code they are saved under; just the
             // icons where the row is narrow.
+            // Before the purchase, «Вся игра» goes last; where the row is too narrow for it (the iPhone SE) it stays
+            // off the header, and any mode still opens the purchase.
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 12) {
                     profileChip(withName: true)
                     calibrationButton(withTitle: true)
                     sessionsButton(withTitle: true)
+                    fullGameChip(withTitle: true)
                 }
                 HStack(spacing: 12) {
                     profileChip(withName: true)
                     calibrationButton(withTitle: false)
                     sessionsButton(withTitle: true)
+                    fullGameChip(withTitle: true)
                 }
                 HStack(spacing: 12) {
                     profileChip(withName: true)
                     calibrationButton(withTitle: false)
                     sessionsButton(withTitle: false)
+                    fullGameChip(withTitle: true)
+                }
+                HStack(spacing: 12) {
+                    profileChip(withName: false)
+                    calibrationButton(withTitle: false)
+                    sessionsButton(withTitle: false)
+                    fullGameChip(withTitle: false)
                 }
                 HStack(spacing: 12) {
                     profileChip(withName: false)
@@ -177,6 +189,26 @@ struct MenuView: View {
                     .atlasChip()
             }
             .accessibilityLabel(L("Настройки"))
+        }
+    }
+
+    /// Before the purchase: the way to buy the whole game. Nothing once it is bought.
+    @ViewBuilder
+    private func fullGameChip(withTitle: Bool) -> some View {
+        if !app.fullGame {
+            Button { app.paywallShown = true } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "lock.open.fill")
+                    if withTitle { Text(L("Вся игра")).lineLimit(1) }
+                }
+                .font(.system(size: 15, weight: .heavy, design: .rounded))
+                .foregroundStyle(Atlas.ink)
+                .padding(.horizontal, withTitle ? 12 : 0)
+                .frame(minWidth: 44, minHeight: 44)
+                .atlasChip(fill: Atlas.gold)
+                .fixedSize()
+            }
+            .accessibilityLabel(L("Открыть всю игру"))
         }
     }
 
@@ -303,10 +335,7 @@ struct MenuView: View {
                   Button { app.playMeteorsByEye() } label: { buttonText(L("Играть глазами")) }
                       .buttonStyle(AtlasPrimaryButton())
                       .disabled(!app.eyeTrackingSupported)
-                  fingerButton(L("Играть пальцем")) {
-                      app.mode = .touch
-                      app.route = .game
-                  }
+                  fingerButton(L("Играть пальцем")) { app.playMeteorsByFinger() }
               })
     }
 
@@ -449,6 +478,7 @@ private struct SettingsSheet: View {
     let onWinkTest: () -> Void
     /// The same for Wink Beat's sound sync check.
     let onSyncCheck: () -> Void
+    @State private var manageSubscription = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -463,6 +493,10 @@ private struct SettingsSheet: View {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(alignment: .top, spacing: 24) {
                         column(L("Игры")) {
+                            setting(L("ИИ-режиссёр"), L("Держит попадания около 75%: спокойнее, если трудно, быстрее, если легко. Недельный замер не меняет."),
+                                    $app.directorOn, divider: true)
+                            setting(L("Подсказки пантеры"), L("Пантерёнок подскажет, если темно или телефон слишком близко или далеко."),
+                                    $app.coachOn, divider: true)
                             setting(L("Мелкие цели"), smallTargetsHint, $app.smallTargets, divider: true)
                             setting(L("Красные знаки"), L("В метеоритах летят знаки, на которые нельзя смотреть. Ошибки считаются."),
                                     $app.decoysOn, divider: true)
@@ -485,6 +519,12 @@ private struct SettingsSheet: View {
                         Button(action: onSyncCheck) { Label(L("Синхронизация звука"), systemImage: "metronome") }
                         ShareLink(item: app.logURL) { Label(L("CSV последней сессии"), systemImage: "square.and.arrow.up") }
                             .accessibilityLabel(L("Экспорт CSV последней сессии"))
+                        if app.store.subscribed {
+                            // App Store's own sheet: change or cancel the subscription without leaving the game.
+                            Button { manageSubscription = true } label: {
+                                Label(L("Подписка"), systemImage: "creditcard")
+                            }
+                        }
                         Spacer(minLength: 0)
                     }
                     .font(Atlas.caption.weight(.semibold))
@@ -503,6 +543,7 @@ private struct SettingsSheet: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Atlas.paper.ignoresSafeArea())
         .environment(\.colorScheme, .light)
+        .manageSubscriptionsSheet(isPresented: $manageSubscription)
     }
 
     /// «на 30% меньше», with the share from balance.json, and the floor under the hit zone.

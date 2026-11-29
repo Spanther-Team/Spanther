@@ -128,6 +128,8 @@ public struct FishingPond: Sendable {
     public let config: FishingConfig
     public let level: Int
     public let pace: FishingLevel
+    /// The director's tempo (`FlowDirector`): above 1 the fish swim slower, below 1 quicker. The hold stays the same.
+    public var tempo = 1.0
     public let screen: Vec2
     public var zoneFloor: Double
     public let startTime: Double
@@ -203,7 +205,8 @@ public struct FishingPond: Sendable {
         for i in fish.indices {
             let sp = FishSpecies.of(fish[i].kind)
             let looked = lockedFish == fish[i].id
-            swim(&fish[i], dt: dt, time: time, speed: sp.speed * pace.speedScale * (looked ? config.lookedSlowdown : 1))
+            swim(&fish[i], dt: dt, time: time,
+                 speed: sp.speed * pace.speedScale / max(tempo, 0.1) * (looked ? config.lookedSlowdown : 1))
             if looked {
                 fish[i].interest = min(1, fish[i].interest + dt / holdSec(fish[i]))
                 if fish[i].interest >= 1, caught == nil { caught = i }

@@ -204,7 +204,7 @@ struct GateCopy {
     static let ru = GateCopy(
         title: "Перед началом",
         privacyTitle: "Конфиденциальность",
-        privacy: "Видео с камеры не записывается и никуда не отправляется: лицо и взгляд обрабатываются только на этом телефоне, в реальном времени. Результаты игр хранятся здесь же. Только если войти в аккаунт, почта, имена и годы рождения игроков и их результаты копируются на наш сервер, чтобы видеть их на других устройствах.",
+        privacy: "Видео с камеры не записывается и никуда не отправляется: лицо и взгляд обрабатываются только на этом телефоне, в реальном времени. Результаты игр хранятся здесь же. Только если войти в аккаунт, почта, имена и годы рождения игроков и их результаты копируются на наш сервер, чтобы видеть их на других устройствах. Если взрослый попросит отчёт словами от ИИ, нашему серверу и ИИ-сервису уходят только цифры недели, без имени.",
         policy: "Политика конфиденциальности",
         cameraTitle: "Камера",
         camera: "В SPANTHER играют движением глаз, поэтому нужна фронтальная камера. Без доступа к ней играть нельзя.",
@@ -220,7 +220,7 @@ struct GateCopy {
     static let kk = GateCopy(
         title: "Бастамас бұрын",
         privacyTitle: "Құпиялылық",
-        privacy: "Камера бейнесі жазылмайды және ешқайда жіберілмейді: бет пен көзқарас тек осы телефонда, нақты уақытта өңделеді. Ойын нәтижелері осы телефонда сақталады. Тек аккаунтқа кірсеңіз ғана пошта, ойыншылардың аты, туған жылы және нәтижелері басқа құрылғыларда көру үшін біздің серверге көшіріледі.",
+        privacy: "Камера бейнесі жазылмайды және ешқайда жіберілмейді: бет пен көзқарас тек осы телефонда, нақты уақытта өңделеді. Ойын нәтижелері осы телефонда сақталады. Тек аккаунтқа кірсеңіз ғана пошта, ойыншылардың аты, туған жылы және нәтижелері басқа құрылғыларда көру үшін біздің серверге көшіріледі. Ересек адам ЖИ-ден сөзбен есеп сұраса, біздің серверге және ЖИ-сервисіне тек аптаның сандары кетеді, атсыз.",
         policy: "Құпиялылық саясаты",
         cameraTitle: "Камера",
         camera: "SPANTHER көз қозғалысымен ойналады, сондықтан алдыңғы камера керек. Оған рұқсат болмаса, ойнауға болмайды.",
@@ -236,7 +236,7 @@ struct GateCopy {
     static let en = GateCopy(
         title: "Before you start",
         privacyTitle: "Privacy",
-        privacy: "Camera video is never recorded or sent anywhere: your face and gaze are processed only on this phone, in real time. Game results are kept on this phone. Only if you sign in are your email, the players' names and birth years and their results copied to our server, so you can see them on your other devices.",
+        privacy: "Camera video is never recorded or sent anywhere: your face and gaze are processed only on this phone, in real time. Game results are kept on this phone. Only if you sign in are your email, the players' names and birth years and their results copied to our server, so you can see them on your other devices. If an adult asks for an AI report, only the week's numbers go to our server and an AI service, without the name.",
         policy: "Privacy Policy",
         cameraTitle: "Camera",
         camera: "SPANTHER is played with eye movements, so it needs the front camera. Without camera access you can't play.",

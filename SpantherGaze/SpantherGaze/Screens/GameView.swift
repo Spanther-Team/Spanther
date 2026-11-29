@@ -47,6 +47,7 @@ struct GameView: View {
         s.zoneFloorPt = app.zoneFloorPt
         s.decoysOn = app.decoysOn
         s.startLevel = app.planMeteorLevel ?? 1
+        s.director = app.director(for: .meteors, control: false, bot: app.autoplay != nil)
         let model = app
         #if DEBUG
         s.autoplay = app.autoplay != nil
@@ -64,6 +65,8 @@ struct GameView: View {
         s.pendingBlinks = { [weak model] in model?.pendingBlinks ?? 0 }
         s.onGameEvent = { [weak model] kind, energy, level in model?.logGameEvent(kind: kind, energy: energy, level: level) }
         s.onLevelEnd = { [weak model] level, ratio in model?.meteorLevelEnded(level, ratio: ratio) }
+        s.onDirector = { [weak model] d in model?.keepDirector(d, for: .meteors) }
+        s.onTempo = { [weak model] tempo in model?.logDirectorTempo(tempo, game: "meteors") }
         s.onLookedAt = { [weak model] p in model?.lookedAtMeteor = p }
         app.playFX = s.hud.fx
         return s

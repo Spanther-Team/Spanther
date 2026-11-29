@@ -20,6 +20,9 @@ final class AccountModel: ObservableObject {
     @Published private(set) var session: AuthSession?
     @Published private(set) var account: AccountRow?
     @Published private(set) var status: SyncStatus = .idle
+    /// What the last failed sync ran into, for the account screen: the step and the server's answer (code and
+    /// message, no personal data). Nil once a sync goes through.
+    @Published private(set) var syncProblem: String?
     /// The server ended this phone's sign-in: the password changed on another phone, or the account was deleted.
     @Published var endedElsewhere = false
 
@@ -37,6 +40,8 @@ final class AccountModel: ObservableObject {
     private var running = false
     private var again = false
     private var soon: Task<Void, Never>?
+    /// The sync's step now, for `syncProblem`.
+    private var syncStep = ""
 
     private static let installedKey = "account.installed"
 
@@ -68,6 +73,30 @@ final class AccountModel: ObservableObject {
     }
 
     var signedIn: Bool { session != nil }
+
+    /// The signed-in account opens the whole game (an admin, a tester, or premium from an admin; Aziz, 2026-11-29).
+    /// From the server's last answer, kept on the phone so it holds offline and right after launch.
+    var opensWholeGame: Bool {
+        guard let s = session else { return false }
+        if let a = account { return a.opensWholeGame(at: Date()) }
+        let d = UserDefaults.standard
+        guard d.string(forKey: Self.accessIDKey) == s.userID.uuidString else { return false }
+        let role = d.string(forKey: Self.accessRoleKey) ?? "user"
+        let until = d.double(forKey: Self.accessPremiumKey)
+        return role == "admin" || role == "tester" || (until > 0 && Date(timeIntervalSince1970: until) > Date())
+    }
+
+    private static let accessIDKey = "account.access.id"
+    private static let accessRoleKey = "account.access.role"
+    private static let accessPremiumKey = "account.access.premium"
+
+    /// Keeps what the account opens (nil: signed out, forget it).
+    private func keepAccess(_ a: AccountRow?) {
+        let d = UserDefaults.standard
+        d.set(a?.id.uuidString, forKey: Self.accessIDKey)
+        d.set(a?.role, forKey: Self.accessRoleKey)
+        d.set(a?.premiumUntil?.timeIntervalSince1970 ?? 0, forKey: Self.accessPremiumKey)
+    }
 
     // MARK: Signing in
 
@@ -129,6 +158,13 @@ final class AccountModel: ObservableObject {
         drop(endedElsewhere: false)
     }
 
+    /// The AI's wording of the parent's report (Edge Function parent-report); throws when signed out.
+    @MainActor
+    func parentReport(_ facts: ReportFacts) async throws -> String {
+        guard let keeper else { throw BackendError(.signedOut) }
+        return try await keeper.call { b, s in try await b.parentReport(facts, s) }
+    }
+
     /// Deletes the account at once, with its players, progress and plays on the server. The players on this phone
     /// stay as the phone's own.
     @MainActor
@@ -177,6 +213,8 @@ final class AccountModel: ObservableObject {
         session = nil
         account = nil
         status = .idle
+        syncProblem = nil
+        keepAccess(nil)
         KeychainSession.save(nil)
         self.endedElsewhere = endedElsewhere
     }
@@ -215,12 +253,21 @@ final class AccountModel: ObservableObject {
             again = false
             do {
                 try await syncOnce(keeper)
-                if self.keeper === keeper { status = .synced(Date()) }
+                if self.keeper === keeper {
+                    status = .synced(Date())
+                    syncProblem = nil
+                }
             } catch let e as BackendError {
-                if self.keeper === keeper { status = e.reason == .offline ? .offline : e.reason == .signedOut ? .idle : .failed }
+                if self.keeper === keeper {
+                    status = e.reason == .offline ? .offline : e.reason == .signedOut ? .idle : .failed
+                    syncProblem = status == .failed ? Self.problem(step: syncStep, e.status, e.code, e.message) : nil
+                }
                 again = false
             } catch {
-                if self.keeper === keeper { status = .failed }
+                if self.keeper === keeper {
+                    status = .failed
+                    syncProblem = Self.problem(step: syncStep, nil, "", String(describing: error))
+                }
                 again = false
             }
         } while again && self.keeper === keeper
@@ -231,20 +278,25 @@ final class AccountModel: ObservableObject {
     /// plays waiting.
     @MainActor
     private func syncOnce(_ keeper: SessionKeeper) async throws {
+        syncStep = "accounts"
         let account = try await keeper.call { b, s in try await b.account(s) }
         guard self.keeper === keeper else { return }
         self.account = account
+        keepAccess(account)
+        syncStep = "profiles"
         let server = try await keeper.call { b, s in try await b.pullProfiles(s) }
         guard self.keeper === keeper else { return }
         let before = profiles.book.activeID
         let rows = profiles.takeIn(server, account: account.id, state: &state, played: plays.players)
         save()
         if profiles.book.activeID != before { onActiveChanged?() }
+        syncStep = "profiles, send"
         let sent = try await ProfileSync.send(rows) { batch in try await keeper.call { b, s in try await b.push(batch, s) } }
         guard self.keeper === keeper else { return }
         ProfileSync.sent(sent.sent, state: &state)
         save()
         let ready = plays.ready(for: state.synced)
+        syncStep = "plays"
         let played = try await ProfileSync.send(ready) { batch in try await keeper.call { b, s in try await b.push(batch, s) } }
         guard self.keeper === keeper else { return }
         plays.remove(Set((played.sent + played.refused).map(\.id)))
@@ -261,6 +313,13 @@ final class AccountModel: ObservableObject {
     private func save() {
         try? store?.save(state)
         try? store?.save(plays)
+    }
+
+    /// «accounts: 404 PGRST205 Could not find the table…», cut to one short paragraph.
+    private static func problem(step: String, _ status: Int?, _ code: String, _ message: String) -> String {
+        let head = [step, status.map { $0 > 0 ? String($0) : "" } ?? "", code].filter { !$0.isEmpty }
+        let text = head.joined(separator: " ") + (message.isEmpty ? "" : ": " + message)
+        return text.count > 180 ? String(text.prefix(180)) + "…" : text
     }
 }
 
