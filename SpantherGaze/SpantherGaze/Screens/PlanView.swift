@@ -5,12 +5,18 @@ import SwiftUI
 /// training: the screen measures caught targets, never health.
 struct PlanView: View {
     @EnvironmentObject var app: AppModel
+    /// The parent's report in words is up.
+    @State private var report = false
 
     var body: some View {
         ViewThatFits(in: .vertical) {
             content
             ScrollView { content }
         }
+        .overlay {
+            if report { ParentReportCard(account: app.account, shown: $report).transition(.opacity) }
+        }
+        .animation(Atlas.snap, value: report)
     }
 
     private var content: some View {
@@ -50,6 +56,16 @@ struct PlanView: View {
                     .foregroundStyle(Atlas.inkSoft)
             }
             Spacer(minLength: 8)
+            Button { report = true } label: {
+                Label(L("Отчёт"), systemImage: "text.quote")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(Atlas.ink)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 40)
+                    .atlasChip()
+            }
+            .fixedSize()
+            .accessibilityLabel(L("Отчёт для родителей"))
             HStack(spacing: 6) {
                 Image(systemName: "timer")
                 Text(L("Сегодня в игре: {0} мин", app.playedTodayMinutes))

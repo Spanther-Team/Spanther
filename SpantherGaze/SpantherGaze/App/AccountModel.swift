@@ -132,6 +132,12 @@ final class AccountModel: ObservableObject {
     /// Deletes the account at once, with its players, progress and plays on the server. The players on this phone
     /// stay as the phone's own.
     @MainActor
+    /// The AI's wording of the parent's report (Edge Function parent-report); throws when signed out.
+    func parentReport(_ facts: ReportFacts) async throws -> String {
+        guard let keeper else { throw BackendError(.signedOut) }
+        return try await keeper.call { b, s in try await b.parentReport(facts, s) }
+    }
+
     func deleteAccount() async throws {
         guard let keeper else { throw BackendError(.signedOut) }
         try await keeper.call { b, s in try await b.deleteAccount(s) }

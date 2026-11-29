@@ -16,3 +16,4 @@ run() { docker exec -i "$name" psql -U postgres -h 127.0.0.1 -v ON_ERROR_STOP=1 
 run < test/auth_stub.sql
 for f in supabase/migrations/*.sql; do run < "$f"; done
 run < test/rls_test.sql
+run < test/ai_reports_test.sql

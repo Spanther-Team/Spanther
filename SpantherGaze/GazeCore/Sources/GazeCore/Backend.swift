@@ -15,6 +15,8 @@ import FoundationNetworking
 public struct BackendConfig: Equatable, Sendable {
     public let authURL: URL
     public let restURL: URL
+    /// The project's Edge Functions (the parent's report in words).
+    public let functionsURL: URL
     public let apiKey: String
 
     /// From the Project URL (https://<ref>.supabase.co) and the public key; nil while either is not set yet.
@@ -25,13 +27,16 @@ public struct BackendConfig: Equatable, Sendable {
         guard !key.isEmpty, let url = URL(string: text), let scheme = url.scheme?.lowercased(),
               scheme == "https" || scheme == "http", url.host != nil else { return nil }
         self.init(authURL: url.appendingPathComponent("auth/v1"), restURL: url.appendingPathComponent("rest/v1"),
-                  apiKey: key)
+                  functionsURL: url.appendingPathComponent("functions/v1"), apiKey: key)
     }
 
-    /// Sign-in and tables at their own addresses (a local test stack without the Supabase gateway).
-    public init(authURL: URL, restURL: URL, apiKey: String) {
+    /// Sign-in and tables at their own addresses (a local test stack without the Supabase gateway). The functions
+    /// sit beside the tables unless given.
+    public init(authURL: URL, restURL: URL, functionsURL: URL? = nil, apiKey: String) {
         self.authURL = authURL
         self.restURL = restURL
+        self.functionsURL = functionsURL
+            ?? restURL.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("functions/v1")
         self.apiKey = apiKey
     }
 }
@@ -363,6 +368,24 @@ public struct Backend: Sendable {
     /// Deletes the signed-in account at once, with its players and plays (delete_my_account in the database).
     public func deleteAccount(_ s: AuthSession) async throws {
         _ = try await rest("POST", "rpc/delete_my_account", body: Data("{}".utf8), session: s)
+    }
+
+    // MARK: The parent's report in words (Edge Function parent-report)
+
+    /// The AI's wording of the week's facts. The server answers 429 after the day's reports and 502 when the AI
+    /// gave no text; the app then keeps the phrase-bank report.
+    public func parentReport(_ facts: ReportFacts, _ s: AuthSession) async throws -> String {
+        struct Ask: Encodable { let facts: ReportFacts }
+        struct Answer: Decodable { let text: String }
+        let headers = ["apikey": config.apiKey, "Authorization": "Bearer \(s.accessToken)",
+                       "Content-Type": "application/json", "Accept": "application/json"]
+        let r = try await send(BackendRequest(method: "POST", url: Self.url(config.functionsURL, "parent-report", []),
+                                              headers: headers, body: try Self.encoder.encode(Ask(facts: facts))))
+        guard (200..<300).contains(r.status) else { throw BackendError.from(r, rest: false) }
+        guard let a = try? Self.decoder.decode(Answer.self, from: r.body) else {
+            throw BackendError(.server, status: r.status, message: "no text in the answer")
+        }
+        return a.text
     }
 
     // MARK: Plumbing
