@@ -16,7 +16,8 @@ struct PaywallView: View {
         ZStack {
             Color.black.opacity(0.35).ignoresSafeArea()
                 .onTapGesture { close() }
-            // The card fits a 6.1-inch screen; on the smallest (iPhone SE) or with large text it scrolls.
+            // In Russian and English the card fits a 6.1-inch screen; in Kazakh, on the iPhone SE or with large text it
+            // scrolls, and the links stay in sight next to the buttons.
             ViewThatFits(in: .vertical) {
                 card
                 ScrollView { card.padding(.vertical, 12) }
@@ -28,7 +29,7 @@ struct PaywallView: View {
 
     private var card: some View {
         HStack(alignment: .top, spacing: 24) {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text(L("Вся игра SPANTHER")).font(Atlas.display(28)).foregroundStyle(Atlas.ink)
                 Text(L("Без подписки открыты калибровка, разминка и 3 уровня Метеоритов. Всё остальное открывает подписка."))
                     .font(Atlas.caption)
@@ -38,9 +39,8 @@ struct PaywallView: View {
                 feature("calendar", L("План на 30 дней и замер каждую неделю"))
                 feature("sun.max.fill", L("«Когда фокус выше»: утро, день или вечер"))
                 feature("text.quote", L("Отчёт для родителей: неделя игры словами"))
-                feature("sparkles", L("Новые режимы входят в подписку"))
-                feature("person.3.fill", L("Одна подписка на всю семью через Семейный доступ"))
-                terms
+                feature("person.3.fill", L("Одна подписка на всю семью"))
+                renewal
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             VStack(spacing: 12) {
@@ -100,6 +100,7 @@ struct PaywallView: View {
             }
                 .buttonStyle(AtlasSecondaryButton())
                 .disabled(store.busy)
+            links
             if let p = store.problem {
                 Text(p).font(Atlas.caption).foregroundStyle(Atlas.vermilion).fixedSize(horizontal: false, vertical: true)
             }
@@ -134,22 +135,29 @@ struct PaywallView: View {
         .disabled(store.busy)
     }
 
-    /// The small print App Review looks for under a subscription.
-    private var terms: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(L("Подписка продлевается сама, если не отменить её хотя бы за 24 часа до конца периода. Оплата списывается с Apple ID. Отменить можно в настройках Apple ID, в разделе «Подписки»."))
-                .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(Atlas.inkSoft)
-                .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 14) {
-                Link(L("Условия использования"), destination: Self.termsURL)
-                Link(L("Политика конфиденциальности"), destination: MenuView.privacyPolicyURL)
-            }
-            .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(Atlas.ink)
-            .frame(minHeight: 32)
+    /// The renewal terms App Review looks for under a subscription.
+    private var renewal: some View {
+        Text(L("Подписка продлевается сама, если не отменить её хотя бы за 24 часа до конца периода. Оплата списывается с Apple ID. Отменить можно в настройках Apple ID, в разделе «Подписки»."))
+            .font(.system(size: 11, weight: .medium))
+            .foregroundStyle(Atlas.inkSoft)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 2)
+    }
+
+    /// Terms of Use and the Privacy Policy, under the buttons: App Review looks for them in the purchase screen, and
+    /// here they show without scrolling in every language. A yearly subscription, if App Store Connect gets one,
+    /// makes this column long enough to scroll on a 6.1-inch screen.
+    private var links: some View {
+        VStack(spacing: 0) {
+            Link(L("Условия использования"), destination: Self.termsURL)
+                .frame(minHeight: 30)
+            Link(L("Политика конфиденциальности"), destination: MenuView.privacyPolicyURL)
+                .frame(minHeight: 30)
         }
-        .padding(.top, 4)
+        .font(.system(size: 12, weight: .semibold))
+        .foregroundStyle(Atlas.ink)
+        .underline()
+        .multilineTextAlignment(.center)
     }
 
     /// Apple's standard licence agreement (App Store Connect uses it when the app has no EULA of its own).

@@ -2611,14 +2611,6 @@
   "en": "Test build: open without paying",
   "kk": "Сынақ нұсқасы: төлемсіз ашу"
  },
- "Новые режимы входят в подписку": {
-  "en": "New modes come with the subscription",
-  "kk": "Жаңа режимдер жазылымға кіреді"
- },
- "Одна подписка на всю семью через Семейный доступ": {
-  "en": "One subscription for the whole family with Family Sharing",
-  "kk": "Отбасымен бөлісу арқылы бүкіл отбасыға бір жазылым"
- },
  "Восстановить покупки": {
   "en": "Restore purchases",
   "kk": "Сатып алғандарды қалпына келтіру"
@@ -2842,5 +2834,9 @@
  "Отчёт для родителей: неделя игры словами": {
   "en": "A report for parents: the week of play in words",
   "kk": "Ата-аналарға арналған есеп: ойын аптасы сөзбен"
+ },
+ "Одна подписка на всю семью": {
+  "en": "One subscription for the whole family",
+  "kk": "Бүкіл отбасыға бір жазылым"
  }
 }
