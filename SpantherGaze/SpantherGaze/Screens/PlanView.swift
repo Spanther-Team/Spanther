@@ -184,6 +184,12 @@ private struct PlanTodayPlate: View {
                         .foregroundStyle(now.focus >= first.focus ? Atlas.emerald : Atlas.inkSoft)
                 }
                 Text(L("Следующий день откроется завтра.")).font(Atlas.caption).foregroundStyle(Atlas.inkSoft)
+                if !app.fullGame {
+                    Button { app.paywallShown = true } label: {
+                        Label(L("Открыть всю игру"), systemImage: "lock.open.fill").padding(.horizontal, 12)
+                    }
+                    .buttonStyle(AtlasPrimaryButton(fill: Atlas.gold))
+                }
             }
         } else if app.planComplete {
             Text(L("Все 30 дней пройдены! Сравни замеры справа.")).font(Atlas.title).foregroundStyle(Atlas.ink)
@@ -191,7 +197,22 @@ private struct PlanTodayPlate: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(L("На сегодня всё. Отличная работа!")).font(Atlas.title).foregroundStyle(Atlas.ink)
                 Text(L("Следующий день откроется завтра.")).font(Atlas.caption).foregroundStyle(Atlas.inkSoft)
+                if !app.fullGame {
+                    Button { app.paywallShown = true } label: {
+                        Label(L("Открыть всю игру"), systemImage: "lock.open.fill").padding(.horizontal, 12)
+                    }
+                    .buttonStyle(AtlasPrimaryButton(fill: Atlas.gold))
+                }
             }
+        } else if !app.fullGame, !FullGame.isFree(.planBlock(day: day.number)) {
+            // Day 2 on: the plan goes on with the purchase.
+            Button { app.paywallShown = true } label: {
+                Label(L("Открыть всю игру"), systemImage: "lock.open.fill")
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, 12)
+            }
+            .buttonStyle(AtlasPrimaryButton(fill: Atlas.gold))
         } else {
             let next = run.map { $0.day.blocks[$0.index] } ?? day.blocks.first
             Button { app.playPlanBlock() } label: {

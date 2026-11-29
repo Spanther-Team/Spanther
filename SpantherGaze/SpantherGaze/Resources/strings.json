@@ -2554,5 +2554,149 @@
  "Ночной драйв": {
   "en": "Night Drive",
   "kk": "Түнгі сапар"
+ },
+ "App Store не подтвердил покупку. Попробуй ещё раз.": {
+  "en": "The App Store did not confirm the purchase. Please try again.",
+  "kk": "App Store сатып алуды растамады. Қайта көріңіз."
+ },
+ "App Store сейчас недоступен. Проверь интернет и попробуй ещё раз.": {
+  "en": "The App Store is not available right now. Check the internet and try again.",
+  "kk": "App Store қазір қолжетімсіз. Интернетті тексеріп, қайта көріңіз."
+ },
+ "«Когда фокус выше»: утро, день или вечер": {
+  "en": "“When focus is higher”: morning, afternoon or evening",
+  "kk": "«Зейін қашан жоғары»: таңертең, күндіз немесе кешке"
+ },
+ "Все режимы: Метеориты, Кроты, Рыбалка, Wink Beat": {
+  "en": "All modes: Meteors, Moles, Fishing, Wink Beat",
+  "kk": "Барлық режим: Метеориттер, Көртышқандар, Балық аулау, Wink Beat"
+ },
+ "Вся игра": {
+  "en": "Full game",
+  "kk": "Толық ойын"
+ },
+ "Вся игра SPANTHER": {
+  "en": "The full SPANTHER game",
+  "kk": "SPANTHER толық ойыны"
+ },
+ "Для взрослых": {
+  "en": "For adults",
+  "kk": "Ересектерге"
+ },
+ "Не сейчас": {
+  "en": "Not now",
+  "kk": "Қазір емес"
+ },
+ "Открыть всю игру": {
+  "en": "Unlock the full game",
+  "kk": "Толық ойынды ашу"
+ },
+ "План на 30 дней и замер каждую неделю": {
+  "en": "A 30-day plan and a check every week",
+  "kk": "30 күндік жоспар және апта сайын өлшеу"
+ },
+ "Покупка ждёт подтверждения, например от родителя в Семейном доступе.": {
+  "en": "The purchase is waiting for approval, for example from a parent in Family Sharing.",
+  "kk": "Сатып алу расталуды күтуде, мысалы, Отбасылық бөлісудегі ата-анадан."
+ },
+ "Сколько будет {0} × {1}?": {
+  "en": "What is {0} × {1}?",
+  "kk": "{0} × {1} неше болады?"
+ },
+ "Цена из App Store": {
+  "en": "Price from the App Store",
+  "kk": "Бағасы App Store-дан"
+ },
+ "Тестовая сборка: открыть без оплаты": {
+  "en": "Test build: open without paying",
+  "kk": "Сынақ нұсқасы: төлемсіз ашу"
+ },
+ "Первый день плана ты уже можешь сыграть бесплатно. Дальше всё открывает подписка.": {
+  "en": "You can already play the plan's first day for free. A subscription opens everything after that.",
+  "kk": "Жоспардың бірінші күнін тегін ойнай аласың. Әрі қарай бәрін жазылым ашады."
+ },
+ "Новые режимы входят в подписку": {
+  "en": "New modes come with the subscription",
+  "kk": "Жаңа режимдер жазылымға кіреді"
+ },
+ "Одна подписка на всю семью через Семейный доступ": {
+  "en": "One subscription for the whole family with Family Sharing",
+  "kk": "Отбасымен бөлісу арқылы бүкіл отбасыға бір жазылым"
+ },
+ "Восстановить покупки": {
+  "en": "Restore purchases",
+  "kk": "Сатып алғандарды қалпына келтіру"
+ },
+ "Оформить подписку": {
+  "en": "Subscribe",
+  "kk": "Жазылу"
+ },
+ "Попробовать бесплатно": {
+  "en": "Try it free",
+  "kk": "Тегін байқап көру"
+ },
+ "Подписка продлевается сама, если не отменить её хотя бы за 24 часа до конца периода. Оплата списывается с Apple ID. Отменить можно в настройках Apple ID, в разделе «Подписки».": {
+  "en": "The subscription renews automatically unless it is cancelled at least 24 hours before the end of the period. Payment is charged to your Apple ID. You can cancel it in your Apple ID settings, under Subscriptions.",
+  "kk": "Жазылым кезең біткенге дейін кемінде 24 сағат бұрын тоқтатылмаса, өздігінен жаңарады. Төлем Apple ID-ден алынады. Оны Apple ID баптауларындағы «Жазылымдар» бөлімінде тоқтатуға болады."
+ },
+ "Условия использования": {
+  "en": "Terms of Use",
+  "kk": "Пайдалану шарттары"
+ },
+ "Не получилось оформить подписку. Попробуй ещё раз.": {
+  "en": "Could not subscribe. Please try again.",
+  "kk": "Жазылу мүмкін болмады. Қайта көріңіз."
+ },
+ "Подписка на этом Apple ID не найдена.": {
+  "en": "No subscription found on this Apple ID.",
+  "kk": "Бұл Apple ID-де жазылым табылмады."
+ },
+ "{0} {1}": {
+  "en": "{0} {1}",
+  "kk": "{1} {0}"
+ },
+ "в неделю": {
+  "en": "a week",
+  "kk": "аптасына"
+ },
+ "в месяц": {
+  "en": "a month",
+  "kk": "айына"
+ },
+ "за 3 месяца": {
+  "en": "for 3 months",
+  "kk": "3 айға"
+ },
+ "за полгода": {
+  "en": "for 6 months",
+  "kk": "жарты жылға"
+ },
+ "в год": {
+  "en": "a year",
+  "kk": "жылына"
+ },
+ "Первые 3 дня бесплатно": {
+  "en": "First 3 days free",
+  "kk": "Алғашқы 3 күн тегін"
+ },
+ "Первая неделя бесплатно": {
+  "en": "First week free",
+  "kk": "Алғашқы апта тегін"
+ },
+ "Первые 2 недели бесплатно": {
+  "en": "First 2 weeks free",
+  "kk": "Алғашқы 2 апта тегін"
+ },
+ "Первый месяц бесплатно": {
+  "en": "First month free",
+  "kk": "Алғашқы ай тегін"
+ },
+ "Сначала бесплатный пробный период": {
+  "en": "Starts with a free trial",
+  "kk": "Алдымен тегін сынақ кезеңі"
+ },
+ "Подписка": {
+  "en": "Subscription",
+  "kk": "Жазылым"
  }
 }
