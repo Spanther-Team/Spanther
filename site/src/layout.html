@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{@title}}</title>
+<meta name="description" content="{{meta.desc}}">
+<meta property="og:title" content="{{@title}}">
+<meta property="og:description" content="{{meta.desc}}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#121316">
+<link rel="icon" href="{{@root}}static/img/favicon.png">
+<link rel="apple-touch-icon" href="{{@root}}static/img/apple-touch-icon.png">
+<link rel="preload" href="{{@root}}static/fonts/unbounded-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{@root}}static/site.css">
+</head>
+<body class="page-{{@page}}">
+<a class="skip" href="#main">{{a11y.skip}}</a>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{{@home}}" aria-label="SPANTHER">
+      <img class="logo-dark" src="{{@root}}static/img/logo-on-dark.svg" alt="SPANTHER" width="141" height="32">
+      <img class="logo-light" src="{{@root}}static/img/logo-on-light.svg" alt="" width="141" height="32">
+    </a>
+    <nav class="nav" id="nav" aria-label="{{a11y.nav}}">
+      <a href="{{@home}}#tech">{{nav.tech}}</a>
+      <a href="{{@home}}#solutions">{{nav.solutions}}</a>
+      <a href="{{@home}}#modes">{{nav.modes}}</a>
+      <a href="{{@home}}#pricing">{{nav.pricing}}</a>
+      <a href="{{@support}}">{{nav.support}}</a>
+      <a class="nav-contact" href="{{@home}}#contact">{{nav.contact}}</a>
+    </nav>
+    <div class="top-right">
+      <div class="langs">{{@langs}}</div>
+      <a class="btn btn-amber btn-sm" href="{{@appstore}}" rel="noopener">App Store</a>
+      <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="{{a11y.menu}}"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+{{@body}}
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="{{@root}}static/img/logo-on-dark.svg" alt="SPANTHER" width="176" height="40">
+      <p>{{foot.tag}}</p>
+      <p class="muted">{{foot.place}}</p>
+    </div>
+    <div>
+      <h3>{{foot.product}}</h3>
+      <a href="{{@home}}#tech">{{nav.tech}}</a>
+      <a href="{{@home}}#modes">{{nav.modes}}</a>
+      <a href="{{@home}}#pricing">{{nav.pricing}}</a>
+      <a href="{{@play}}">{{hero.try}}</a>
+    </div>
+    <div>
+      <h3>{{foot.company}}</h3>
+      <a href="{{@home}}#solutions">{{nav.solutions}}</a>
+      <a href="{{@home}}#pilot">{{foot.pilot}}</a>
+      <a href="{{@home}}#contact">{{nav.contact}}</a>
+      <a href="mailto:{{@email}}">{{@email}}</a>
+    </div>
+    <div>
+      <h3>{{foot.legal}}</h3>
+      <a href="{{@privacy}}">{{foot.privacy}}</a>
+      <a href="{{@terms}}">{{foot.terms}}</a>
+      <a href="{{@support}}">{{nav.support}}</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 SPANTHER</span>
+    <span class="langs">{{@langs}}</span>
+    <span class="muted">{{foot.apple}}</span>
+  </div>
+</footer>
+<script src="{{@root}}static/site.js" defer></script>
+</body>
+</html>
