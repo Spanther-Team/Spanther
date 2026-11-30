@@ -24,274 +24,741 @@
     "kk": "SPANTHER iPhone камерасын көз қадағалағышқа айналдырады. Балаларға, отбасыларға және оңалту орталықтарына арналған көзбен ойнайтын ойындар.",
     "en": "SPANTHER turns the iPhone camera into a gaze tracker. Games played with the eyes for children, families and rehabilitation centres."
   },
-  "a11y.skip": { "ru": "К содержанию", "kk": "Мазмұнға өту", "en": "Skip to content" },
-  "a11y.nav": { "ru": "Главное меню", "kk": "Басты мәзір", "en": "Main menu" },
-  "a11y.menu": { "ru": "Открыть меню", "kk": "Мәзірді ашу", "en": "Open menu" },
-
-  "nav.tech": { "ru": "Технология", "kk": "Технология", "en": "Technology" },
-  "nav.solutions": { "ru": "Для кого", "kk": "Кімге арналған", "en": "Who it's for" },
-  "nav.modes": { "ru": "Режимы", "kk": "Режимдер", "en": "Game modes" },
-  "nav.pricing": { "ru": "Цены", "kk": "Бағасы", "en": "Pricing" },
-  "nav.support": { "ru": "Поддержка", "kk": "Қолдау", "en": "Support" },
-  "nav.contact": { "ru": "Связаться", "kk": "Байланыс", "en": "Contact us" },
-
-  "cta.appstore": { "ru": "Скачать в App Store", "kk": "App Store-дан жүктеу", "en": "Get it on the App Store" },
-  "cta.centers": { "ru": "Для центров", "kk": "Орталықтар үшін", "en": "For centres" },
-
-  "hero.eyebrow": { "ru": "Управление взглядом на iPhone", "kk": "iPhone-да көзбен басқару", "en": "Eye control on iPhone" },
-  "hero.title": { "ru": "Играй взглядом.", "kk": "Көзбен ойна.", "en": "Play with your eyes." },
+  "a11y.skip": {
+    "ru": "К содержанию",
+    "kk": "Мазмұнға өту",
+    "en": "Skip to content"
+  },
+  "a11y.nav": {
+    "ru": "Главное меню",
+    "kk": "Басты мәзір",
+    "en": "Main menu"
+  },
+  "a11y.menu": {
+    "ru": "Открыть меню",
+    "kk": "Мәзірді ашу",
+    "en": "Open menu"
+  },
+  "nav.tech": {
+    "ru": "Технология",
+    "kk": "Технология",
+    "en": "Technology"
+  },
+  "nav.solutions": {
+    "ru": "Для кого",
+    "kk": "Кімге арналған",
+    "en": "Who it's for"
+  },
+  "nav.modes": {
+    "ru": "Режимы",
+    "kk": "Режимдер",
+    "en": "Game modes"
+  },
+  "nav.pricing": {
+    "ru": "Цены",
+    "kk": "Бағасы",
+    "en": "Pricing"
+  },
+  "nav.support": {
+    "ru": "Поддержка",
+    "kk": "Қолдау",
+    "en": "Support"
+  },
+  "nav.contact": {
+    "ru": "Связаться",
+    "kk": "Байланыс",
+    "en": "Contact us"
+  },
+  "cta.appstore": {
+    "ru": "Скачать в App Store",
+    "kk": "App Store-дан жүктеу",
+    "en": "Get it on the App Store"
+  },
+  "cta.centers": {
+    "ru": "Для центров",
+    "kk": "Орталықтар үшін",
+    "en": "For centres"
+  },
+  "hero.eyebrow": {
+    "ru": "Управление взглядом на iPhone",
+    "kk": "iPhone-да көзбен басқару",
+    "en": "Eye control on iPhone"
+  },
+  "hero.title": {
+    "ru": "Играй взглядом.",
+    "kk": "Көзбен ойна.",
+    "en": "Play with your eyes."
+  },
   "hero.sub": {
     "ru": "SPANTHER превращает фронтальную камеру iPhone в трекер взгляда. Задержи взгляд на цели, и она сработает. Моргни, и игра ответит. Без контроллеров, без рук и без дополнительных устройств.",
     "kk": "SPANTHER iPhone-ның алдыңғы камерасын көз қадағалағышқа айналдырады. Нысанаға көзіңді тоқтатсаң, ол іске қосылады. Көзіңді жыпылықтатсаң, ойын жауап береді. Контроллерсіз, қолсыз және қосымша құрылғысыз.",
     "en": "SPANTHER turns the iPhone front camera into a gaze tracker. Hold your gaze on a target and it fires. Blink and the game answers. No controllers, no hands and no extra hardware."
   },
-  "hero.try": { "ru": "Попробовать в браузере", "kk": "Браузерде байқап көру", "en": "Try it in a browser" },
   "hero.note": {
     "ru": "Кадры из игры. Кольцо показывает, куда смотрит игрок.",
     "kk": "Ойыннан кадрлар. Сақина ойыншының қайда қарап тұрғанын көрсетеді.",
     "en": "Shots from the game. The ring shows where the player is looking."
   },
-
-  "stat.fps": { "ru": "кадров в секунду: так часто SPANTHER считывает лицо", "kk": "секундына кадр: SPANTHER бетті осылай жиі оқиды", "en": "frames per second: how often SPANTHER reads the face" },
-  "stat.modes": { "ru": "игровых режимов на одной механике взгляда", "kk": "бір көзқарас механикасындағы ойын режимі", "en": "game modes built on one gaze mechanic" },
-  "stat.langs": { "ru": "языка: русский, казахский и английский", "kk": "тіл: қазақ, орыс және ағылшын", "en": "languages: English, Kazakh and Russian" },
-  "stat.devices": { "ru": "дополнительных устройств: нужен только iPhone XS, XR или новее", "kk": "қосымша құрылғы: тек iPhone XS, XR немесе жаңасы керек", "en": "extra devices: all you need is an iPhone XS, XR or newer" },
-
-  "how.title": { "ru": "Как это работает", "kk": "Бұл қалай жұмыс істейді", "en": "How it works" },
+  "stat.fps": {
+    "ru": "кадров в секунду: так часто SPANTHER считывает лицо",
+    "kk": "секундына кадр: SPANTHER бетті осылай жиі оқиды",
+    "en": "frames per second: how often SPANTHER reads the face"
+  },
+  "stat.modes": {
+    "ru": "игровых режимов на одной механике взгляда",
+    "kk": "бір көзқарас механикасындағы ойын режимі",
+    "en": "game modes built on one gaze mechanic"
+  },
+  "stat.langs": {
+    "ru": "языка: русский, казахский и английский",
+    "kk": "тіл: қазақ, орыс және ағылшын",
+    "en": "languages: English, Kazakh and Russian"
+  },
+  "stat.devices": {
+    "ru": "дополнительных устройств: нужен только iPhone XS, XR или новее",
+    "kk": "қосымша құрылғы: тек iPhone XS, XR немесе жаңасы керек",
+    "en": "extra devices: all you need is an iPhone XS, XR or newer"
+  },
+  "how.title": {
+    "ru": "Как это работает",
+    "kk": "Бұл қалай жұмыс істейді",
+    "en": "How it works"
+  },
   "how.lead": {
     "ru": "ARKit и камера TrueDepth видят лицо и глаза. Модель SPANTHER переводит их в точку на экране, а игра подстраивает зоны попадания под точность конкретного игрока.",
     "kk": "ARKit пен TrueDepth камерасы бет пен көзді көреді. SPANTHER моделі оларды экрандағы нүктеге айналдырады, ал ойын нысана аймақтарын әр ойыншының дәлдігіне қарай реттейді.",
     "en": "ARKit and the TrueDepth camera see the face and eyes. The SPANTHER model turns them into a point on the screen, and the game sizes its hit zones to each player's measured accuracy."
   },
-  "how.1.t": { "ru": "Калибровка за минуту", "kk": "Бір минуттық калибрлеу", "en": "One-minute calibration" },
+  "how.1.t": {
+    "ru": "Калибровка за минуту",
+    "kk": "Бір минуттық калибрлеу",
+    "en": "One-minute calibration"
+  },
   "how.1.d": {
     "ru": "Игрок смотрит на точки на экране. SPANTHER запоминает калибровку для каждого игрока и просит новую, только когда точность падает.",
     "kk": "Ойыншы экрандағы нүктелерге қарайды. SPANTHER әр ойыншының калибрлеуін сақтайды және дәлдік төмендегенде ғана жаңасын сұрайды.",
     "en": "The player looks at dots on the screen. SPANTHER keeps a calibration for each player and asks for a new one only when accuracy drops."
   },
-  "how.2.t": { "ru": "Взгляд удерживает цель", "kk": "Көзқарас нысананы ұстайды", "en": "Your gaze holds the target" },
+  "how.2.t": {
+    "ru": "Взгляд удерживает цель",
+    "kk": "Көзқарас нысананы ұстайды",
+    "en": "Your gaze holds the target"
+  },
   "how.2.d": {
     "ru": "Цель срабатывает, когда на ней задержали взгляд. Чем больше цель, тем дольше нужно смотреть.",
     "kk": "Нысанаға көз тоқтағанда ол іске қосылады. Нысана үлкен болған сайын ұзағырақ қарау керек.",
     "en": "A target fires when the gaze stays on it. The bigger the target, the longer the look."
   },
-  "how.3.t": { "ru": "Моргание и подмигивание", "kk": "Жыпылықтау және көз қысу", "en": "Blinks and winks" },
+  "how.3.t": {
+    "ru": "Моргание и подмигивание",
+    "kk": "Жыпылықтау және көз қысу",
+    "en": "Blinks and winks"
+  },
   "how.3.d": {
     "ru": "Моргание пополняет энергию, а подмигивание левым или правым глазом играет ноты в ритм-режиме.",
     "kk": "Жыпылықтау энергияны толтырады, ал сол немесе оң көзді қысу ырғақ режимінде ноталарды ойнатады.",
     "en": "Blinks refill energy, and a left or right wink plays notes in the rhythm mode."
   },
-
-  "sol.title": { "ru": "Одна технология, разные задачи", "kk": "Бір технология, әртүрлі міндеттер", "en": "One technology, different needs" },
+  "nav.attention": {
+    "ru": "СДВГ",
+    "kk": "СДВГ",
+    "en": "ADHD"
+  },
+  "att.eyebrow": {
+    "ru": "СДВГ и внимание",
+    "kk": "СДВГ және зейін",
+    "en": "ADHD and attention"
+  },
+  "att.title": {
+    "ru": "Внимание, которое видно",
+    "kk": "Көрінетін зейін",
+    "en": "Attention you can see"
+  },
+  "att.lead": {
+    "ru": "Детям с СДВГ и другими трудностями внимания часто тяжело долго держать фокус на однообразном задании: интерес гаснет, ошибки копятся, занятие превращается в борьбу. SPANTHER устроен наоборот: удержать внимание здесь значит выиграть, и ребёнок сразу видит, когда у него получается.",
+    "kk": "СДВГ және басқа да зейін қиындықтары бар балаларға бір сарынды тапсырмаға ұзақ көңіл бөлу жиі қиын: қызығушылық сөнеді, қателер көбейеді, сабақ күреске айналады. SPANTHER керісінше құрылған: мұнда зейінді ұстау жеңіске жеткізеді, ал бала өзінің қашан сәтті болғанын бірден көреді.",
+    "en": "Children with ADHD and other attention difficulties often struggle to stay focused on a repetitive task: interest fades, mistakes pile up and the session becomes a battle. SPANTHER works the other way round: holding attention is how you win, and the child sees at once when it works."
+  },
+  "att.1.t": {
+    "ru": "Фокус как механика игры",
+    "kk": "Зейін ойын механикасы ретінде",
+    "en": "Focus is the mechanic"
+  },
+  "att.1.d": {
+    "ru": "Цель срабатывает, только пока на ней держат взгляд. Отвлёкся, и кольцо начинает пустеть. Удержание внимания превращается в понятное игровое действие.",
+    "kk": "Нысана оған көз тоқтап тұрғанда ғана іске қосылады. Көзіңді алсаң, сақина босай бастайды. Зейінді ұстау түсінікті ойын әрекетіне айналады.",
+    "en": "A target fires only while the gaze stays on it. Look away and the ring starts to drain. Holding attention becomes a clear game action."
+  },
+  "att.2.t": {
+    "ru": "Короткие подходы",
+    "kk": "Қысқа кезеңдер",
+    "en": "Short rounds"
+  },
+  "att.2.d": {
+    "ru": "Занятие длится от 7 до 10 минут в день, а уровень около двух минут. Игра заканчивается раньше, чем ребёнок устаёт.",
+    "kk": "Сабақ күніне 7-10 минут, ал бір деңгей шамамен екі минутқа созылады. Ойын бала шаршағанша аяқталады.",
+    "en": "A session is 7 to 10 minutes a day and a level lasts about two minutes. The game ends before the child gets tired."
+  },
+  "att.3.t": {
+    "ru": "Мгновенная обратная связь",
+    "kk": "Лезде кері байланыс",
+    "en": "Instant feedback"
+  },
+  "att.3.d": {
+    "ru": "Взрыв, звук, серия и очки сразу после каждого удержания. Награда приходит тогда, когда она нужна, а не в конце урока.",
+    "kk": "Әр ұстаудан кейін бірден жарылыс, дыбыс, серия және ұпай. Марапат сабақтың соңында емес, дәл керек кезде келеді.",
+    "en": "A burst, a sound, a streak and points right after every hold. The reward comes when it matters, not at the end of the lesson."
+  },
+  "att.4.t": {
+    "ru": "Сложность под ребёнка",
+    "kk": "Балаға сай қиындық",
+    "en": "Difficulty that fits the child"
+  },
+  "att.4.d": {
+    "ru": "ИИ-режиссёр подстраивает темп так, чтобы получалось около 75% попыток: достаточно трудно, чтобы было интересно, и достаточно легко, чтобы не бросить.",
+    "kk": "ЖИ-режиссер қарқынды әрекеттердің шамамен 75%-ы сәтті болатындай реттейді: қызықты болатындай қиын, тастап кетпейтіндей жеңіл.",
+    "en": "An AI director tunes the pace so that about 75% of attempts succeed: hard enough to stay interesting, easy enough not to give up."
+  },
+  "att.5.t": {
+    "ru": "Не на всё нужно смотреть",
+    "kk": "Барлығына қарау керек емес",
+    "en": "Not everything deserves a look"
+  },
+  "att.5.d": {
+    "ru": "Красные знаки нужно пропускать, а на фоне иногда появляются отвлекающие детали. Побеждает тот, кто смотрит туда, куда нужно.",
+    "kk": "Қызыл белгілерді өткізіп жіберу керек, ал фонда кейде алаңдататын бөлшектер пайда болады. Керек жерге қараған жеңеді.",
+    "en": "Red signs must be skipped, and distracting details sometimes appear in the background. The winner looks where it matters."
+  },
+  "att.6.t": {
+    "ru": "Цифры для специалиста",
+    "kk": "Маманға арналған сандар",
+    "en": "Numbers for the specialist"
+  },
+  "att.6.d": {
+    "ru": "Удержания взгляда, точность и серии по каждой игре, недельный контрольный замер и время дня, когда фокус в игре выше. Специалист видит динамику, а не только впечатление.",
+    "kk": "Әр ойын бойынша көзді ұстау, дәлдік және сериялар, апталық бақылау өлшемі және ойындағы зейін жоғары болатын күн уақыты. Маман тек әсерді емес, өзгеріс барысын көреді.",
+    "en": "Gaze holds, accuracy and streaks for every game, a weekly check-in and the time of day when in-game focus is higher. The specialist sees the trend, not just an impression."
+  },
+  "att.check.t": {
+    "ru": "Что мы проверяем вместе со специалистами",
+    "kk": "Мамандармен бірге не тексереміз",
+    "en": "What we are checking with specialists"
+  },
+  "att.check.1": {
+    "ru": "Насколько дольше ребёнок остаётся вовлечён, чем в привычных заданиях",
+    "kk": "Бала әдеттегі тапсырмаларға қарағанда сабаққа қаншалықты ұзақ қатысады",
+    "en": "How much longer a child stays engaged than with usual tasks"
+  },
+  "att.check.2": {
+    "ru": "Меняются ли игровые показатели фокуса за 30 дней",
+    "kk": "30 күн ішінде ойындағы зейін көрсеткіштері өзгере ме",
+    "en": "Whether in-game focus numbers change over 30 days"
+  },
+  "att.check.3": {
+    "ru": "Насколько удобно встроить SPANTHER в своё занятие",
+    "kk": "SPANTHER-ді өз сабағына енгізу қаншалықты ыңғайлы",
+    "en": "How easily a specialist fits SPANTHER into their own sessions"
+  },
+  "disclaimer.adhd": {
+    "ru": "SPANTHER не лечит СДВГ и не ставит диагнозов. Это игровой инструмент, который специалист может использовать на своих занятиях. Результаты пилота мы опубликуем здесь, когда они появятся.",
+    "kk": "SPANTHER СДВГ-ны емдемейді және диагноз қоймайды. Бұл маман өз сабақтарында қолдана алатын ойын құралы. Пилот нәтижелерін қолымызға тигенде осында жариялаймыз.",
+    "en": "SPANTHER does not treat or diagnose ADHD. It is a game-based tool a specialist can use in their own sessions. We will publish the pilot results here once we have them."
+  },
+  "sol.title": {
+    "ru": "Одна технология, разные задачи",
+    "kk": "Бір технология, әртүрлі міндеттер",
+    "en": "One technology, different needs"
+  },
   "sol.lead": {
     "ru": "Мы начали с детей и специалистов, которые с ними работают. Технология взгляда при этом общая и подходит для других задач.",
     "kk": "Біз балалардан және олармен жұмыс істейтін мамандардан бастадық. Ал көзқарас технологиясы ортақ және басқа міндеттерге де жарайды.",
     "en": "We started with children and the specialists who work with them. The gaze technology underneath is shared and fits other jobs too."
   },
-  "sol.soon": { "ru": "Скоро", "kk": "Жақында", "en": "Coming soon" },
-  "sol.centers.t": { "ru": "Реабилитационные центры и специалисты", "kk": "Оңалту орталықтары мен мамандар", "en": "Rehabilitation centres and specialists" },
+  "sol.soon": {
+    "ru": "Скоро",
+    "kk": "Жақында",
+    "en": "Coming soon"
+  },
+  "sol.centers.t": {
+    "ru": "Реабилитационные центры и специалисты",
+    "kk": "Оңалту орталықтары мен мамандар",
+    "en": "Rehabilitation centres and specialists"
+  },
   "sol.centers.d": {
     "ru": "Игровые занятия взглядом, которые легко провести на обычном iPhone.",
     "kk": "Кәдімгі iPhone-да оңай өткізуге болатын көзбен ойнау сабақтары.",
     "en": "Gaze play sessions that are easy to run on an ordinary iPhone."
   },
-  "sol.centers.1": { "ru": "Несколько детей в одном аккаунте, у каждого своя калибровка", "kk": "Бір аккаунтта бірнеше бала, әрқайсысының өз калибрлеуі бар", "en": "Several children in one account, each with their own calibration" },
-  "sol.centers.2": { "ru": "История занятий и таблица Excel", "kk": "Сабақтар тарихы және Excel кестесі", "en": "Session history and an Excel table" },
-  "sol.centers.3": { "ru": "Еженедельный контрольный замер", "kk": "Апта сайынғы бақылау өлшемі", "en": "A weekly check-in round" },
-  "sol.centers.cta": { "ru": "Обсудить пилот", "kk": "Пилотты талқылау", "en": "Discuss a pilot" },
-  "sol.kids.t": { "ru": "Дети, которым трудно пользоваться руками", "kk": "Қолын қолдануы қиын балалар", "en": "Children who find it hard to use their hands" },
+  "sol.centers.1": {
+    "ru": "Несколько детей в одном аккаунте, у каждого своя калибровка",
+    "kk": "Бір аккаунтта бірнеше бала, әрқайсысының өз калибрлеуі бар",
+    "en": "Several children in one account, each with their own calibration"
+  },
+  "sol.centers.2": {
+    "ru": "История занятий и таблица Excel",
+    "kk": "Сабақтар тарихы және Excel кестесі",
+    "en": "Session history and an Excel table"
+  },
+  "sol.centers.3": {
+    "ru": "Еженедельный контрольный замер",
+    "kk": "Апта сайынғы бақылау өлшемі",
+    "en": "A weekly check-in round"
+  },
+  "sol.centers.cta": {
+    "ru": "Обсудить пилот",
+    "kk": "Пилотты талқылау",
+    "en": "Discuss a pilot"
+  },
+  "sol.kids.t": {
+    "ru": "Дети, которым трудно пользоваться руками",
+    "kk": "Қолын қолдануы қиын балалар",
+    "en": "Children who find it hard to use their hands"
+  },
   "sol.kids.d": {
     "ru": "Вся игра управляется глазами: взглядом, морганием и подмигиванием. Играть пальцем тоже можно.",
     "kk": "Бүкіл ойын көзбен басқарылады: көзқараспен, жыпылықтаумен және көз қысумен. Саусақпен де ойнауға болады.",
     "en": "The whole game runs on the eyes: gaze, blinks and winks. Finger play works too."
   },
-  "sol.kids.1": { "ru": "Крупные цели и мягкая сложность на первых уровнях", "kk": "Алғашқы деңгейлерде ірі нысаналар мен жеңіл қиындық", "en": "Large targets and gentle difficulty on the first levels" },
-  "sol.kids.2": { "ru": "ИИ-режиссёр держит около 75% попаданий", "kk": "ЖИ-режиссер нәтижені шамамен 75% дәл соққыда ұстайды", "en": "An AI director keeps hits at about 75%" },
-  "sol.kids.3": { "ru": "Пауза, когда лицо пропало из кадра", "kk": "Бет кадрдан шығып кетсе, ойын кідіреді", "en": "The game pauses when the face leaves the frame" },
-  "sol.kids.cta": { "ru": "Посмотреть режимы", "kk": "Режимдерді көру", "en": "See the modes" },
-  "sol.families.t": { "ru": "Семьи", "kk": "Отбасылар", "en": "Families" },
+  "sol.kids.1": {
+    "ru": "Крупные цели и мягкая сложность на первых уровнях",
+    "kk": "Алғашқы деңгейлерде ірі нысаналар мен жеңіл қиындық",
+    "en": "Large targets and gentle difficulty on the first levels"
+  },
+  "sol.kids.2": {
+    "ru": "ИИ-режиссёр держит около 75% попаданий",
+    "kk": "ЖИ-режиссер нәтижені шамамен 75% дәл соққыда ұстайды",
+    "en": "An AI director keeps hits at about 75%"
+  },
+  "sol.kids.3": {
+    "ru": "Пауза, когда лицо пропало из кадра",
+    "kk": "Бет кадрдан шығып кетсе, ойын кідіреді",
+    "en": "The game pauses when the face leaves the frame"
+  },
+  "sol.kids.cta": {
+    "ru": "Посмотреть режимы",
+    "kk": "Режимдерді көру",
+    "en": "See the modes"
+  },
+  "sol.families.t": {
+    "ru": "Семьи",
+    "kk": "Отбасылар",
+    "en": "Families"
+  },
   "sol.families.d": {
     "ru": "Короткие ежедневные игры и понятный отчёт для родителей.",
     "kk": "Қысқа күнделікті ойындар және ата-аналарға түсінікті есеп.",
     "en": "Short daily games and a clear report for parents."
   },
-  "sol.families.1": { "ru": "План на 30 дней, от 7 до 10 минут в день", "kk": "30 күндік жоспар, күніне 7-10 минут", "en": "A 30-day plan, 7 to 10 minutes a day" },
-  "sol.families.2": { "ru": "Мягкий дневной лимит игры", "kk": "Күнделікті ойынның жұмсақ шегі", "en": "A soft daily play limit" },
-  "sol.families.3": { "ru": "Отчёт для родителей простыми словами", "kk": "Ата-аналарға қарапайым тілмен есеп", "en": "A plain-words report for parents" },
-  "sol.research.t": { "ru": "Исследователи и команды продуктов", "kk": "Зерттеушілер мен өнім командалары", "en": "Researchers and product teams" },
+  "sol.families.1": {
+    "ru": "План на 30 дней, от 7 до 10 минут в день",
+    "kk": "30 күндік жоспар, күніне 7-10 минут",
+    "en": "A 30-day plan, 7 to 10 minutes a day"
+  },
+  "sol.families.2": {
+    "ru": "Мягкий дневной лимит игры",
+    "kk": "Күнделікті ойынның жұмсақ шегі",
+    "en": "A soft daily play limit"
+  },
+  "sol.families.3": {
+    "ru": "Отчёт для родителей простыми словами",
+    "kk": "Ата-аналарға қарапайым тілмен есеп",
+    "en": "A plain-words report for parents"
+  },
+  "sol.research.t": {
+    "ru": "Исследователи и команды продуктов",
+    "kk": "Зерттеушілер мен өнім командалары",
+    "en": "Researchers and product teams"
+  },
   "sol.research.d": {
     "ru": "Исследования взгляда в мобильных интерфейсах на обычном iPhone.",
     "kk": "Кәдімгі iPhone-да мобильді интерфейстердегі көзқарасты зерттеу.",
     "en": "Gaze research for mobile interfaces on an ordinary iPhone."
   },
-  "sol.research.1": { "ru": "Точка взгляда и калибровка без лаборатории", "kk": "Зертханасыз көзқарас нүктесі мен калибрлеу", "en": "Gaze point and calibration without a lab" },
-  "sol.research.2": { "ru": "Записи сессий в CSV", "kk": "Сессия жазбалары CSV форматында", "en": "Session recordings in CSV" },
-  "sol.research.3": { "ru": "Работает на iPhone, который уже есть", "kk": "Қолдағы iPhone-да жұмыс істейді", "en": "Runs on the iPhone you already have" },
-  "sol.research.cta": { "ru": "Оставить заявку", "kk": "Өтінім қалдыру", "en": "Get in touch" },
-
-  "modes.title": { "ru": "Пять режимов, одна механика взгляда", "kk": "Бес режим, бір көзқарас механикасы", "en": "Five modes, one gaze mechanic" },
+  "sol.research.1": {
+    "ru": "Точка взгляда и калибровка без лаборатории",
+    "kk": "Зертханасыз көзқарас нүктесі мен калибрлеу",
+    "en": "Gaze point and calibration without a lab"
+  },
+  "sol.research.2": {
+    "ru": "Записи сессий в CSV",
+    "kk": "Сессия жазбалары CSV форматында",
+    "en": "Session recordings in CSV"
+  },
+  "sol.research.3": {
+    "ru": "Работает на iPhone, который уже есть",
+    "kk": "Қолдағы iPhone-да жұмыс істейді",
+    "en": "Runs on the iPhone you already have"
+  },
+  "sol.research.cta": {
+    "ru": "Оставить заявку",
+    "kk": "Өтінім қалдыру",
+    "en": "Get in touch"
+  },
+  "modes.title": {
+    "ru": "Пять режимов, одна механика взгляда",
+    "kk": "Бес режим, бір көзқарас механикасы",
+    "en": "Five modes, one gaze mechanic"
+  },
   "modes.lead": {
     "ru": "Яркие игры в мультяшном стиле. Каждая учит держать взгляд, следить за целью и отвечать глазами вовремя.",
     "kk": "Мультфильм стиліндегі жарқын ойындар. Әрқайсысы көзді ұстауға, нысананы бақылауға және көзбен дер кезінде жауап беруге үйретеді.",
     "en": "Bright, cartoon-style games. Each one practises holding the gaze, following a target and answering with the eyes on time."
   },
-  "mode.meteors.t": { "ru": "Метеориты", "kk": "Метеориттер", "en": "Meteors" },
+  "mode.meteors.t": {
+    "ru": "Метеориты",
+    "kk": "Метеориттер",
+    "en": "Meteors"
+  },
   "mode.meteors.d": {
     "ru": "Задержи взгляд на метеорите, пока он не сгорит. Большие горят дольше. Кончилась энергия? Моргни три раза.",
     "kk": "Метеорит жанып біткенше оған көзіңді тоқтат. Үлкендері ұзағырақ жанады. Энергия таусылды ма? Үш рет жыпылықта.",
     "en": "Hold your gaze on a meteor until it burns up. Big ones take longer. Out of energy? Blink three times."
   },
-  "mode.rhythm.t": { "ru": "Ритм", "kk": "Ырғақ", "en": "Rhythm" },
+  "mode.rhythm.t": {
+    "ru": "Ритм",
+    "kk": "Ырғақ",
+    "en": "Rhythm"
+  },
   "mode.rhythm.d": {
     "ru": "Смотри на круг и подмигивай в такт. Три собственных трека команды.",
     "kk": "Шеңберге қарап, ырғақпен көз қыс. Команданың өз үш трегі.",
     "en": "Look at the circle and wink to the beat. Three of the team's own tracks."
   },
-  "mode.moles.t": { "ru": "Кроты", "kk": "Көртышқандар", "en": "Moles" },
+  "mode.moles.t": {
+    "ru": "Кроты",
+    "kk": "Көртышқандар",
+    "en": "Moles"
+  },
   "mode.moles.d": {
     "ru": "Посмотри на крота, пока он не спрятался. А кролика не трогай.",
     "kk": "Көртышқан жасырынып үлгергенше оған қара. Ал қоянға тиме.",
     "en": "Look at the mole before it hides. Leave the rabbit alone."
   },
-  "mode.fishing.t": { "ru": "Рыбалка", "kk": "Балық аулау", "en": "Fishing" },
+  "mode.fishing.t": {
+    "ru": "Рыбалка",
+    "kk": "Балық аулау",
+    "en": "Fishing"
+  },
   "mode.fishing.d": {
     "ru": "Удерживай взгляд на рыбе, чтобы её подсечь.",
     "kk": "Балықты ілу үшін оған көзіңді тоқтатып тұр.",
     "en": "Hold your gaze on a fish to hook it."
   },
-  "mode.warmup.t": { "ru": "Разминка", "kk": "Жаттығу", "en": "Warm-up" },
+  "mode.warmup.t": {
+    "ru": "Разминка",
+    "kk": "Жаттығу",
+    "en": "Warm-up"
+  },
   "mode.warmup.d": {
     "ru": "Минута для глаз: следи за точкой, пока она плывёт по экрану восьмёркой.",
     "kk": "Көзге бір минут: экранда сегіз пішінімен жүзетін нүктені бақыла.",
     "en": "A minute for the eyes: follow a dot as it glides across the screen in a figure of eight."
   },
-
-  "rep.eyebrow": { "ru": "Для специалиста", "kk": "Маманға", "en": "For specialists" },
-  "rep.title": { "ru": "Видно, как прошло каждое занятие", "kk": "Әр сабақтың қалай өткені көрінеді", "en": "See how every session went" },
+  "rep.eyebrow": {
+    "ru": "Для специалиста",
+    "kk": "Маманға",
+    "en": "For specialists"
+  },
+  "rep.title": {
+    "ru": "Видно, как прошло каждое занятие",
+    "kk": "Әр сабақтың қалай өткені көрінеді",
+    "en": "See how every session went"
+  },
   "rep.d": {
     "ru": "После игры SPANTHER показывает итог в цифрах. История каждого ребёнка выгружается в таблицу, а родитель получает короткий отчёт словами.",
     "kk": "Ойыннан кейін SPANTHER нәтижені сандармен көрсетеді. Әр баланың тарихы кестеге шығарылады, ал ата-ана сөзбен жазылған қысқа есеп алады.",
     "en": "After each game SPANTHER shows the result in numbers. Each child's history exports to a table, and parents get a short report in words."
   },
-  "rep.1": { "ru": "Точность, серии и время в игре", "kk": "Дәлдік, сериялар және ойын уақыты", "en": "Accuracy, streaks and play time" },
-  "rep.2": { "ru": "Таблица Excel по каждому ребёнку", "kk": "Әр балаға арналған Excel кестесі", "en": "An Excel table for each child" },
-  "rep.3": { "ru": "Отчёт для родителей за неделю", "kk": "Ата-аналарға апталық есеп", "en": "A weekly report for parents" },
+  "rep.1": {
+    "ru": "Точность, серии и время в игре",
+    "kk": "Дәлдік, сериялар және ойын уақыты",
+    "en": "Accuracy, streaks and play time"
+  },
+  "rep.2": {
+    "ru": "Таблица Excel по каждому ребёнку",
+    "kk": "Әр балаға арналған Excel кестесі",
+    "en": "An Excel table for each child"
+  },
+  "rep.3": {
+    "ru": "Отчёт для родителей за неделю",
+    "kk": "Ата-аналарға апталық есеп",
+    "en": "A weekly report for parents"
+  },
   "rep.note": {
     "ru": "Цифры описывают игру, а не здоровье ребёнка.",
     "kk": "Сандар баланың денсаулығын емес, ойынды сипаттайды.",
     "en": "The numbers describe the game, not the child's health."
   },
-  "rep.alt": { "ru": "Экран итогов игры", "kk": "Ойын қорытындысының экраны", "en": "Game results screen" },
-
-  "pilot.title": { "ru": "Проверяем вместе со специалистами", "kk": "Мамандармен бірге тексереміз", "en": "Tested together with specialists" },
+  "rep.alt": {
+    "ru": "Экран итогов игры",
+    "kk": "Ойын қорытындысының экраны",
+    "en": "Game results screen"
+  },
+  "pilot.title": {
+    "ru": "Проверяем вместе со специалистами",
+    "kk": "Мамандармен бірге тексереміз",
+    "en": "Tested together with specialists"
+  },
   "pilot.d": {
-    "ru": "Специалисты национального детского реабилитационного центра первыми пробуют SPANTHER, затем к пилоту подключаются дети. Мы смотрим, насколько детям интересно и удобно играть взглядом, и дорабатываем игру по их отзывам.",
-    "kk": "Ұлттық балалар оңалту орталығының мамандары SPANTHER-ді бірінші болып сынап көреді, содан кейін пилотқа балалар қосылады. Біз балаларға көзбен ойнау қаншалықты қызықты әрі ыңғайлы екенін бақылап, ойынды олардың пікірлері бойынша жетілдіреміз.",
-    "en": "Specialists at a national children's rehabilitation centre are the first to try SPANTHER, then children join the pilot. We look at how engaging and comfortable gaze play is for children and improve the game from their feedback."
+    "ru": "SPANTHER пробуют специалисты из разных детских реабилитационных центров. Мы смотрим, насколько детям интересно и удобно играть взглядом, и дорабатываем игру по отзывам специалистов.",
+    "kk": "SPANTHER-ді әртүрлі балалар оңалту орталықтарының мамандары сынап көруде. Біз балаларға көзбен ойнау қаншалықты қызықты әрі ыңғайлы екенін бақылап, ойынды мамандардың пікірлері бойынша жетілдіреміз.",
+    "en": "Specialists from several children's rehabilitation centres are trying SPANTHER. We look at how engaging and comfortable gaze play is for children and improve the game from the specialists' feedback."
   },
   "disclaimer.pilot": {
     "ru": "Это пилот вовлечённости и удобства. SPANTHER не является медицинским изделием и не предназначен для лечения или диагностики.",
     "kk": "Бұл қызығушылық пен ыңғайлылық пилоты. SPANTHER медициналық бұйым емес және емдеуге немесе диагностикаға арналмаған.",
     "en": "This is an engagement and usability pilot. SPANTHER is not a medical device and is not intended for treatment or diagnosis."
   },
-
-  "priv.title": { "ru": "Камера остаётся на телефоне", "kk": "Камера телефонда қалады", "en": "The camera stays on the phone" },
-  "priv.1.t": { "ru": "Обработка на устройстве", "kk": "Құрылғыда өңдеу", "en": "On-device processing" },
+  "priv.title": {
+    "ru": "Камера остаётся на телефоне",
+    "kk": "Камера телефонда қалады",
+    "en": "The camera stays on the phone"
+  },
+  "priv.1.t": {
+    "ru": "Обработка на устройстве",
+    "kk": "Құрылғыда өңдеу",
+    "en": "On-device processing"
+  },
   "priv.1.d": {
     "ru": "Изображение с камеры и данные лица обрабатываются на iPhone и никуда не отправляются.",
     "kk": "Камера суреті мен бет деректері iPhone-да өңделеді және ешқайда жіберілмейді.",
     "en": "Camera images and face data are processed on the iPhone and never sent anywhere."
   },
-  "priv.2.t": { "ru": "Без рекламы и слежки", "kk": "Жарнамасыз, аңдусыз", "en": "No ads, no tracking" },
+  "priv.2.t": {
+    "ru": "Без рекламы и слежки",
+    "kk": "Жарнамасыз, аңдусыз",
+    "en": "No ads, no tracking"
+  },
   "priv.2.d": {
     "ru": "В игре нет рекламы и трекеров. Мы не продаём данные.",
     "kk": "Ойында жарнама да, трекер де жоқ. Біз деректерді сатпаймыз.",
     "en": "The game has no ads and no trackers. We do not sell data."
   },
-  "priv.3.t": { "ru": "Аккаунт по желанию", "kk": "Аккаунт міндетті емес", "en": "Account optional" },
+  "priv.3.t": {
+    "ru": "Аккаунт по желанию",
+    "kk": "Аккаунт міндетті емес",
+    "en": "Account optional"
+  },
   "priv.3.d": {
     "ru": "Без аккаунта всё работает на одном телефоне. С аккаунтом имена игроков и итоги игр есть на всех ваших устройствах.",
     "kk": "Аккаунтсыз бәрі бір телефонда жұмыс істейді. Аккаунтпен ойыншылардың аттары мен нәтижелері барлық құрылғыларыңызда болады.",
     "en": "Without an account everything works on one phone. With one, player names and results are on all your devices."
   },
-  "priv.more": { "ru": "Политика конфиденциальности целиком", "kk": "Құпиялылық саясатының толық мәтіні", "en": "Read the full Privacy Policy" },
-
-  "price.title": { "ru": "Начните бесплатно", "kk": "Тегін бастаңыз", "en": "Start for free" },
-  "price.free.t": { "ru": "Бесплатно", "kk": "Тегін", "en": "Free" },
-  "price.free.1": { "ru": "Калибровка и разминка", "kk": "Калибрлеу және жаттығу", "en": "Calibration and warm-up" },
-  "price.free.2": { "ru": "Метеориты: уровни с 1 по 3", "kk": "Метеориттер: 1-3 деңгейлер", "en": "Meteors: levels 1 to 3" },
-  "price.free.3": { "ru": "Без аккаунта и без рекламы", "kk": "Аккаунтсыз және жарнамасыз", "en": "No account needed, no ads" },
-  "price.sub.t": { "ru": "Подписка", "kk": "Жазылым", "en": "Subscription" },
-  "price.sub.per": { "ru": "в месяц", "kk": "айына", "en": "per month" },
-  "price.sub.1": { "ru": "Все режимы и уровни", "kk": "Барлық режимдер мен деңгейлер", "en": "All modes and levels" },
-  "price.sub.2": { "ru": "План на 30 дней и недельные замеры", "kk": "30 күндік жоспар және апталық өлшемдер", "en": "The 30-day plan and weekly check-ins" },
-  "price.sub.3": { "ru": "Отчёты и синхронизация аккаунта", "kk": "Есептер және аккаунт синхрондауы", "en": "Reports and account sync" },
+  "priv.more": {
+    "ru": "Политика конфиденциальности целиком",
+    "kk": "Құпиялылық саясатының толық мәтіні",
+    "en": "Read the full Privacy Policy"
+  },
+  "price.title": {
+    "ru": "Начните бесплатно",
+    "kk": "Тегін бастаңыз",
+    "en": "Start for free"
+  },
+  "price.free.t": {
+    "ru": "Бесплатно",
+    "kk": "Тегін",
+    "en": "Free"
+  },
+  "price.free.1": {
+    "ru": "Калибровка и разминка",
+    "kk": "Калибрлеу және жаттығу",
+    "en": "Calibration and warm-up"
+  },
+  "price.free.2": {
+    "ru": "Метеориты: уровни с 1 по 3",
+    "kk": "Метеориттер: 1-3 деңгейлер",
+    "en": "Meteors: levels 1 to 3"
+  },
+  "price.free.3": {
+    "ru": "Без аккаунта и без рекламы",
+    "kk": "Аккаунтсыз және жарнамасыз",
+    "en": "No account needed, no ads"
+  },
+  "price.sub.t": {
+    "ru": "Подписка",
+    "kk": "Жазылым",
+    "en": "Subscription"
+  },
+  "price.sub.per": {
+    "ru": "в месяц",
+    "kk": "айына",
+    "en": "per month"
+  },
+  "price.sub.1": {
+    "ru": "Все режимы и уровни",
+    "kk": "Барлық режимдер мен деңгейлер",
+    "en": "All modes and levels"
+  },
+  "price.sub.2": {
+    "ru": "План на 30 дней и недельные замеры",
+    "kk": "30 күндік жоспар және апталық өлшемдер",
+    "en": "The 30-day plan and weekly check-ins"
+  },
+  "price.sub.3": {
+    "ru": "Отчёты и синхронизация аккаунта",
+    "kk": "Есептер және аккаунт синхрондауы",
+    "en": "Reports and account sync"
+  },
   "price.sub.note": {
     "ru": "Оплата через Apple ID. Подписка продлевается автоматически, отменить её можно в настройках iPhone.",
     "kk": "Apple ID арқылы төленеді. Жазылым автоматты түрде ұзартылады, оны iPhone баптауларында тоқтатуға болады.",
     "en": "Paid through your Apple ID. It renews automatically and you can cancel it in iPhone Settings."
   },
-  "price.centers.t": { "ru": "Для центров", "kk": "Орталықтарға", "en": "For centres" },
-  "price.centers.p": { "ru": "Пилот", "kk": "Пилот", "en": "Pilot" },
-  "price.centers.1": { "ru": "Несколько устройств и специалистов", "kk": "Бірнеше құрылғы мен маман", "en": "Several devices and specialists" },
-  "price.centers.2": { "ru": "Помощь с запуском занятий", "kk": "Сабақтарды бастауға көмек", "en": "Help setting up sessions" },
-  "price.centers.3": { "ru": "Условия обсуждаем лично", "kk": "Шарттарды жеке талқылаймыз", "en": "Terms agreed one to one" },
-
-  "contact.title": { "ru": "Давайте поговорим", "kk": "Сөйлесейік", "en": "Let's talk" },
+  "price.centers.t": {
+    "ru": "Для центров",
+    "kk": "Орталықтарға",
+    "en": "For centres"
+  },
+  "price.centers.p": {
+    "ru": "Пилот",
+    "kk": "Пилот",
+    "en": "Pilot"
+  },
+  "price.centers.1": {
+    "ru": "Несколько устройств и специалистов",
+    "kk": "Бірнеше құрылғы мен маман",
+    "en": "Several devices and specialists"
+  },
+  "price.centers.2": {
+    "ru": "Помощь с запуском занятий",
+    "kk": "Сабақтарды бастауға көмек",
+    "en": "Help setting up sessions"
+  },
+  "price.centers.3": {
+    "ru": "Условия обсуждаем лично",
+    "kk": "Шарттарды жеке талқылаймыз",
+    "en": "Terms agreed one to one"
+  },
+  "contact.title": {
+    "ru": "Давайте поговорим",
+    "kk": "Сөйлесейік",
+    "en": "Let's talk"
+  },
   "contact.d": {
     "ru": "Центрам, специалистам, инвесторам и прессе. Напишите нам, и мы ответим на почту.",
     "kk": "Орталықтарға, мамандарға, инвесторларға және баспасөзге. Бізге жазыңыз, біз поштамен жауап береміз.",
     "en": "For centres, specialists, investors and press. Write to us and we will reply by email."
   },
-  "form.name": { "ru": "Имя", "kk": "Атыңыз", "en": "Name" },
-  "form.org": { "ru": "Организация", "kk": "Ұйым", "en": "Organisation" },
-  "form.who": { "ru": "Кто вы", "kk": "Сіз кімсіз", "en": "You are" },
-  "who.center": { "ru": "Центр или специалист", "kk": "Орталық немесе маман", "en": "A centre or specialist" },
-  "who.parent": { "ru": "Родитель", "kk": "Ата-ана", "en": "A parent" },
-  "who.investor": { "ru": "Инвестор", "kk": "Инвестор", "en": "An investor" },
-  "who.press": { "ru": "Пресса", "kk": "Баспасөз", "en": "Press" },
-  "who.other": { "ru": "Другое", "kk": "Басқа", "en": "Other" },
-  "form.msg": { "ru": "Сообщение", "kk": "Хабарлама", "en": "Message" },
-  "form.send": { "ru": "Написать письмо", "kk": "Хат жазу", "en": "Write an email" },
+  "form.name": {
+    "ru": "Имя",
+    "kk": "Атыңыз",
+    "en": "Name"
+  },
+  "form.org": {
+    "ru": "Организация",
+    "kk": "Ұйым",
+    "en": "Organisation"
+  },
+  "form.who": {
+    "ru": "Кто вы",
+    "kk": "Сіз кімсіз",
+    "en": "You are"
+  },
+  "who.center": {
+    "ru": "Центр или специалист",
+    "kk": "Орталық немесе маман",
+    "en": "A centre or specialist"
+  },
+  "who.parent": {
+    "ru": "Родитель",
+    "kk": "Ата-ана",
+    "en": "A parent"
+  },
+  "who.investor": {
+    "ru": "Инвестор",
+    "kk": "Инвестор",
+    "en": "An investor"
+  },
+  "who.press": {
+    "ru": "Пресса",
+    "kk": "Баспасөз",
+    "en": "Press"
+  },
+  "who.other": {
+    "ru": "Другое",
+    "kk": "Басқа",
+    "en": "Other"
+  },
+  "form.msg": {
+    "ru": "Сообщение",
+    "kk": "Хабарлама",
+    "en": "Message"
+  },
+  "form.send": {
+    "ru": "Написать письмо",
+    "kk": "Хат жазу",
+    "en": "Write an email"
+  },
   "form.hint": {
     "ru": "Кнопка откроет вашу почту с готовым письмом. Сайт ничего не сохраняет.",
     "kk": "Батырма дайын хатпен поштаңызды ашады. Сайт ештеңе сақтамайды.",
     "en": "The button opens your mail app with the message filled in. The site stores nothing."
   },
-  "form.subject": { "ru": "Запрос с сайта SPANTHER", "kk": "SPANTHER сайтынан сұрау", "en": "Enquiry from the SPANTHER website" },
-
-  "foot.tag": { "ru": "Игры, в которые играют взглядом.", "kk": "Көзбен ойнайтын ойындар.", "en": "Games you play with your eyes." },
-  "foot.place": { "ru": "Алматы, Казахстан", "kk": "Алматы, Қазақстан", "en": "Almaty, Kazakhstan" },
-  "foot.product": { "ru": "Продукт", "kk": "Өнім", "en": "Product" },
-  "foot.company": { "ru": "Компания", "kk": "Компания", "en": "Company" },
-  "foot.legal": { "ru": "Документы", "kk": "Құжаттар", "en": "Legal" },
-  "foot.pilot": { "ru": "Пилот", "kk": "Пилот", "en": "Pilot" },
-  "foot.privacy": { "ru": "Политика конфиденциальности", "kk": "Құпиялылық саясаты", "en": "Privacy Policy" },
-  "foot.terms": { "ru": "Условия использования", "kk": "Пайдалану шарттары", "en": "Terms of Use" },
+  "form.subject": {
+    "ru": "Запрос с сайта SPANTHER",
+    "kk": "SPANTHER сайтынан сұрау",
+    "en": "Enquiry from the SPANTHER website"
+  },
+  "foot.tag": {
+    "ru": "Игры, в которые играют взглядом.",
+    "kk": "Көзбен ойнайтын ойындар.",
+    "en": "Games you play with your eyes."
+  },
+  "foot.place": {
+    "ru": "Алматы, Казахстан",
+    "kk": "Алматы, Қазақстан",
+    "en": "Almaty, Kazakhstan"
+  },
+  "foot.product": {
+    "ru": "Продукт",
+    "kk": "Өнім",
+    "en": "Product"
+  },
+  "foot.company": {
+    "ru": "Компания",
+    "kk": "Компания",
+    "en": "Company"
+  },
+  "foot.legal": {
+    "ru": "Документы",
+    "kk": "Құжаттар",
+    "en": "Legal"
+  },
+  "foot.pilot": {
+    "ru": "Пилот",
+    "kk": "Пилот",
+    "en": "Pilot"
+  },
+  "foot.privacy": {
+    "ru": "Политика конфиденциальности",
+    "kk": "Құпиялылық саясаты",
+    "en": "Privacy Policy"
+  },
+  "foot.terms": {
+    "ru": "Условия использования",
+    "kk": "Пайдалану шарттары",
+    "en": "Terms of Use"
+  },
   "foot.apple": {
     "ru": "Apple, iPhone и App Store являются товарными знаками Apple Inc.",
     "kk": "Apple, iPhone және App Store Apple Inc. компаниясының тауар белгілері болып табылады.",
     "en": "Apple, iPhone and App Store are trademarks of Apple Inc."
   },
-
   "legal.note": {
     "ru": "",
     "kk": "<p class='note'>Бұл құжат әзірге орыс тілінде берілген.</p>",
     "en": ""
   },
-
   "privacy.body": {
     "ru": "<h1>Политика конфиденциальности</h1><p class='muted'>Обновлено 30 ноября 2026 года</p><p>Здесь описано, как приложение SPANTHER для iPhone и этот сайт обращаются с данными.</p><h2>Камера и данные лица</h2><p>Во время игры SPANTHER использует фронтальную камеру и ARKit, чтобы понять, куда смотрит игрок, и заметить моргание. Изображение с камеры и данные лица обрабатываются на устройстве, не сохраняются и не передаются ни нам, ни третьим лицам. Калибровка хранится только на этом iPhone.</p><h2>Игра без аккаунта</h2><p>Без аккаунта игроки, их прогресс и итоги игр хранятся только на устройстве. Записи занятий, таблицы и файлы CSV покидают телефон только тогда, когда пользователь сам нажимает «Поделиться» и выбирает, куда их отправить.</p><h2>Аккаунт</h2><p>Аккаунт необязателен, его создаёт взрослый. Если вы вошли в аккаунт, на наш сервер (сервис Supabase) передаются: адрес электронной почты, внутренний идентификатор пользователя, имена и годы рождения игроков, их прогресс, итоги игр и недельные цифры для отчёта. Эти данные нужны только для работы приложения: чтобы игроки и их прогресс были на всех ваших устройствах. Калибровка, изображение с камеры и записи занятий остаются на телефоне.</p><p>Аккаунт можно удалить в самом приложении: экран аккаунта, «Удалить аккаунт навсегда». Игроки, прогресс и итоги игр удаляются с сервера сразу.</p><h2>Отчёт для родителей от ИИ</h2><p>Если взрослый, вошедший в аккаунт, нажимает «Написать с ИИ», приложение отправляет на наш сервер цифры игры за 7 дней: число дней и игр, фокус по режимам, недельные замеры, время дня с лучшим фокусом и день плана. Имени, года рождения, почты, дат и данных устройства в них нет. Сервер передаёт эти цифры сервису Anthropic (США), который пишет текст отчёта. Мы не храним ни цифры, ни текст, только время запроса, чтобы ограничить число отчётов в день.</p><h2>Покупки</h2><p>Подписку оформляет и обрабатывает Apple. Платёжные данные к нам не попадают.</p><h2>Реклама и отслеживание</h2><p>В SPANTHER нет рекламы, сторонней аналитики и отслеживания между приложениями и сайтами. Мы не продаём данные и не передаём их для рекламы.</p><h2>Дети</h2><p>SPANTHER рассчитан на игру детей вместе со взрослыми. Ребёнок может играть без аккаунта. Аккаунт создаёт и ведёт взрослый: родитель или специалист.</p><h2>Этот сайт</h2><p>Сайт не использует cookies, счётчики посещений и рекламу. Шрифты и картинки загружаются с того же адреса. Сайт размещён на GitHub Pages, который может вести технические журналы запросов. Форма связи не отправляет данные на сервер: она открывает вашу почтовую программу.</p><h2>Ваши права и связь</h2><p>Чтобы узнать, какие данные хранятся в аккаунте, исправить или удалить их, напишите на <a href='mailto:{{@email}}'>{{@email}}</a>. Если политика изменится, мы обновим эту страницу и дату вверху.</p>",
     "kk": "@ru",
     "en": "<h1>Privacy Policy</h1><p class='muted'>Updated 30 November 2026</p><p>This page explains how the SPANTHER iPhone app and this website handle data.</p><h2>Camera and face data</h2><p>During play SPANTHER uses the front camera and ARKit to work out where the player is looking and to notice blinks. Camera images and face data are processed on the device, are not stored and are not sent to us or to anyone else. Calibration is kept on that iPhone only.</p><h2>Playing without an account</h2><p>Without an account, players, their progress and game results are kept on the device only. Session recordings, tables and CSV files leave the phone only when the user taps Share and chooses where to send them.</p><h2>Account</h2><p>An account is optional and is created by an adult. If you sign in, the following is sent to our server (the Supabase service): your email address, an internal user ID, players' names and birth years, their progress, game results and the weekly numbers for the report. We use this data only to make the app work, so that players and their progress are on all your devices. Calibration, camera images and session recordings stay on the phone.</p><p>You can delete the account in the app: Account screen, Delete the account for good. Players, progress and game results are deleted from the server at once.</p><h2>AI report for parents</h2><p>If a signed-in adult taps Write with AI, the app sends our server the game's numbers for 7 days: days and games played, focus per mode, weekly checks, the time of day with higher focus and the plan day. They contain no name, birth year, email, dates or device data. The server passes these numbers to Anthropic (USA), which writes the report text. We keep neither the numbers nor the text, only the time of the request, to limit the number of reports per day.</p><h2>Purchases</h2><p>Subscriptions are sold and handled by Apple. Payment details never reach us.</p><h2>Ads and tracking</h2><p>SPANTHER has no ads, no third-party analytics and no tracking across apps or websites. We do not sell data or share it for advertising.</p><h2>Children</h2><p>SPANTHER is made for children playing together with adults. A child can play without an account. Accounts are created and managed by an adult: a parent or a specialist.</p><h2>This website</h2><p>The website uses no cookies, visitor counters or ads. Fonts and images load from the same address. The site is hosted on GitHub Pages, which may keep technical request logs. The contact form sends nothing to a server: it opens your mail app.</p><h2>Your rights and contact</h2><p>To find out what data an account holds, or to correct or delete it, write to <a href='mailto:{{@email}}'>{{@email}}</a>. If this policy changes, we will update this page and the date at the top.</p>"
   },
-
   "support.body": {
     "ru": "<h1>Поддержка</h1><p class='lead'>Напишите нам на <a href='mailto:{{@email}}'>{{@email}}</a>. Укажите модель iPhone и что случилось, а если можно, приложите скриншот.</p><h2>Частые вопросы</h2><details open><summary>Какие iPhone подходят?</summary><p>iPhone XS, XR и новее с Face ID: нужна камера TrueDepth и чип A12 или новее. На других iPhone в игру можно играть пальцем.</p></details><details><summary>Как сделать управление точнее?</summary><p>Держите телефон двумя руками примерно в 30 см от лица, камерой слева, и не закрывайте камеру пальцем. Сядьте так, чтобы лицо было освещено. Если точность упала, пройдите калибровку заново: она есть в меню и на паузе.</p></details><details><summary>Как оформить или отменить подписку?</summary><p>Подписка 999 ₸ в месяц оформляется в приложении через Apple ID. Отменить её можно в Настройках iPhone: ваше имя, Подписки, SPANTHER. На другом iPhone с тем же Apple ID нажмите «Восстановить покупки».</p></details><details><summary>Как удалить аккаунт?</summary><p>В приложении откройте экран аккаунта и нажмите «Удалить аккаунт навсегда». Данные удалятся с сервера сразу, а игроки на этом телефоне останутся.</p></details><details><summary>Как прислать запись занятия, если что-то работает не так?</summary><p>На экране итогов нажмите «Поделиться» и отправьте файл на нашу почту. В файле только цифры игры, без изображения с камеры.</p></details><details><summary>SPANTHER это медицинское приложение?</summary><p>Нет. SPANTHER это игра. Она не является медицинским изделием и не предназначена для лечения или диагностики.</p></details>",
     "kk": "@ru",
     "en": "<h1>Support</h1><p class='lead'>Write to us at <a href='mailto:{{@email}}'>{{@email}}</a>. Tell us your iPhone model and what happened, and attach a screenshot if you can.</p><h2>Common questions</h2><details open><summary>Which iPhones work?</summary><p>iPhone XS, XR and newer with Face ID: the game needs the TrueDepth camera and an A12 chip or newer. On other iPhones you can play with a finger.</p></details><details><summary>How do I make the control more accurate?</summary><p>Hold the phone with both hands about 30 cm from your face, camera on the left, and keep your fingers off the camera. Sit where your face is well lit. If accuracy drops, calibrate again from the menu or the pause screen.</p></details><details><summary>How do I subscribe or cancel?</summary><p>The 999 ₸ monthly subscription is bought in the app with your Apple ID. To cancel, open iPhone Settings, your name, Subscriptions, SPANTHER. On another iPhone with the same Apple ID, tap Restore Purchases.</p></details><details><summary>How do I delete my account?</summary><p>Open the Account screen in the app and tap Delete the account for good. The data is deleted from the server at once; players on this phone stay.</p></details><details><summary>How do I send a session recording if something goes wrong?</summary><p>On the results screen tap Share and send the file to our email. It contains only game numbers, no camera images.</p></details><details><summary>Is SPANTHER a medical app?</summary><p>No. SPANTHER is a game. It is not a medical device and is not intended for treatment or diagnosis.</p></details>"
   },
-
   "terms.body": {
     "ru": "<h1>Условия использования</h1><p class='muted'>Обновлено 30 ноября 2026 года</p><h2>1. Что такое SPANTHER</h2><p>SPANTHER это игра для iPhone, которой управляют взглядом, морганием и подмигиванием. Она не является медицинским изделием и не предназначена для лечения или диагностики. Цифры в отчётах описывают игру, а не здоровье.</p><h2>2. Лицензия</h2><p>Использование приложения регулируется стандартным лицензионным соглашением Apple для конечного пользователя: <a href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' rel='noopener'>Apple Standard EULA</a>.</p><h2>3. Подписка</h2><p>Бесплатно доступны калибровка, разминка и уровни с 1 по 3 в режиме «Метеориты». Подписка открывает всю игру и стоит 999 ₸ в месяц. Оплата списывается с Apple ID при подтверждении покупки. Подписка продлевается автоматически, если её не отменить не позднее чем за 24 часа до конца текущего периода. Управлять подпиской и отменить её можно в Настройках iPhone: ваше имя, Подписки. Если предлагается пробный период, его неиспользованная часть сгорает при покупке подписки.</p><h2>4. Безопасная игра</h2><p>Дети играют под присмотром взрослого. Делайте перерывы: в игре есть мягкий дневной лимит. Если устали глаза или закружилась голова, остановите игру.</p><h2>5. Аккаунт</h2><p>Аккаунт создаёт взрослый и отвечает за данные игроков в нём. Удалить аккаунт можно в приложении. Как мы обращаемся с данными, описано в <a href='{{@privacy}}'>Политике конфиденциальности</a>.</p><h2>6. Связь</h2><p>Вопросы по этим условиям присылайте на <a href='mailto:{{@email}}'>{{@email}}</a>.</p>",
     "kk": "@ru",
