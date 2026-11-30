@@ -15,9 +15,9 @@ python3 -m http.server -d /tmp/site 8000
 
 The build fails on a missing key, an em or en dash, or a medical word (treatment, diagnosis, therapy, medical) outside `disclaimer.*`, `support.body` and `terms.body`.
 
-GitHub Pages (`.github/workflows/pages.yml`) publishes the site at the root and the browser camera demo from `web/` under `play/`. Addresses:
+The main address is Vercel, which builds `main` on every push (project `spanther`, Build Command `python3 site/build.py public && cp -r web public/play`, Output Directory `public`). GitHub Pages (`.github/workflows/pages.yml`) publishes the same build as a mirror at https://spanther-team.github.io/Spanther/. Addresses:
 
-- Site: https://spanther-team.github.io/Spanther/ (`kk/`, `en/` for other languages)
+- Site: https://spanther.vercel.app/ (`kk/`, `en/` for other languages)
 - Privacy Policy: `privacy/` (`en/privacy/`)
 - Support: `support/` (`en/support/`)
 - Terms of Use: `terms/` (`en/terms/`)

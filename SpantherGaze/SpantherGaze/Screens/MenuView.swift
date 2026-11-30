@@ -446,8 +446,17 @@ struct MenuView: View {
         }
     }
 
-    static let privacyPolicyURL = URL(string:
-        "https://doc-hosting.flycricket.io/spanther-privacy-policy/117739f5-0c00-4d4e-ac2e-ec17666ddb66/privacy")!
+    /// The privacy policy on the SPANTHER website (site/ in this repo), in the interface's language. The Kazakh page
+    /// shows the Russian text for now.
+    static var privacyPolicyURL: URL {
+        let page: String
+        switch Loc.language {
+        case .ru: page = "privacy/"
+        case .kk: page = "kk/privacy/"
+        case .en: page = "en/privacy/"
+        }
+        return URL(string: "https://spanther.vercel.app/" + page)!
+    }
 
     private var footer: some View {
         HStack(spacing: 12) {
