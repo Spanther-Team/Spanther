@@ -1,9 +1,9 @@
-name: Web demo (GitHub Pages)
+name: Website and web demo (GitHub Pages)
 
 on:
   push:
     branches: [main]
-    paths: ["web/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "web/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,8 +26,12 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Build the site (RU at the root, kk/ and en/) and add the camera demo under play/
+        run: |
+          python3 site/build.py _site
+          cp -r web _site/play
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

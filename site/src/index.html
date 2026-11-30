@@ -1,0 +1,215 @@
+<section class="hero dark">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{{hero.eyebrow}}</p>
+      <h1>{{hero.title}}</h1>
+      <p class="lead">{{hero.sub}}</p>
+      <div class="actions">
+        <a class="btn btn-amber" href="{{@appstore}}" rel="noopener">{{cta.appstore}}</a>
+        <a class="btn btn-ghost" href="#solutions">{{cta.centers}}</a>
+      </div>
+      <a class="text-link" href="{{@play}}">{{hero.try}} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="phone">
+        <div class="screen" id="reel">
+          <img class="shot is-on" src="{{@root}}static/img/meteors.webp" alt="" data-x="52" data-y="27" width="1116" height="553">
+          <img class="shot" src="{{@root}}static/img/moles.webp" alt="" data-x="20" data-y="74" width="1116" height="553" loading="lazy">
+          <img class="shot" src="{{@root}}static/img/fishing.webp" alt="" data-x="76" data-y="34" width="1116" height="553" loading="lazy">
+          <div class="gaze" id="gaze">
+            <svg viewBox="0 0 100 100"><circle class="g-track" cx="50" cy="50" r="40"/><circle class="g-fill" cx="50" cy="50" r="40"/><circle class="g-dot" cx="50" cy="50" r="5"/></svg>
+          </div>
+        </div>
+      </div>
+      <p class="hero-note">{{hero.note}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div><strong>60</strong><span>{{stat.fps}}</span></div>
+    <div><strong>5</strong><span>{{stat.modes}}</span></div>
+    <div><strong>3</strong><span>{{stat.langs}}</span></div>
+    <div><strong>0</strong><span>{{stat.devices}}</span></div>
+  </div>
+</section>
+
+<section class="block" id="tech">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{nav.tech}}</p>
+      <h2>{{how.title}}</h2>
+      <p class="lead">{{how.lead}}</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="step-n">01</span>
+        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="4"/><circle cx="8" cy="8" r="3"/><circle cx="40" cy="8" r="3"/><circle cx="8" cy="40" r="3"/><circle cx="40" cy="40" r="3"/></svg>
+        <h3>{{how.1.t}}</h3>
+        <p>{{how.1.d}}</p>
+      </article>
+      <article class="step">
+        <span class="step-n">02</span>
+        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path class="ring" d="M30.6 41.6A18 18 0 1 1 38.6 34.2"/><path class="pupil" d="M24 13c3 3.5 4.5 7 4.5 11s-1.5 7.5-4.5 11c-3-3.5-4.5-7-4.5-11s1.5-7.5 4.5-11z"/></svg>
+        <h3>{{how.2.t}}</h3>
+        <p>{{how.2.d}}</p>
+      </article>
+      <article class="step">
+        <span class="step-n">03</span>
+        <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path class="ring" d="M4 24c6-8 13-12 20-12s14 4 20 12c-6 8-13 12-20 12S10 32 4 24z"/><path class="ring" d="M10 31l-4 5M38 31l4 5M24 36v6"/></svg>
+        <h3>{{how.3.t}}</h3>
+        <p>{{how.3.d}}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="solutions">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{nav.solutions}}</p>
+      <h2>{{sol.title}}</h2>
+      <p class="lead">{{sol.lead}}</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3>{{sol.centers.t}}</h3>
+        <p>{{sol.centers.d}}</p>
+        <ul><li>{{sol.centers.1}}</li><li>{{sol.centers.2}}</li><li>{{sol.centers.3}}</li></ul>
+        <a class="text-link" href="#contact">{{sol.centers.cta}} <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="card">
+        <h3>{{sol.kids.t}}</h3>
+        <p>{{sol.kids.d}}</p>
+        <ul><li>{{sol.kids.1}}</li><li>{{sol.kids.2}}</li><li>{{sol.kids.3}}</li></ul>
+        <a class="text-link" href="#modes">{{sol.kids.cta}} <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="card">
+        <h3>{{sol.families.t}}</h3>
+        <p>{{sol.families.d}}</p>
+        <ul><li>{{sol.families.1}}</li><li>{{sol.families.2}}</li><li>{{sol.families.3}}</li></ul>
+        <a class="text-link" href="{{@appstore}}" rel="noopener">{{cta.appstore}} <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="card">
+        <span class="badge">{{sol.soon}}</span>
+        <h3>{{sol.research.t}}</h3>
+        <p>{{sol.research.d}}</p>
+        <ul><li>{{sol.research.1}}</li><li>{{sol.research.2}}</li><li>{{sol.research.3}}</li></ul>
+        <a class="text-link" href="#contact">{{sol.research.cta}} <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="modes">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{nav.modes}}</p>
+      <h2>{{modes.title}}</h2>
+      <p class="lead">{{modes.lead}}</p>
+    </div>
+    <div class="modes">
+      <figure class="mode wide"><img src="{{@root}}static/img/meteors.webp" alt="{{mode.meteors.t}}" width="1116" height="553" loading="lazy"><figcaption><h3>{{mode.meteors.t}}</h3><p>{{mode.meteors.d}}</p></figcaption></figure>
+      <figure class="mode"><img src="{{@root}}static/img/rhythm.webp" alt="{{mode.rhythm.t}}" width="723" height="371" loading="lazy"><figcaption><h3>{{mode.rhythm.t}}</h3><p>{{mode.rhythm.d}}</p></figcaption></figure>
+      <figure class="mode"><img src="{{@root}}static/img/moles.webp" alt="{{mode.moles.t}}" width="1116" height="553" loading="lazy"><figcaption><h3>{{mode.moles.t}}</h3><p>{{mode.moles.d}}</p></figcaption></figure>
+      <figure class="mode"><img src="{{@root}}static/img/fishing.webp" alt="{{mode.fishing.t}}" width="1116" height="553" loading="lazy"><figcaption><h3>{{mode.fishing.t}}</h3><p>{{mode.fishing.d}}</p></figcaption></figure>
+      <figure class="mode">
+        <div class="eight" aria-hidden="true"><svg viewBox="0 0 200 97"><path d="M100 48C80 18 30 18 30 48s50 30 70 0 70-30 70 0-50 30-70 0z"/><circle class="eight-halo" r="9"><animateMotion dur="6s" repeatCount="indefinite" path="M100 48C80 18 30 18 30 48s50 30 70 0 70-30 70 0-50 30-70 0z"/></circle><circle class="eight-dot" r="5"><animateMotion dur="6s" repeatCount="indefinite" path="M100 48C80 18 30 18 30 48s50 30 70 0 70-30 70 0-50 30-70 0z"/></circle></svg></div>
+        <figcaption><h3>{{mode.warmup.t}}</h3><p>{{mode.warmup.d}}</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block dark split">
+  <div class="wrap split-grid">
+    <div>
+      <p class="eyebrow">{{rep.eyebrow}}</p>
+      <h2>{{rep.title}}</h2>
+      <p class="lead">{{rep.d}}</p>
+      <ul class="checks"><li>{{rep.1}}</li><li>{{rep.2}}</li><li>{{rep.3}}</li></ul>
+      <p class="muted small">{{rep.note}}</p>
+    </div>
+    <div class="split-media"><img src="{{@root}}static/img/results.webp" alt="{{rep.alt}}" width="760" height="369" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="block" id="pilot">
+  <div class="wrap pilot">
+    <p class="eyebrow">{{foot.pilot}}</p>
+    <blockquote>
+      <h2>{{pilot.title}}</h2>
+      <p class="lead">{{pilot.d}}</p>
+    </blockquote>
+    <p class="disclaimer">{{disclaimer.pilot}}</p>
+  </div>
+</section>
+
+<section class="block alt" id="privacy">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{foot.privacy}}</p>
+      <h2>{{priv.title}}</h2>
+    </div>
+    <div class="steps">
+      <article class="step"><h3>{{priv.1.t}}</h3><p>{{priv.1.d}}</p></article>
+      <article class="step"><h3>{{priv.2.t}}</h3><p>{{priv.2.d}}</p></article>
+      <article class="step"><h3>{{priv.3.t}}</h3><p>{{priv.3.d}}</p></article>
+    </div>
+    <a class="text-link" href="{{@privacy}}">{{priv.more}} <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="block" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">{{nav.pricing}}</p>
+      <h2>{{price.title}}</h2>
+    </div>
+    <div class="prices">
+      <article class="price">
+        <h3>{{price.free.t}}</h3>
+        <p class="amount">0 ₸</p>
+        <ul class="checks"><li>{{price.free.1}}</li><li>{{price.free.2}}</li><li>{{price.free.3}}</li></ul>
+        <a class="btn btn-line" href="{{@appstore}}" rel="noopener">{{cta.appstore}}</a>
+      </article>
+      <article class="price featured">
+        <h3>{{price.sub.t}}</h3>
+        <p class="amount">999 ₸ <small>{{price.sub.per}}</small></p>
+        <ul class="checks"><li>{{price.sub.1}}</li><li>{{price.sub.2}}</li><li>{{price.sub.3}}</li></ul>
+        <a class="btn btn-amber" href="{{@appstore}}" rel="noopener">{{cta.appstore}}</a>
+        <p class="small muted">{{price.sub.note}}</p>
+      </article>
+      <article class="price">
+        <h3>{{price.centers.t}}</h3>
+        <p class="amount">{{price.centers.p}}</p>
+        <ul class="checks"><li>{{price.centers.1}}</li><li>{{price.centers.2}}</li><li>{{price.centers.3}}</li></ul>
+        <a class="btn btn-line" href="#contact">{{nav.contact}}</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block dark" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">{{nav.contact}}</p>
+      <h2>{{contact.title}}</h2>
+      <p class="lead">{{contact.d}}</p>
+      <p><a class="mail" href="mailto:{{@email}}">{{@email}}</a></p>
+    </div>
+    <form class="form" id="contact-form" data-email="{{@email}}" data-subject="{{form.subject}}">
+      <label>{{form.name}}<input name="name" autocomplete="name" required></label>
+      <label>{{form.org}}<input name="org" autocomplete="organization"></label>
+      <label>{{form.who}}
+        <select name="who">
+          <option>{{who.center}}</option><option>{{who.parent}}</option><option>{{who.investor}}</option><option>{{who.press}}</option><option>{{who.other}}</option>
+        </select>
+      </label>
+      <label>{{form.msg}}<textarea name="msg" rows="4" required></textarea></label>
+      <button class="btn btn-amber" type="submit">{{form.send}}</button>
+      <p class="small muted">{{form.hint}}</p>
+    </form>
+  </div>
+</section>
