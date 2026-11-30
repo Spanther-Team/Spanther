@@ -137,6 +137,9 @@ p{margin:0 0 1em}
 .card .text-link{margin-top:auto}
 .badge{position:absolute;top:-12px;right:22px;background:var(--ink);color:var(--bone);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px}
 
+.alt .step{border-color:transparent}
+.check-box{display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:start;padding:32px;border-radius:var(--radius);background:var(--white);margin-bottom:8px}
+.check-box .checks{margin:0}
 /* modes */
 .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .mode{margin:0;border-radius:var(--radius);overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
@@ -225,7 +228,7 @@ details p{margin:12px 0 0}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
   .stats-grid div{padding:32px 20px 32px 0;border-left:0;border-top:1px solid var(--line)}
   .stats-grid div:nth-child(-n+2){border-top:0}
-  .steps,.prices{grid-template-columns:1fr}
+  .steps,.prices,.check-box{grid-template-columns:1fr}
   .modes{grid-template-columns:1fr}
   .mode.wide{grid-template-columns:1fr}
   .mode.wide figcaption{padding:24px 28px 28px}
