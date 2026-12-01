@@ -1,0 +1,1 @@
+WINKBEAT_RESULT 99.0 S 68080 maxCombo=85 misses=0 blinks=20

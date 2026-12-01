@@ -1,0 +1,1 @@
+ambient playing, 48000 Hz, 6240256 frames, peak 0.338
