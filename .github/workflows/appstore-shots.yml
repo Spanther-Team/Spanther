@@ -56,6 +56,13 @@ jobs:
           xcrun simctl launch "$UDID" "$BID" -SpantherGate pass; sleep 8; shot menu
           xcrun simctl terminate "$UDID" "$BID" || true
 
+          # The subscription screen at full size, for the subscription's App Review screenshot.
+          for lang in ru en; do
+            xcrun simctl launch "$UDID" "$BID" -SpantherDemoReport paywall -SpantherGateLanguage "$lang"
+            sleep 8; shot "paywall-$lang"
+            xcrun simctl terminate "$UDID" "$BID" || true
+          done
+
           xcrun simctl launch "$UDID" "$BID" -SpantherAutoplay eyes
           for i in $(seq -w 1 50); do sleep 1.2; shot "eyes-$i"; done
           xcrun simctl terminate "$UDID" "$BID" || true
