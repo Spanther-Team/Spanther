@@ -15,10 +15,13 @@ final class PurchaseStore: ObservableObject {
         let t = UserDefaults.standard.double(forKey: "sub.expires")
         return t > 0 ? Date(timeIntervalSince1970: t) : nil
     }()
-    /// Downloaded before the game was sold (`FullGame.grandfathered`).
-    @Published private(set) var grandfathered = UserDefaults.standard.bool(forKey: "full.grandfathered")
-    /// A sideloaded test build (`SIDELOAD`, no App Store to buy from) opened without paying.
+    /// A sideloaded test build (`SIDELOAD`, no App Store to buy from) opened without paying. Read only in such a
+    /// build: an App Store or TestFlight install over a sideloaded one keeps the flag on the phone.
+    #if SIDELOAD
     @Published private(set) var testerUnlocked = UserDefaults.standard.bool(forKey: "full.tester")
+    #else
+    let testerUnlocked = false
+    #endif
     @Published private(set) var busy = false
     /// What went wrong with the last attempt, for the screen.
     @Published var problem: String?
@@ -26,11 +29,14 @@ final class PurchaseStore: ObservableObject {
     var subscribed: Bool {
         FullGame.subscriptionActive(expires: expires?.timeIntervalSince1970, now: Date().timeIntervalSince1970)
     }
-    var full: Bool { subscribed || grandfathered || testerUnlocked }
+    var full: Bool { subscribed || testerUnlocked }
 
     private var updates: Task<Void, Never>?
 
     init() {
+        // 1.0.6 (16) opened the whole game to Apple IDs that downloaded it before the subscription; that is gone.
+        UserDefaults.standard.removeObject(forKey: "full.grandfathered")
+        UserDefaults.standard.removeObject(forKey: "full.originChecked")
         // Renewals, cancellations, refunds and Ask to Buy approvals arrive here, also while the app is closed.
         updates = Task { @MainActor [weak self] in
             for await result in Transaction.updates {
@@ -46,8 +52,7 @@ final class PurchaseStore: ObservableObject {
 
     deinit { updates?.cancel() }
 
-    /// Reads the subscriptions, the trial this Apple ID may take, what it has now, and when the app was first
-    /// downloaded.
+    /// Reads the subscriptions, the trial this Apple ID may take, and what it has now.
     @MainActor
     func refresh() async {
         if products.isEmpty {
@@ -66,24 +71,6 @@ final class PurchaseStore: ObservableObject {
             latest = max(latest ?? end, end)
         }
         setExpires(latest)
-        await checkFirstDownload()
-    }
-
-    /// Whether this Apple ID first downloaded the game before it was sold, read once: the first download never
-    /// changes. A sideloaded build or the Simulator has no App Store download, and asking for one there brings up
-    /// the Apple Account sign-in at every launch, so they skip it.
-    @MainActor
-    private func checkFirstDownload() async {
-        #if !SIDELOAD && !targetEnvironment(simulator)
-        guard !grandfathered, !UserDefaults.standard.bool(forKey: "full.originChecked") else { return }
-        guard let shared = try? await AppTransaction.shared, case .verified(let a) = shared,
-              a.environment == .production else { return }
-        UserDefaults.standard.set(true, forKey: "full.originChecked")
-        if FullGame.grandfathered(originalBuild: a.originalAppVersion) {
-            grandfathered = true
-            UserDefaults.standard.set(true, forKey: "full.grandfathered")
-        }
-        #endif
     }
 
     /// «Оформить подписку»: the App Store's own sheet; the parent confirms there.

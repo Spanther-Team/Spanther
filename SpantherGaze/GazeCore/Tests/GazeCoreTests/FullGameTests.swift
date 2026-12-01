@@ -14,16 +14,6 @@ final class FullGameTests: XCTestCase {
         XCTAssertTrue(FullGame.allows(.planBlock(day: 30), full: true))
     }
 
-    func testFamiliesFromTheFreeBuildsKeepTheGame() {
-        XCTAssertTrue(FullGame.grandfathered(originalBuild: "12"))
-        XCTAssertTrue(FullGame.grandfathered(originalBuild: "1.0"))
-        XCTAssertTrue(FullGame.grandfathered(originalBuild: "15"))
-        XCTAssertFalse(FullGame.grandfathered(originalBuild: "16"))
-        XCTAssertFalse(FullGame.grandfathered(originalBuild: "20"))
-        XCTAssertFalse(FullGame.grandfathered(originalBuild: nil))
-        XCTAssertFalse(FullGame.grandfathered(originalBuild: "abc"))
-    }
-
     func testThreeMeteorLevelsPlayFree() {
         XCTAssertTrue((1...3).allSatisfy(FullGame.meteorLevelFree))
         XCTAssertFalse(FullGame.meteorLevelFree(4))

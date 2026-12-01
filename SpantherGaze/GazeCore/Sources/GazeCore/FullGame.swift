@@ -6,6 +6,9 @@ import Foundation
 // it, so a family sees the phone follow the eyes before paying. Everything else (the plan, the arcades, Wink Beat) opens with an auto-renewable subscription
 // (999 ₸ a month), shared with the family. A free trial week, if any, is an introductory offer set in App Store
 // Connect: the app shows whatever offer the App Store gives it.
+// Besides the subscription, only an account Aziz opens by email opens the game (Aziz, 2026-12-01: «только по почте
+// доступ к функционалу давался, типа я сам решаю кому давать подписку»): role admin or tester, or premium until a date,
+// set in the database (AccountRow.opensWholeGame). An earlier download no longer opens it (1.0.6 (16) did).
 
 /// What a play asks to open.
 public enum PlayRequest: Equatable, Sendable {
@@ -25,9 +28,6 @@ public enum FullGame {
     public static let yearlyID = "com.spanther.SpantherGaze.yearly"
     /// Every subscription the paywall offers, in the order it shows them.
     public static let subscriptionIDs = [monthlyID, yearlyID]
-    /// The first build sold with the subscription: whoever downloaded an earlier build from the App Store (free, or
-    /// 1.0.6 (15) had it gone out as a paid app) keeps the whole game.
-    public static let firstPaidBuild = 16
     /// The modes that play without the subscription.
     public static let freeModes: Set<PlanMode> = [.meteors]
     /// The meteor levels that play without it (Aziz, 2026-11-29: «давай 3 уровня макс»).
@@ -57,14 +57,6 @@ public enum FullGame {
 
     /// The paywall's order of the subscriptions the App Store returned: monthly first, unknown ids last.
     public static func order(_ id: String) -> Int { subscriptionIDs.firstIndex(of: id) ?? subscriptionIDs.count }
-
-    /// Whether the App Store's first download of this app (`originalAppVersion`, the build number on iOS) came before
-    /// the game was sold. Nil or unreadable: no.
-    public static func grandfathered(originalBuild: String?) -> Bool {
-        guard let s = originalBuild?.trimmingCharacters(in: .whitespaces),
-              let first = s.split(separator: ".").first, let n = Int(first) else { return false }
-        return n < firstPaidBuild
-    }
 
     /// The parental gate's question: two one-digit factors from a seed, and three wrong answers near the right one.
     public static func gateQuestion(seed: UInt64) -> (a: Int, b: Int, choices: [Int]) {
