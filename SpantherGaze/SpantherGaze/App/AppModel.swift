@@ -150,6 +150,11 @@ final class AppModel: ObservableObject {
     @Published var directorOn = UserDefaults.standard.object(forKey: "director.on") as? Bool ?? true {
         didSet { UserDefaults.standard.set(directorOn, forKey: "director.on") }
     }
+    /// The small «play by finger» buttons beside each game on the menu: off unless switched on in the settings, so the
+    /// menu has one button per game (Aziz, 2026-12-01). Where the iPhone cannot play by eye they always show.
+    @Published var fingerButtons = UserDefaults.standard.bool(forKey: "menu.fingerButtons") {
+        didSet { UserDefaults.standard.set(fingerButtons, forKey: "menu.fingerButtons") }
+    }
     /// The panther's tips during play by eye (AppModel+Coach.swift): on unless switched off in the settings.
     @Published var coachOn = UserDefaults.standard.object(forKey: "coach.on") as? Bool ?? true {
         didSet { UserDefaults.standard.set(coachOn, forKey: "coach.on") }

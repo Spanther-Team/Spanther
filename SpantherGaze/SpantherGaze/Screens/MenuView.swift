@@ -18,6 +18,8 @@ struct MenuView: View {
     @State private var winkTestAsked = false
     /// The sync check was asked for in the settings: it opens once their sheet has closed.
     @State private var syncCheckAsked = false
+    /// A new calibration was asked for in the settings: it starts once their sheet has closed.
+    @State private var calibrationAsked = false
     @State private var showProfiles = false
     /// A player picked or added on the players' sheet: their calibration comes once the sheet has closed.
     @State private var pendingPick: UUID?
@@ -39,6 +41,10 @@ struct MenuView: View {
             VictoryView(summary: v.summary, award: v.award) { victory = nil }
         }
         .sheet(isPresented: $showSettings, onDismiss: {
+            if calibrationAsked {
+                calibrationAsked = false
+                app.beginCalibration(then: .menu, reason: adviceReason)
+            }
             if syncCheckAsked {
                 syncCheckAsked = false
                 app.route = .syncCheck
@@ -53,8 +59,12 @@ struct MenuView: View {
             }, onSyncCheck: {
                 syncCheckAsked = true
                 showSettings = false
+            }, onCalibrate: {
+                calibrationAsked = true
+                showSettings = false
             })
             .environmentObject(app)
+            .environmentObject(startGate)
         }
         .sheet(isPresented: $showProfiles, onDismiss: {
             if let id = pendingPick {
@@ -135,52 +145,43 @@ struct MenuView: View {
             }
             // The name keeps its whole width; the sessions button takes what is left.
             .layoutPriority(1)
-            // Who plays, a new calibration, and the child's sessions with the code they are saved under; just the
-            // icons where the row is narrow.
-            // Before the purchase, «Вся игра» goes last; where the row is too narrow for it (the iPhone SE) it stays
-            // off the header, and any mode still opens the purchase.
+            // Who plays with the child's code, their sessions, the purchase and the gear: nothing else on the header
+            // (Aziz, 2026-12-01: «мэйн экран слишком нагружен иконками»). The language and a new calibration moved into
+            // the settings; the centre's screens are hidden for now (`Self.clinicShown`).
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 12) {
                     profileChip(withName: true)
-                    calibrationButton(withTitle: true)
                     sessionsButton(withTitle: true)
                     fullGameChip(withTitle: true)
                 }
                 HStack(spacing: 12) {
                     profileChip(withName: true)
-                    calibrationButton(withTitle: false)
-                    sessionsButton(withTitle: true)
-                    fullGameChip(withTitle: true)
-                }
-                HStack(spacing: 12) {
-                    profileChip(withName: true)
-                    calibrationButton(withTitle: false)
                     sessionsButton(withTitle: false)
                     fullGameChip(withTitle: true)
                 }
                 HStack(spacing: 12) {
-                    profileChip(withName: false)
-                    calibrationButton(withTitle: false)
+                    profileChip(withName: true)
                     sessionsButton(withTitle: false)
                     fullGameChip(withTitle: false)
                 }
                 HStack(spacing: 12) {
                     profileChip(withName: false)
-                    calibrationButton(withTitle: false)
                     sessionsButton(withTitle: false)
+                    fullGameChip(withTitle: false)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
-            // The clinic: «Кто играет?», the session's probe, and behind Face ID the profiles and charts.
-            Button { app.route = .clinic } label: {
-                Image(systemName: "person.crop.square")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(Atlas.ink)
-                    .frame(width: 44, height: 44)
-                    .atlasChip()
+            if Self.clinicShown {
+                // The clinic: «Кто играет?», the session's probe, and behind Face ID the profiles and charts.
+                Button { app.route = .clinic } label: {
+                    Image(systemName: "person.crop.square")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Atlas.ink)
+                        .frame(width: 44, height: 44)
+                        .atlasChip()
+                }
+                .accessibilityLabel(L("Кто играет"))
             }
-            .accessibilityLabel(L("Кто играет"))
-            languageChip
             Button { showSettings = true } label: {
                 Image(systemName: "gearshape")
                     .font(.system(size: 15, weight: .semibold))
@@ -191,6 +192,10 @@ struct MenuView: View {
             .accessibilityLabel(L("Настройки"))
         }
     }
+
+    /// The centre's screens (clinic profiles, probe, charts) stay in the code but have no way in from the menu for now
+    /// (Aziz, 2026-12-01: «пока убери окна для центра»). Set to true to bring the button back.
+    static let clinicShown = false
 
     /// Before the purchase: the way to buy the whole game. Nothing once it is bought.
     @ViewBuilder
@@ -212,33 +217,11 @@ struct MenuView: View {
         }
     }
 
-    /// The app's language: the short name of the one in use on the chip, the three in their own words behind it.
-    /// A new one builds every screen again (`RootView`).
-    private var languageChip: some View {
-        Menu {
-            ForEach(GateLanguage.allCases) { l in
-                Button { startGate.language = l } label: {
-                    if l == startGate.language {
-                        Label(l.name, systemImage: "checkmark")
-                    } else {
-                        Text(l.name)
-                    }
-                }
-            }
-        } label: {
-            Text(startGate.language.short)
-                .font(.system(size: 13, weight: .heavy, design: .rounded))
-                .foregroundStyle(Atlas.ink)
-                .frame(width: 44, height: 44)
-                .atlasChip()
-        }
-        .accessibilityLabel(L("Язык"))
-        .accessibilityValue(startGate.language.name)
-    }
-
     /// Who plays now: the player's badge, or the clinic child's code. Opens the players.
     private func profileChip(withName: Bool) -> some View {
-        ProfileChip(profiles: app.profiles, clinic: app.clinic, withName: withName) { showProfiles = true }
+        ProfileChip(profiles: app.profiles, clinic: app.clinic, code: app.currentChildCode, withName: withName) {
+            showProfiles = true
+        }
     }
 
     /// Why play offers a new calibration (`AppModel.calibrationAdvice`), for the calibration's intro.
@@ -246,35 +229,12 @@ struct MenuView: View {
         app.calibrationAdvice.map { $0 == .otherGrip ? .otherGrip : .poorAccuracy }
     }
 
-    /// A new calibration for the session, when the player sits or holds the phone differently. Every mode plays on
-    /// the session's one calibration (`AppModel.calibration`); without one, or when play found it no longer fits,
-    /// it says so in vermilion. Hidden where the iPhone cannot track a face.
-    @ViewBuilder private func calibrationButton(withTitle: Bool) -> some View {
-        if app.eyeTrackingSupported {
-            let has = app.calibration != nil
-            let fits = has && app.calibrationAdvice == nil
-            Button { app.beginCalibration(then: .menu, reason: adviceReason) } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "scope")
-                    if withTitle { Text(has ? L("Перекалибровать") : L("Откалибровать")).lineLimit(1) }
-                }
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(fits ? Atlas.ink : Atlas.vermilion)
-                .padding(.horizontal, 12)
-                .frame(minWidth: 44, minHeight: 44)
-                .atlasChip(border: fits ? Atlas.ink : Atlas.vermilion)
-                .fixedSize()
-            }
-            .accessibilityLabel(has ? L("Перекалибровать") : L("Откалибровать"))
-        }
-    }
-
     private func sessionsButton(withTitle: Bool) -> some View {
         let code = app.currentChildCode
         return Button { report = .history } label: {
             HStack(spacing: 6) {
                 Image(systemName: "calendar")
-                if withTitle { Text(code.isEmpty ? L("Занятия") : L("Занятия · {0}", code)).lineLimit(1) }
+                if withTitle { Text(L("Занятия")).lineLimit(1) }
             }
             .font(.system(size: 15, weight: .semibold))
             .foregroundStyle(Atlas.ink)
@@ -317,11 +277,16 @@ struct MenuView: View {
     }
 
     /// The small square button that plays the same game by finger.
+    /// Shown only when the settings ask for it, or where the iPhone cannot play by eye: one button per game keeps
+    /// the menu calm.
+    @ViewBuilder
     private func fingerButton(_ label: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) { Image(systemName: "hand.point.up.left") }
-            .buttonStyle(AtlasSecondaryButton())
-            .frame(width: 48)
-            .accessibilityLabel(label)
+        if app.fingerButtons || !app.eyeTrackingSupported {
+            Button(action: action) { Image(systemName: "hand.point.up.left") }
+                .buttonStyle(AtlasSecondaryButton())
+                .frame(width: 48)
+                .accessibilityLabel(label)
+        }
     }
 
     private var meteorPlate: some View {
@@ -473,11 +438,14 @@ struct MenuView: View {
 /// on the right, the tools under them.
 private struct SettingsSheet: View {
     @EnvironmentObject var app: AppModel
+    @EnvironmentObject var startGate: StartGate
     @Environment(\.dismiss) private var dismiss
     /// Asks the menu to open the wink test once this sheet has closed.
     let onWinkTest: () -> Void
     /// The same for Wink Beat's sound sync check.
     let onSyncCheck: () -> Void
+    /// The same for a new calibration (it left the menu's header on 2026-12-01).
+    let onCalibrate: () -> Void
     @State private var manageSubscription = false
 
     var body: some View {
@@ -491,6 +459,7 @@ private struct SettingsSheet: View {
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
+                    mainRow
                     HStack(alignment: .top, spacing: 24) {
                         column(L("Игры")) {
                             setting(L("ИИ-режиссёр"), L("Держит попадания около 75%: спокойнее, если трудно, быстрее, если легко. Недельный замер не меняет."),
@@ -501,7 +470,9 @@ private struct SettingsSheet: View {
                             setting(L("Красные знаки"), L("В метеоритах летят знаки, на которые нельзя смотреть. Ошибки считаются."),
                                     $app.decoysOn, divider: true)
                             setting(L("Музыка в метеоритах"), L("Тихий фон без ударных. Кнопка звука есть и в самой игре."),
-                                    $app.musicOn, divider: false)
+                                    $app.musicOn, divider: true)
+                            setting(L("Игра пальцем"), L("Рядом с каждой игрой появится кнопка, чтобы играть касанием."),
+                                    $app.fingerButtons, divider: false)
                         }
                         column(L("Камера и взгляд")) {
                             setting(L("Ночное зрение"), L("Для тёмной комнаты: экран подсвечивает лицо на полной яркости."),
@@ -544,6 +515,30 @@ private struct SettingsSheet: View {
         .background(Atlas.paper.ignoresSafeArea())
         .environment(\.colorScheme, .light)
         .manageSubscriptionsSheet(isPresented: $manageSubscription)
+    }
+
+    /// What used to crowd the menu's header: a new calibration and the language.
+    private var mainRow: some View {
+        HStack(spacing: 12) {
+            if app.eyeTrackingSupported {
+                let has = app.calibration != nil
+                Button(action: onCalibrate) {
+                    Label(has ? L("Перекалибровать") : L("Откалибровать"), systemImage: "scope")
+                        .lineLimit(1)
+                        .padding(.horizontal, 12)
+                }
+                .buttonStyle(AtlasPrimaryButton(fill: app.calibrationAdvice == nil && has ? Atlas.paper : Atlas.gold))
+                .fixedSize()
+            }
+            Spacer(minLength: 8)
+            Text(L("Язык")).font(Atlas.caption.weight(.semibold)).foregroundStyle(Atlas.inkSoft)
+            Picker(L("Язык"), selection: $startGate.language) {
+                ForEach(GateLanguage.allCases) { l in Text(l.short).tag(l) }
+            }
+            .pickerStyle(.segmented)
+            .frame(width: 210)
+        }
+        .atlasPlate(padding: 12)
     }
 
     /// «на 30% меньше», with the share from balance.json, and the floor under the hit zone.
