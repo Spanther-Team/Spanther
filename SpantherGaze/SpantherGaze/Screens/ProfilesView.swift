@@ -22,6 +22,8 @@ struct AvatarDot: View {
 struct ProfileChip: View {
     @ObservedObject var profiles: ProfilesModel
     @ObservedObject var clinic: ClinicModel
+    /// The code the plays are saved under (`AppModel.currentChildCode`), shown under the name so it is easy to find.
+    var code: String = ""
     let withName: Bool
     let action: () -> Void
 
@@ -33,7 +35,21 @@ struct ProfileChip: View {
                     if withName { Text(c.child.code).lineLimit(1) }
                 } else if let p = profiles.active {
                     AvatarDot(avatar: p.avatar, initial: ProfilesModel.initial(p), size: 28)
-                    if withName { Text(ProfilesModel.name(p)).lineLimit(1) }
+                    if withName {
+                        // Who plays and the child's code in one place (Aziz, 2026-12-01: «где код ребенка, и кто играет»).
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(ProfilesModel.name(p)).lineLimit(1)
+                            Text(code.isEmpty ? L("Код не задан") : L("Код {0}", code))
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(Atlas.inkSoft)
+                                .lineLimit(1)
+                        }
+                    }
+                }
+                if withName {
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(Atlas.inkSoft)
                 }
             }
             .font(.system(size: 15, weight: .semibold))
@@ -45,6 +61,7 @@ struct ProfileChip: View {
         }
         .accessibilityLabel(clinic.playing.map { L("Играет {0}", $0.child.code) }
                             ?? L("Играет {0}", profiles.active.map(ProfilesModel.name) ?? ""))
+        .accessibilityValue(code.isEmpty ? "" : L("Код {0}", code))
         .accessibilityHint(L("Сменить игрока"))
     }
 }
