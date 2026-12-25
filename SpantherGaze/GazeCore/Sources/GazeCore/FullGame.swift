@@ -21,6 +21,9 @@ public enum PlayRequest: Equatable, Sendable {
 }
 
 public enum FullGame {
+    /// The whole game is free for everyone, with no purchase screen (Aziz, 2026-12-25: «Вообще всё бесплатно»).
+    /// false brings the subscription described above back.
+    public static let freeForEveryone = true
     /// The monthly subscription (App Store Connect: Subscriptions, group «SPANTHER», auto-renewable, 1 month,
     /// 999 ₸, Family Sharing on).
     public static let monthlyID = "com.spanther.SpantherGaze.monthly"
