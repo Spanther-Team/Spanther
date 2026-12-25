@@ -2,6 +2,10 @@ import XCTest
 @testable import GazeCore
 
 final class FullGameTests: XCTestCase {
+    func testTheWholeGameIsFreeForEveryone() {
+        XCTAssertTrue(FullGame.freeForEveryone)
+    }
+
     func testOnlyTheWarmUpAndTheMeteorsPlayFree() {
         XCTAssertTrue(FullGame.allows(.warmUp, full: false))
         XCTAssertTrue(FullGame.allows(.mode(.meteors), full: false))
