@@ -1,0 +1,2 @@
+log.jsonl
+session-2026-12-25_12-02-41.csv
